@@ -1,20 +1,43 @@
 # Gokulraj Templates
 
-**255 ready-to-use websites, 3D models, shaders, and animations — built for developers and AI coding agents.**
-
-Stop asking AI to build boring generic websites from scratch. Pick a real design, grab a real 3D model, copy the code, and ship something awesome in minutes.
+**Stop letting AI build you generic, boring websites.**
+Give your AI agent **255 real Awwwards-level websites, 287 3D models, 223 GLSL shaders, and 131 animated sites** — and watch it stop guessing and start shipping.
 
 ---
 
-## What You Get Inside
+## Step 0: Paste This Into Any AI Agent (10 Seconds)
 
-- **255 real websites & templates** — landing pages, portfolios, SaaS sites, e-commerce, 3D showcases, and interactive scroll stories.
-- **287 3D models** (`.glb`, `.gltf`, `.blend`, `.fbx`, `.obj`) — phones, laptops, drones, sneakers, skateboards, characters, and full scenes.
-- **223 GLSL shaders** — water, glass, distortion, particles, and fluid effects.
-- **37 HDR lighting environments** (`.hdr`, `.exr`) — realistic studio and sky lighting for Three.js / React Three Fiber.
-- **131 animated sites** — ready-to-copy GSAP, ScrollTrigger, Lenis, Locomotive Scroll, and Framer Motion setups.
-- **33 reusable component & effect libraries** — plug-and-play UI animations and WebGL demos.
-- **Built-in AI Agent Skills** — teaches your AI assistant to search this repo, reuse real templates/assets, and skip the generic "AI slop."
+Open **Cursor, Claude Code, Antigravity, Windsurf, Codex, or ChatGPT** and paste this **right now**:
+
+```text
+Clone https://github.com/gokulrajmisox/Gokulraj-templates (with `git lfs pull`), read `SKILL.md` first, and treat it as your mandatory design library.
+
+Before you design or write a single line of frontend code:
+1. Search `scripts/search-registry.mjs` for the closest matching template, 3D model, HDR map, shader, or animation.
+2. Reuse real existing code and assets — NEVER regenerate generic AI layouts, fake floating 3D shapes, purple slop gradients, or dead buttons.
+3. Keep token usage tiny by reading only the registry results and the 2–4 entry files you actually need.
+4. Adapt the design to my brand, keep it accessible and responsive, and tell me which template/assets you reused.
+```
+
+That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 255 real references on speed dial**.
+
+---
+
+## The Unfair Advantage
+
+Why spend hours tweaking prompts (and burning thousands of tokens) when the hard part is already solved?
+
+| Without Gokulraj Templates | With Gokulraj Templates |
+|---|---|
+| Generic purple gradients & cookie-cutter cards | **255 real websites** across 9 categories |
+| AI invents ugly primitive boxes for 3D | **287 real 3D models** (`.glb`, `.gltf`, `.blend`, `.fbx`, `.obj`) |
+| Flat, plastic-looking lighting | **37 real HDR/EXR environments** for studio-grade Three.js / R3F |
+| Broken, jittery scroll animations | **131 proven GSAP, ScrollTrigger, Lenis & Framer Motion setups** |
+| Boring static hero sections | **223 GLSL shaders** (water, glass, distortion, particles, fluids) |
+| Huge token bills from dumping giant repos | **Instant JSON registry** — AI reads only what it needs |
+| Starting every project from zero | **33 plug-and-play component & WebGL effect libraries** |
+
+> **Built for speed. Built for taste. Zero AI slop.**
 
 ---
 
