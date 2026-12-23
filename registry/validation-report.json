@@ -1,5 +1,5 @@
 {
-  "validatedAt": "2026-12-23T17:21:17.156Z",
+  "validatedAt": "2026-12-23T17:47:10.476Z",
   "status": "PASS",
   "errorCount": 0,
   "warningCount": 0,
@@ -27,7 +27,7 @@
     },
     "markdownLinks": {
       "filesChecked": 16,
-      "linksChecked": 22,
+      "linksChecked": 28,
       "linksBroken": 0
     },
     "envFiles": {
