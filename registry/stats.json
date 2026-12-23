@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-23T17:19:36.664Z",
+  "project": "Gokulraj Templates",
+  "totalTemplates": 255,
+  "totalAssets": 690,
+  "totalScannedFiles": 16988,
+  "totalScannedBytes": 800658771,
+  "totalReusableImplementations": 33,
+  "templatesWith3D": 83,
+  "templatesWithAnimation": 131,
+  "templatesMissingPreviews": 255,
+  "duplicateAssetGroups": 53,
+  "wastedDuplicateBytes": 44364215,
+  "duplicateTemplateNames": 1,
+  "assetBreakdown": {
+    "images": {
+      "count": 139,
+      "sizeBytes": 3618519
+    },
+    "gifs": {
+      "count": 0,
+      "sizeBytes": 0
+    },
+    "videos": {
+      "count": 0,
+      "sizeBytes": 0
+    },
+    "models-3d": {
+      "count": 287,
+      "sizeBytes": 400263092
+    },
+    "textures": {
+      "count": 4,
+      "sizeBytes": 12010664
+    },
+    "hdr-environments": {
+      "count": 37,
+      "sizeBytes": 46927245
+    },
+    "fonts": {
+      "count": 0,
+      "sizeBytes": 0
+    },
+    "svgs-icons": {
+      "count": 0,
+      "sizeBytes": 0
+    },
+    "shaders": {
+      "count": 223,
+      "sizeBytes": 220878
+    }
+  },
+  "licenseBreakdown": {
+    "unknown": 165,
+    "MIT": 68,
+    "ISC": 10,
+    "GPL-3.0": 2,
+    "UNLICENSED": 1,
+    "CC-unspecified": 1,
+    "SEE LICENSE IN http://tympanus.net/codrops/licensing/": 1,
+    "Apache-2.0": 2,
+    "CC0-1.0": 1,
+    "custom-see-file": 4
+  },
+  "licenseStatusBreakdown": {
+    "permissive": 81,
+    "copyleft": 2,
+    "review-required": 7,
+    "unverified": 165
+  }
+}

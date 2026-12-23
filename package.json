@@ -1,0 +1,33 @@
+{
+  "name": "gokulraj-templates",
+  "version": "1.0.0",
+  "description": "An open-source frontend design intelligence library and agent skills collection for reusable templates, 3D assets, animations and token-efficient AI-assisted development.",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "scan": "node scripts/scan-collection.mjs",
+    "search": "node scripts/search-registry.mjs",
+    "validate": "node scripts/validate-library.mjs",
+    "build:registry": "node scripts/scan-collection.mjs && node scripts/validate-library.mjs"
+  },
+  "keywords": [
+    "frontend",
+    "agent-skills",
+    "frontend-design",
+    "threejs",
+    "react-three-fiber",
+    "gsap",
+    "webgl",
+    "design-systems",
+    "ai-agents"
+  ],
+  "author": "Gokulraj (gokulrajmisox)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gokulrajmisox/Gokulraj-templates.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

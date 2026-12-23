@@ -1,0 +1,631 @@
+{
+  "duplicateAssets": [
+    {
+      "sha256": "fd540ead33cf3f86",
+      "count": 5,
+      "sizeBytes": 2457784,
+      "category": "models-3d",
+      "files": [
+        "06-saas-modern/react-bits-animated/src/assets/lanyard/card.glb",
+        "06-saas-modern/react-bits-animated/src/content/Components/Lanyard/card.glb",
+        "06-saas-modern/react-bits-animated/src/tailwind/Components/Lanyard/card.glb",
+        "06-saas-modern/react-bits-animated/src/ts-default/Components/Lanyard/card.glb",
+        "06-saas-modern/react-bits-animated/src/ts-tailwind/Components/Lanyard/card.glb"
+      ]
+    },
+    {
+      "sha256": "9b3d611cadc32c3a",
+      "count": 6,
+      "sizeBytes": 1672140,
+      "category": "hdr-environments",
+      "files": [
+        "04-gaming/bernie-skateboard-customizer/public/hdr/warehouse-hdri.hdr",
+        "04-gaming/qaisar-skateboard-3d/public/hdr/warehouse-hdri.hdr",
+        "06-saas-modern/suburbia-3d-skateboard/public/hdr/warehouse-hdri.hdr",
+        "06-saas-modern/suburbia-3d-skateboard/public/warehouse-hdri.hdr",
+        "06-saas-modern/suburbia-matter-physics/public/hdr/warehouse-hdri.hdr",
+        "06-saas-modern/suburbia-skate-physics/public/hdr/warehouse-hdri.hdr"
+      ]
+    },
+    {
+      "sha256": "579ffd3f575bc300",
+      "count": 9,
+      "sizeBytes": 629720,
+      "category": "models-3d",
+      "files": [
+        "02-apple-product/macbook-3d-landing/public/models/macbook-14.glb",
+        "02-apple-product/macbook-3d-landing/public/models/macbook-16-transformed.glb",
+        "02-apple-product/macbook-3d-landing/public/models/macbook.glb",
+        "02-apple-product/macbook-gsap-jsm/public/models/macbook-14.glb",
+        "02-apple-product/macbook-gsap-jsm/public/models/macbook-16-transformed.glb",
+        "02-apple-product/macbook-gsap-jsm/public/models/macbook.glb",
+        "02-apple-product/macbookpro-3d-aarxn/public/models/macbook-14.glb",
+        "02-apple-product/macbookpro-3d-aarxn/public/models/macbook-16-transformed.glb",
+        "02-apple-product/macbookpro-3d-aarxn/public/models/macbook.glb"
+      ]
+    },
+    {
+      "sha256": "36e30816f5503100",
+      "count": 5,
+      "sizeBytes": 1193932,
+      "category": "models-3d",
+      "files": [
+        "04-gaming/bernie-skateboard-customizer/public/skateboard.bin",
+        "04-gaming/qaisar-skateboard-3d/public/skateboard.bin",
+        "06-saas-modern/suburbia-3d-skateboard/public/skateboard.bin",
+        "06-saas-modern/suburbia-matter-physics/public/skateboard.bin",
+        "06-saas-modern/suburbia-skate-physics/public/skateboard.bin"
+      ]
+    },
+    {
+      "sha256": "6c5b9b44808f2e8b",
+      "count": 6,
+      "sizeBytes": 627896,
+      "category": "models-3d",
+      "files": [
+        "02-apple-product/macbook-3d-landing/public/models/macbook-14-transformed.glb",
+        "02-apple-product/macbook-3d-landing/public/models/macbook-transformed.glb",
+        "02-apple-product/macbook-gsap-jsm/public/models/macbook-14-transformed.glb",
+        "02-apple-product/macbook-gsap-jsm/public/models/macbook-transformed.glb",
+        "02-apple-product/macbookpro-3d-aarxn/public/models/macbook-14-transformed.glb",
+        "02-apple-product/macbookpro-3d-aarxn/public/models/macbook-transformed.glb"
+      ]
+    },
+    {
+      "sha256": "68ef0bef0e02ae20",
+      "count": 3,
+      "sizeBytes": 1453669,
+      "category": "hdr-environments",
+      "files": [
+        "05-hidden-gems/basement-laboratory/public/images/hdrs/studio.hdr",
+        "05-hidden-gems/basement-laboratory/public/images/scale-transmission/studio.hdr",
+        "05-hidden-gems/basement-laboratory/public/images/studio.hdr"
+      ]
+    },
+    {
+      "sha256": "0fdff1e090cdfb4d",
+      "count": 2,
+      "sizeBytes": 2847652,
+      "category": "models-3d",
+      "files": [
+        "01-awwwards-clones/meadlight-pink-drink/public/model/MeadlightBottle.glb",
+        "01-awwwards-clones/meadlight-pink-drink/src/Assets/3d/MeadlightBottle.glb"
+      ]
+    },
+    {
+      "sha256": "1ecf05e509b7f48e",
+      "count": 6,
+      "sizeBytes": 425095,
+      "category": "hdr-environments",
+      "files": [
+        "04-gaming/bernie-skateboard-customizer/public/hdr/warehouse-512.hdr",
+        "04-gaming/qaisar-skateboard-3d/public/hdr/warehouse-512.hdr",
+        "06-saas-modern/suburbia-3d-skateboard/public/hdr/warehouse-512.hdr",
+        "06-saas-modern/suburbia-3d-skateboard/public/warehouse-512.hdr",
+        "06-saas-modern/suburbia-matter-physics/public/hdr/warehouse-512.hdr",
+        "06-saas-modern/suburbia-skate-physics/public/hdr/warehouse-512.hdr"
+      ]
+    },
+    {
+      "sha256": "6f4b01027858cbc5",
+      "count": 3,
+      "sizeBytes": 639284,
+      "category": "models-3d",
+      "files": [
+        "02-apple-product/macbook-3d-landing/public/models/macbook-16.glb",
+        "02-apple-product/macbook-gsap-jsm/public/models/macbook-16.glb",
+        "02-apple-product/macbookpro-3d-aarxn/public/models/macbook-16.glb"
+      ]
+    },
+    {
+      "sha256": "a628339ba9960424",
+      "count": 2,
+      "sizeBytes": 887328,
+      "category": "models-3d",
+      "files": [
+        "02-apple-product/iphone-15-jsm/public/models/scene.glb",
+        "02-apple-product/iphone-15-pro/public/models/scene.glb"
+      ]
+    },
+    {
+      "sha256": "2b8ad2d33455a8f7",
+      "count": 25,
+      "sizeBytes": 25931,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/awwwards-miti-navi/public/favicon.ico",
+        "01-awwwards-clones/nextjs-animated-slider/public/favicon.ico",
+        "01-awwwards-clones/olivier-awwwards-landing/src/app/favicon.ico",
+        "01-awwwards-clones/olivier-awwwards-nextjs/src/app/favicon.ico",
+        "01-awwwards-clones/olivier-landing/src/app/favicon.ico",
+        "01-awwwards-clones/r3f-dogstudio/src/app/favicon.ico",
+        "01-awwwards-clones/thakuma-zajno-digital/src/app/favicon.ico",
+        "03-fashion-agency/norrav-studio/src/app/favicon.ico",
+        "05-hidden-gems/linear-vaporwave-r3f/public/favicon.ico",
+        "05-hidden-gems/olivier-glass-webgl/src/app/favicon.ico",
+        "05-hidden-gems/stable-fluid-r3f/public/favicon.ico",
+        "06-saas-modern/codesandbox-framer-clone/public/favicon.ico",
+        "06-saas-modern/cruip-open-react-template/public/favicon.ico",
+        "06-saas-modern/cruip-tailwind-landing/public/favicon.ico",
+        "06-saas-modern/framer-website-clone/public/favicon.ico",
+        "06-saas-modern/github-clone-framer/app/favicon.ico",
+        "06-saas-modern/gonzalo-saas-landing/app/favicon.ico",
+        "06-saas-modern/karthik-saas-dark/src/app/favicon.ico",
+        "06-saas-modern/liquid-glass-react/liquid-glass-example/public/favicon.ico",
+        "06-saas-modern/musee-r3f-framer/app/favicon.ico",
+        "06-saas-modern/olivier-cards-parallax/src/app/favicon.ico",
+        "06-saas-modern/olivier-parallax-lenis/src/app/favicon.ico",
+        "06-saas-modern/raft-saas-gsap/src/app/favicon.ico",
+        "06-saas-modern/stripe-navbar-framer/public/favicon.ico",
+        "07-new-batch/linear-homepage-gsap/app/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "9d25277076d7aeb8",
+      "count": 6,
+      "sizeBytes": 108711,
+      "category": "hdr-environments",
+      "files": [
+        "04-gaming/bernie-skateboard-customizer/public/hdr/warehouse-256.hdr",
+        "04-gaming/qaisar-skateboard-3d/public/hdr/warehouse-256.hdr",
+        "06-saas-modern/suburbia-3d-skateboard/public/hdr/warehouse-256.hdr",
+        "06-saas-modern/suburbia-3d-skateboard/public/warehouse-256.hdr",
+        "06-saas-modern/suburbia-matter-physics/public/hdr/warehouse-256.hdr",
+        "06-saas-modern/suburbia-skate-physics/public/hdr/warehouse-256.hdr"
+      ]
+    },
+    {
+      "sha256": "379e5bb487740842",
+      "count": 2,
+      "sizeBytes": 464434,
+      "category": "models-3d",
+      "files": [
+        "05-hidden-gems/r3f-atmos-awwwards/public/models/cloud/model.gltf",
+        "05-hidden-gems/r3f-atmos-madewill/public/models/cloud/model.gltf"
+      ]
+    },
+    {
+      "sha256": "565bbfe0e78f9498",
+      "count": 2,
+      "sizeBytes": 429332,
+      "category": "models-3d",
+      "files": [
+        "05-hidden-gems/r3f-atmos-awwwards/public/models/airplane/model.glb",
+        "05-hidden-gems/r3f-atmos-madewill/public/models/airplane/model.glb"
+      ]
+    },
+    {
+      "sha256": "6b90ecfce248591a",
+      "count": 2,
+      "sizeBytes": 338524,
+      "category": "textures",
+      "files": [
+        "05-hidden-gems/matiasngf-r3f-shaders/space-ships/public/textures/earth/2k_earth_specular_map.tif",
+        "05-hidden-gems/matiasngf-r3f-shaders/three-solar-system/public/textures/earth/2k_earth_specular_map.tif"
+      ]
+    },
+    {
+      "sha256": "44fadea9ab16494c",
+      "count": 10,
+      "sizeBytes": 15086,
+      "category": "images",
+      "files": [
+        "05-hidden-gems/akella-distorted-pixels/favicon.ico",
+        "05-hidden-gems/akella-exploding-objects/favicon.ico",
+        "05-hidden-gems/akella-fake3d-parallax/favicon.ico",
+        "05-hidden-gems/akella-webgl-image-transitions/favicon.ico",
+        "05-hidden-gems/akella-webgl-transitions/favicon.ico",
+        "05-hidden-gems/bizarro-circular-gallery/favicon.ico",
+        "05-hidden-gems/bizarro-webgl-gallery/favicon.ico",
+        "05-hidden-gems/codrops-kinetic-type/src/favicon.ico",
+        "05-hidden-gems/codrops-morphing-shapes/favicon.ico",
+        "05-hidden-gems/codrops-rain-webgl/demo/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "273be61c4d44052f",
+      "count": 10,
+      "sizeBytes": 15086,
+      "category": "images",
+      "files": [
+        "05-hidden-gems/codrops-image-to-content/src/favicon.ico",
+        "05-hidden-gems/codrops-noise-transition/public/favicon.ico",
+        "05-hidden-gems/codrops-scroll-grid/src/favicon.ico",
+        "06-saas-modern/codrops-columns-rows/favicon.ico",
+        "06-saas-modern/codrops-grid-slider/favicon.ico",
+        "06-saas-modern/codrops-pixel-transition/favicon.ico",
+        "06-saas-modern/codrops-scroll-layout/favicon.ico",
+        "07-new-batch/audio-particles-3d/favicon.ico",
+        "07-new-batch/audio-particles-3d/public/img/favicon.ico",
+        "07-new-batch/supahfunk-webgl-carousel/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "810d0b2cad55b3c9",
+      "count": 2,
+      "sizeBytes": 133296,
+      "category": "models-3d",
+      "files": [
+        "05-hidden-gems/matiasngf-r3f-shaders/space-ships/public/models/shiba/scene.bin",
+        "05-hidden-gems/matiasngf-r3f-shaders/three-simple/public/models/shiba/scene.bin"
+      ]
+    },
+    {
+      "sha256": "8d220014a6c4ff46",
+      "count": 2,
+      "sizeBytes": 101251,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/musabhassan-awwwards-hm/static/favicon.ico",
+        "05-hidden-gems/musab-svelte-threejs/static/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "eaa830e0f2be0538",
+      "count": 5,
+      "sizeBytes": 12334,
+      "category": "models-3d",
+      "files": [
+        "04-gaming/bernie-skateboard-customizer/public/skateboard.gltf",
+        "04-gaming/qaisar-skateboard-3d/public/skateboard.gltf",
+        "06-saas-modern/suburbia-3d-skateboard/public/skateboard.gltf",
+        "06-saas-modern/suburbia-matter-physics/public/skateboard.gltf",
+        "06-saas-modern/suburbia-skate-physics/public/skateboard.gltf"
+      ]
+    },
+    {
+      "sha256": "8bf5d72cfd55ac30",
+      "count": 3,
+      "sizeBytes": 15406,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/sanidhyy-zentry-three/public/favicon.ico",
+        "04-gaming/gaming-website-gsap/public/favicon.ico",
+        "04-gaming/sanidhyy-game-website/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "fb931c2dfead72a5",
+      "count": 2,
+      "sizeBytes": 15406,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/chanirulk-crue-creative/public/favicon.ico",
+        "03-fashion-agency/crue-creative/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "5277ab8e3da071f8",
+      "count": 2,
+      "sizeBytes": 15406,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/maggi-sotd-1/public/favicon.ico",
+        "01-awwwards-clones/maggi-sotd-1/shared/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "2e8dc8c657282a2f",
+      "count": 2,
+      "sizeBytes": 15406,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/thakuma-elementis/app/favicon.ico",
+        "06-saas-modern/elementis-neovimmer/app/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "c7ed71240e36f601",
+      "count": 2,
+      "sizeBytes": 15406,
+      "category": "images",
+      "files": [
+        "06-saas-modern/elementis-clone/app/favicon.ico",
+        "06-saas-modern/elementis-clone/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "62117a0d53bace20",
+      "count": 2,
+      "sizeBytes": 15406,
+      "category": "images",
+      "files": [
+        "06-saas-modern/metaverse-landing/public/favicon.ico",
+        "06-saas-modern/metaverse-landing/starter_repo/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "2e4cee77f37715a0",
+      "count": 2,
+      "sizeBytes": 15086,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/bizarro-portfolio-2020/public/favicon.ico",
+        "01-awwwards-clones/bizarro-portfolio-2020/shared/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "b9e0c239b57dfb22",
+      "count": 2,
+      "sizeBytes": 15086,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/frontendfyi-linear-rebuild/public/favicon.ico",
+        "01-awwwards-clones/linear-app-rebuild/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "f42ca92757397eaa",
+      "count": 2,
+      "sizeBytes": 15086,
+      "category": "images",
+      "files": [
+        "05-hidden-gems/bruno-folio-2019/src/favicon/favicon.ico",
+        "05-hidden-gems/bruno-folio-2019/static/favicon/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "7fb84c01bc80b21a",
+      "count": 3,
+      "sizeBytes": 7406,
+      "category": "images",
+      "files": [
+        "05-hidden-gems/basement-laboratory/public/favicon.ico",
+        "05-hidden-gems/basement-scrollytelling/docs/public/favicon.ico",
+        "05-hidden-gems/basement-scrollytelling/website/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "3d10f7da6c603178",
+      "count": 4,
+      "sizeBytes": 3870,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/awwwards-horizontal-scroll/public/favicon.ico",
+        "01-awwwards-clones/chanirulk-teren/public/favicon.ico",
+        "01-awwwards-clones/meadlight-pink-drink/public/favicon.ico",
+        "06-saas-modern/spline-3d-landing/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "958ebe1bfb278e47",
+      "count": 2,
+      "sizeBytes": 7859,
+      "category": "models-3d",
+      "files": [
+        "05-hidden-gems/matiasngf-r3f-shaders/space-ships/public/models/shiba/shiba.gltf",
+        "05-hidden-gems/matiasngf-r3f-shaders/three-simple/public/models/shiba/shiba.gltf"
+      ]
+    },
+    {
+      "sha256": "313cb2c4d3c244ef",
+      "count": 2,
+      "sizeBytes": 7321,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/capsule-moyra/frontend/src/assets/favicon.ico",
+        "01-awwwards-clones/capsule-showrav-react19/frontend/src/assets/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "b1d3060f31a96607",
+      "count": 6,
+      "sizeBytes": 954,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P10-Details/src/shaders/spectrum.vert",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P5-Shaders/src/shaders/spectrum.vert",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P6-AudioReactors/src/shaders/spectrum.vert",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P7-Particles/src/shaders/spectrum.vert",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P8-GUIAndCustomization/src/shaders/spectrum.vert",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P9-LetsAddUI/src/shaders/spectrum.vert"
+      ]
+    },
+    {
+      "sha256": "7bc3a7907dffcd58",
+      "count": 2,
+      "sizeBytes": 4331,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/ochi-design/public/favicon.ico",
+        "01-awwwards-clones/ochi-devwithzain/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "ffc65885a2121141",
+      "count": 2,
+      "sizeBytes": 3150,
+      "category": "images",
+      "files": [
+        "01-awwwards-clones/tabrizz-kinetic-gsap/public/favicon.ico",
+        "01-awwwards-clones/wrongakram-ar-episode1/public/favicon.ico"
+      ]
+    },
+    {
+      "sha256": "3a34f5b1ae4a510b",
+      "count": 2,
+      "sizeBytes": 2553,
+      "category": "shaders",
+      "files": [
+        "05-hidden-gems/akella-webgl-hover/js/post/fragment.glsl",
+        "05-hidden-gems/akella-webgl-mouseover/js/post/fragment.glsl"
+      ]
+    },
+    {
+      "sha256": "e8cc70eb02789be6",
+      "count": 3,
+      "sizeBytes": 1087,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P10-Details/src/shaders/spectrum.frag",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P8-GUIAndCustomization/src/shaders/spectrum.frag",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P9-LetsAddUI/src/shaders/spectrum.frag"
+      ]
+    },
+    {
+      "sha256": "e5c8ca6e0334d6b0",
+      "count": 3,
+      "sizeBytes": 1054,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P5-Shaders/src/shaders/spectrum.frag",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P6-AudioReactors/src/shaders/spectrum.frag",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P7-Particles/src/shaders/spectrum.frag"
+      ]
+    },
+    {
+      "sha256": "877676ac8f49e697",
+      "count": 3,
+      "sizeBytes": 507,
+      "category": "shaders",
+      "files": [
+        "05-hidden-gems/bizarro-circular-gallery/app/shaders/image-fragment.glsl",
+        "05-hidden-gems/bizarro-webgl-gallery/app/demo-1/fragment.glsl",
+        "05-hidden-gems/bizarro-webgl-gallery/app/demo-2/fragment.glsl"
+      ]
+    },
+    {
+      "sha256": "1f7a6e9686b84ac9",
+      "count": 2,
+      "sizeBytes": 624,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/bizarro-portfolio-2020/app/shaders/fragment.glsl",
+        "01-awwwards-clones/maggi-sotd-2/app/shaders/fragment.glsl"
+      ]
+    },
+    {
+      "sha256": "166eaea6f07a5552",
+      "count": 2,
+      "sizeBytes": 608,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P3-FromBlenderToBrowser/src/shaders/simple.vert",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P4-ModelManipulation/src/shaders/simple.vert"
+      ]
+    },
+    {
+      "sha256": "8adc16a4c3c8040d",
+      "count": 3,
+      "sizeBytes": 303,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/bizarro-portfolio-2024/app/shaders/background-vertex.glsl",
+        "01-awwwards-clones/bizarro-portfolio-2024/app/shaders/media-vertex.glsl",
+        "01-awwwards-clones/bizarro-portfolio-2024/app/shaders/text-vertex.glsl"
+      ]
+    },
+    {
+      "sha256": "c92d0c7fb8de1fea",
+      "count": 2,
+      "sizeBytes": 559,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/bizarro-portfolio-2020/app/shaders/vertex.glsl",
+        "01-awwwards-clones/maggi-sotd-2/app/shaders/vertex.glsl"
+      ]
+    },
+    {
+      "sha256": "af3c5bc905011637",
+      "count": 5,
+      "sizeBytes": 125,
+      "category": "shaders",
+      "files": [
+        "05-hidden-gems/bruno-folio-2019/src/shaders/blur/vertex.glsl",
+        "05-hidden-gems/bruno-folio-2019/src/shaders/floorShadow/vertex.glsl",
+        "05-hidden-gems/bruno-folio-2019/src/shaders/glows/vertex.glsl",
+        "05-hidden-gems/bruno-folio-2019/src/shaders/projectBoard/vertex.glsl",
+        "05-hidden-gems/bruno-folio-2019/src/shaders/shadow/vertex.glsl"
+      ]
+    },
+    {
+      "sha256": "9467b51c8480d864",
+      "count": 2,
+      "sizeBytes": 279,
+      "category": "shaders",
+      "files": [
+        "05-hidden-gems/akella-webgl-hover/js/shader/fragment.glsl",
+        "05-hidden-gems/akella-webgl-mouseover/js/shader/fragment.glsl"
+      ]
+    },
+    {
+      "sha256": "b0c975011705d3a7",
+      "count": 2,
+      "sizeBytes": 250,
+      "category": "shaders",
+      "files": [
+        "05-hidden-gems/akella-webgl-hover/js/post/vertex.glsl",
+        "05-hidden-gems/akella-webgl-mouseover/js/post/vertex.glsl"
+      ]
+    },
+    {
+      "sha256": "ee41e7b803efe66e",
+      "count": 2,
+      "sizeBytes": 250,
+      "category": "shaders",
+      "files": [
+        "05-hidden-gems/akella-webgl-hover/js/shader/vertex.glsl",
+        "05-hidden-gems/akella-webgl-mouseover/js/shader/vertex.glsl"
+      ]
+    },
+    {
+      "sha256": "161748987cb19942",
+      "count": 2,
+      "sizeBytes": 245,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/maggi-sotd-2/app/shaders/bg_vert.glsl",
+        "01-awwwards-clones/maggi-sotd-2/app/shaders/blob_vert.glsl"
+      ]
+    },
+    {
+      "sha256": "18d9c052147f0b60",
+      "count": 2,
+      "sizeBytes": 231,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/bizarro-portfolio-2024/app/shaders/background-fragment.glsl",
+        "01-awwwards-clones/bizarro-portfolio-2024/app/shaders/text-fragment.glsl"
+      ]
+    },
+    {
+      "sha256": "c0363b8d8e1528d3",
+      "count": 2,
+      "sizeBytes": 199,
+      "category": "shaders",
+      "files": [
+        "05-hidden-gems/floema-awwwards-course/app/shaders/home-fragment.glsl",
+        "05-hidden-gems/floema-awwwards-course/app/shaders/plane-fragment.glsl"
+      ]
+    },
+    {
+      "sha256": "39d4a1fbe1868537",
+      "count": 2,
+      "sizeBytes": 148,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P3-FromBlenderToBrowser/src/shaders/simple.frag",
+        "01-awwwards-clones/marius-awwwards-webgl-course/demos/IBC-SoundPillards/P4-ModelManipulation/src/shaders/simple.frag"
+      ]
+    },
+    {
+      "sha256": "6f38483c44e167d4",
+      "count": 2,
+      "sizeBytes": 129,
+      "category": "shaders",
+      "files": [
+        "01-awwwards-clones/resn-clone/assets/js/view/modules/background/interactive/awwward/lighter/shaders/burn_vs.glsl",
+        "01-awwwards-clones/resn-clone/assets/js/view/modules/background/interactive/awwward/projects/shaders/vs.glsl"
+      ]
+    }
+  ],
+  "duplicateTemplateNames": [
+    {
+      "name": "maggi-webgl-portfolio",
+      "paths": [
+        "01-awwwards-clones/maggi-webgl-portfolio",
+        "05-hidden-gems/maggi-webgl-portfolio"
+      ]
+    }
+  ]
+}

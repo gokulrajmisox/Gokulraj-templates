@@ -1,0 +1,3597 @@
+[
+  {
+    "id": "adidas-awwwards",
+    "cat": "e-commerce",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 6,
+    "lic": "unknown",
+    "path": "03-fashion-agency/adidas-awwwards",
+    "desc": "A polished, scroll-animated 3D landing page built with Next.js, React Three Fiber, Three.j"
+  },
+  {
+    "id": "adityay-awwwards-video-prod",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/adityay-awwwards-video-prod",
+    "desc": "Presenting an extraordinary video production studio website, inspired by the captivating d"
+  },
+  {
+    "id": "agency-gsap-framer",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "SCSS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/agency-gsap-framer",
+    "desc": "> Explore my personal website's source code - you may like it"
+  },
+  {
+    "id": "airpods-pro",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "02-apple-product/airpods-pro",
+    "desc": "This is a clone of the official Apple AirPods Pro website."
+  },
+  {
+    "id": "ajay-gsap-awwwards",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/ajay-gsap-awwwards",
+    "desc": "This is a clone of SOTD in awwwards.com"
+  },
+  {
+    "id": "akella-distorted-pixels",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Three.js",
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/akella-distorted-pixels",
+    "desc": "Distorting pixels with DataTexture, based on Infinite Bad Guy website"
+  },
+  {
+    "id": "akella-exploding-objects",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "GLSL"
+    ],
+    "assets3d": 6,
+    "lic": "unknown",
+    "path": "05-hidden-gems/akella-exploding-objects",
+    "desc": "An exploding objects effect inspired by Kubrick Life Website: 3D Motion."
+  },
+  {
+    "id": "akella-fake3d-parallax",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/akella-fake3d-parallax",
+    "desc": "An interactive \"fake\" 3D effect for images with plain WebGL."
+  },
+  {
+    "id": "akella-webgl-hover",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "Three.js",
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/akella-webgl-hover",
+    "desc": "A simple tutorial on how to achieve an interactive mouseover/hover effect on images in som"
+  },
+  {
+    "id": "akella-webgl-image-transitions",
+    "cat": "interactive-storytelling",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/akella-webgl-image-transitions",
+    "desc": "A set of interesting looking image transitions including distortion and warp effects made "
+  },
+  {
+    "id": "akella-webgl-mouseover",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Three.js",
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/akella-webgl-mouseover",
+    "desc": "A simple tutorial on how to achieve an interactive mouseover/hover effect on images in som"
+  },
+  {
+    "id": "akella-webgl-transitions",
+    "cat": "interactive-storytelling",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/akella-webgl-transitions",
+    "desc": "A set of interesting looking image transitions including distortion and warp effects made "
+  },
+  {
+    "id": "aladino-dom-webgl",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/aladino-dom-webgl",
+    "desc": "Aladino is a tiny and dependency-free javascript library that allows to enhance your site "
+  },
+  {
+    "id": "ali-sanati-r3f-gsap",
+    "cat": "portfolios",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 1,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/ali-sanati-r3f-gsap",
+    "desc": "This is a fully animated, interactive, 3D developer portfolio designed to impress clients,"
+  },
+  {
+    "id": "animate-text-gsap",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "05-hidden-gems/animate-text-gsap",
+    "desc": "Animate Text is a no-code wrapper for GSAP to easily add award winning text animations to "
+  },
+  {
+    "id": "animate-ui-motion",
+    "cat": "saas-websites",
+    "type": "component-library",
+    "stack": [
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/animate-ui-motion",
+    "desc": "A fully animated, open-source component distribution built with React, TypeScript, Tailwin"
+  },
+  {
+    "id": "apple-vision-pro-2",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "02-apple-product/apple-vision-pro-2",
+    "desc": "An Awesome apple-vision-pro site clone Projects!"
+  },
+  {
+    "id": "apple-vision-pro-canvas",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "07-new-batch/apple-vision-pro-canvas",
+    "desc": "Welcome to the innovative world of Apple Vision Pro – where technology meets vision in a h"
+  },
+  {
+    "id": "audio-particles-3d",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "Vite",
+      "SCSS",
+      "Three.js",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "07-new-batch/audio-particles-3d",
+    "desc": "Learn how to create a music visualizer in Three.js, inspired by ARKx's work for Coala Musi"
+  },
+  {
+    "id": "aurora-landing-nextjs",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/aurora-landing-nextjs",
+    "desc": "一个现代、优雅且动画丰富的落地页模板，基于 Next.js 13+、Tailwind CSS 和 Framer Motion 构建。"
+  },
+  {
+    "id": "awesome-casestudy-list",
+    "cat": "editorial-websites",
+    "type": "template",
+    "stack": [],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/awesome-casestudy-list",
+    "desc": "Apr 29, 2022 - Plongez dans Lyon - WebGL scene case study by @webdesignml"
+  },
+  {
+    "id": "awesome-landing-pages-ref",
+    "cat": "landing-pages",
+    "type": "reference",
+    "stack": [
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "awesome-landing-pages-ref",
+    "desc": "beautiful landing pages"
+  },
+  {
+    "id": "awwward-rebuild-2",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "SCSS",
+      "Three.js",
+      "CurtainsJS",
+      "GSAP",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "05-hidden-gems/awwward-rebuild-2",
+    "desc": "complete home page (not-responsive)"
+  },
+  {
+    "id": "awwward-webgl-rebuild",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "CurtainsJS",
+      "GSAP",
+      "Locomotive Scroll",
+      "Barba.js"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "01-awwwards-clones/awwward-webgl-rebuild",
+    "desc": "Awwward website rebuild. Full webpages with page transitions, text reveal animations, webg"
+  },
+  {
+    "id": "awwwards-gaming-sdinesh",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "04-gaming/awwwards-gaming-sdinesh",
+    "desc": "> Award-winning gaming landing page featuring cutting-edge 3D animations, scroll-triggered"
+  },
+  {
+    "id": "awwwards-horizontal-scroll",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "React",
+      "SCSS",
+      "GSAP",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/awwwards-horizontal-scroll",
+    "desc": "This project was bootstrapped with Create React App."
+  },
+  {
+    "id": "awwwards-miti-navi",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/awwwards-miti-navi",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "axel-svg-mask-scroll",
+    "cat": "portfolios",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/axel-svg-mask-scroll",
+    "desc": "Axel Vanhessche's portfolio (https://axelvanhessche.com/) stands as an Awwwards-awarded we"
+  },
+  {
+    "id": "background-snippets-ibelick",
+    "cat": "saas-websites",
+    "type": "component-library",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/background-snippets-ibelick",
+    "desc": "Collection of modern, background snippets."
+  },
+  {
+    "id": "barba-page-transitions",
+    "cat": "interactive-storytelling",
+    "type": "shader-demo",
+    "stack": [
+      "SCSS"
+    ],
+    "assets3d": 0,
+    "lic": "GPL-3.0",
+    "path": "07-new-batch/barba-page-transitions",
+    "desc": "Smooth page transition using BarbaJS and GSAP."
+  },
+  {
+    "id": "basement-challenge-micro",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/basement-challenge-micro",
+    "desc": "We have to implement a Figma design (the design team worked very hard on the figma file, b"
+  },
+  {
+    "id": "basement-laboratory",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "SCSS"
+    ],
+    "assets3d": 46,
+    "lic": "unknown",
+    "path": "05-hidden-gems/basement-laboratory",
+    "desc": "A minimalist boilerplate — Next.js with TypeScript."
+  },
+  {
+    "id": "basement-scrollytelling",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "TypeScript",
+      "SCSS"
+    ],
+    "assets3d": 2,
+    "lic": "MIT",
+    "path": "05-hidden-gems/basement-scrollytelling",
+    "desc": "BSMNT Scrollytelling is a library for creating Scrollytelling animations. It's powered by "
+  },
+  {
+    "id": "bernie-skateboard-customizer",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 5,
+    "lic": "MIT",
+    "path": "04-gaming/bernie-skateboard-customizer",
+    "desc": "This repository contains the code and resources for building a 3D Skateboard Customizer Ap"
+  },
+  {
+    "id": "bizarro-circular-gallery",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "SCSS",
+      "OGL",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/bizarro-circular-gallery",
+    "desc": "A tutorial explaining how to build an infinite circular gallery using WebGL with OGL and G"
+  },
+  {
+    "id": "bizarro-portfolio-2020",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "SCSS",
+      "OGL",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/bizarro-portfolio-2020",
+    "desc": "This is the repository of Bizarro portfolio. The website was submitted to Awwwards in Dece"
+  },
+  {
+    "id": "bizarro-portfolio-2024",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "SCSS",
+      "OGL",
+      "GLSL",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/bizarro-portfolio-2024",
+    "desc": "Luis Bizarro's portfolio from 2024. Site of the Day on Awwwards at June 14, 2024."
+  },
+  {
+    "id": "bizarro-webgl-gallery",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "SCSS",
+      "OGL",
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/bizarro-webgl-gallery",
+    "desc": "A tutorial explaining how to build an infinite scrolling gallery using WebGL with OGL and "
+  },
+  {
+    "id": "brainwave-ai-landing",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/brainwave-ai-landing",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "brainwave-jsm-9k",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/brainwave-jsm-9k",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "bruno-folio-2019",
+    "cat": "portfolios",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 94,
+    "lic": "MIT",
+    "path": "05-hidden-gems/bruno-folio-2019",
+    "desc": "Download Node.js."
+  },
+  {
+    "id": "bruno-room-3d",
+    "cat": "portfolios",
+    "type": "3d-showcase",
+    "stack": [
+      "Three.js",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 8,
+    "lic": "UNLICENSED",
+    "path": "05-hidden-gems/bruno-room-3d",
+    "desc": "Download Node.js."
+  },
+  {
+    "id": "camera-webgi-ektogamat",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "TypeScript",
+      "WebGI",
+      "GSAP"
+    ],
+    "assets3d": 2,
+    "lic": "CC-unspecified",
+    "path": "02-apple-product/camera-webgi-ektogamat",
+    "desc": "JavaScript and TypeScript example starter project"
+  },
+  {
+    "id": "capsule-moyra",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/capsule-moyra",
+    "desc": "A faithful React.js clone of the \"awwwards\" (Awwwards.com) SOTD-winning \"Capsule\" website "
+  },
+  {
+    "id": "capsule-showrav-react19",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/capsule-showrav-react19",
+    "desc": "A faithful React.js clone of the \"awwwards\" (Awwwards.com) SOTD-winning \"Capsule\" website "
+  },
+  {
+    "id": "chanirulk-caliann",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-caliann",
+    "desc": "This Website was crafted by - @chaniru.lk - instagram"
+  },
+  {
+    "id": "chanirulk-calvin-studio",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-calvin-studio",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-crue-creative",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "GSAP",
+      "Framer Motion",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-crue-creative",
+    "desc": "For more designs and inspiring website development /"
+  },
+  {
+    "id": "chanirulk-diabla",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-diabla",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-digitalwerk",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-digitalwerk",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-garoa",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-garoa",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-infrared",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-infrared",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-jacob-mckee",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-jacob-mckee",
+    "desc": "Awwwards-remake-Jacob McKee HTML5 CSS3 JAVASCRIPT"
+  },
+  {
+    "id": "chanirulk-manoverboard",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-manoverboard",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-metaluxe",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "GSAP",
+      "Framer Motion",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-metaluxe",
+    "desc": "Awwwards remake | METALUXE | HTML5 CSS3 REACT JSX LOCOMOTIVE SCROLL"
+  },
+  {
+    "id": "chanirulk-miranda-paper",
+    "cat": "editorial-websites",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-miranda-paper",
+    "desc": "For more designs and inspiring website development /"
+  },
+  {
+    "id": "chanirulk-moheim",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-moheim",
+    "desc": "Awwwards-remake-MOHEIM HTML5 CSS3 JAVASCRIPT"
+  },
+  {
+    "id": "chanirulk-ore",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-ore",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-personal-v1",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-personal-v1",
+    "desc": "Awwwards remake | CHANIRU Personal Portfolio HTML JAVA CSS3"
+  },
+  {
+    "id": "chanirulk-personal-v2",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "React",
+      "GSAP",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-personal-v2",
+    "desc": "Awwwards remake | CHANIRU V2  REACT JS CSS3 HTML5"
+  },
+  {
+    "id": "chanirulk-ranboo-fashion",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-ranboo-fashion",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-re-grocery",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-re-grocery",
+    "desc": "Awwwards remake | RE GROCERY HTML5 CSS3 JAVA"
+  },
+  {
+    "id": "chanirulk-sol-ace",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-sol-ace",
+    "desc": "Follow on instagram - @chaniru.lk"
+  },
+  {
+    "id": "chanirulk-teren",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-teren",
+    "desc": "This Website was crafted by - @chaniru.lk - instagram"
+  },
+  {
+    "id": "chanirulk-vestiaire",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-vestiaire",
+    "desc": "Awwwards remake | VESTIAIRE COLLECTIVE HTML5 CSS3 JAVA"
+  },
+  {
+    "id": "chanirulk-vibor",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-vibor",
+    "desc": "This Website was crafted by - @chaniru.lk - instagram"
+  },
+  {
+    "id": "chanirulk-we-on-architectural",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chanirulk-we-on-architectural",
+    "desc": "Follow on instagram - @chaniru.lk / @chanirulk.codes"
+  },
+  {
+    "id": "chiara-luzzana-original-sotd",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [],
+    "assets3d": 2,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/chiara-luzzana-original-sotd",
+    "desc": "This repo is under copyright."
+  },
+  {
+    "id": "chirag-saas-layers",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/chirag-saas-layers",
+    "desc": "A responsive and modern SaaS landing page built using Next.js, TailwindCSS, and Framer Mot"
+  },
+  {
+    "id": "chrhi-faria-dark-saas",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/chrhi-faria-dark-saas",
+    "desc": "Welcome to Faria, a premium SaaS landing page template designed to help you kickstart your"
+  },
+  {
+    "id": "cocktails-gsap-jsm",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/cocktails-gsap-jsm",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "codedev-astro-threejs",
+    "cat": "saas-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Astro",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js",
+      "GSAP"
+    ],
+    "assets3d": 1,
+    "lic": "MIT",
+    "path": "06-saas-modern/codedev-astro-threejs",
+    "desc": "Fictional landing page about a consulting firm. Made with Astro, Tailwind, GSAP and Three."
+  },
+  {
+    "id": "codesandbox-framer-clone",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/codesandbox-framer-clone",
+    "desc": "Discover the world of stunning scroll animations with this Next.js project! Rebuilding par"
+  },
+  {
+    "id": "codrops-3d-carousel",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/codrops-3d-carousel",
+    "desc": "A scroll based 3D carousel animation with a page transition effect."
+  },
+  {
+    "id": "codrops-cinematic-scroll",
+    "cat": "interactive-storytelling",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 1,
+    "lic": "unknown",
+    "path": "05-hidden-gems/codrops-cinematic-scroll",
+    "desc": "Demos for the tutorial on how to build smooth, immersive 3D scroll experiences using GSAP,"
+  },
+  {
+    "id": "codrops-columns-rows",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/codrops-columns-rows",
+    "desc": "Scroll-driven animations for columns and rows powered by GSAP."
+  },
+  {
+    "id": "codrops-fullscreen-transitions",
+    "cat": "interactive-storytelling",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/codrops-fullscreen-transitions",
+    "desc": "FullscreenLayoutPageTransitions"
+  },
+  {
+    "id": "codrops-grid-slider",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/codrops-grid-slider",
+    "desc": "Some ideas for grid to slideshow switch animations using GSAP's Flip plugin."
+  },
+  {
+    "id": "codrops-image-to-content",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/codrops-image-to-content",
+    "desc": "A simple scroll effect and page transition inspired by Vitalii Burhonskyi’s Dribbble shot."
+  },
+  {
+    "id": "codrops-kinetic-type",
+    "cat": "interactive-storytelling",
+    "type": "shader-demo",
+    "stack": [
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/codrops-kinetic-type",
+    "desc": "A concept for a kinetic typography based page transition where background letters come int"
+  },
+  {
+    "id": "codrops-morphing-shapes",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/codrops-morphing-shapes",
+    "desc": "A decorative website background effect where SVG shapes morph and transform on scroll."
+  },
+  {
+    "id": "codrops-noise-transition",
+    "cat": "interactive-storytelling",
+    "type": "shader-demo",
+    "stack": [
+      "React",
+      "Vite",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 2,
+    "lic": "unknown",
+    "path": "05-hidden-gems/codrops-noise-transition",
+    "desc": "This WebGL experiment explores two visual effects: a texture transition on a 3D can model "
+  },
+  {
+    "id": "codrops-pixel-transition",
+    "cat": "editorial-websites",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/codrops-pixel-transition",
+    "desc": "Ideas for pixel page transitions based on an animation by Niccolò Miranda."
+  },
+  {
+    "id": "codrops-rain-webgl",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "SEE LICENSE IN http://tympanus.net/codrops/licensing/",
+    "path": "05-hidden-gems/codrops-rain-webgl",
+    "desc": "Rain Effects with WebGL and Canvas"
+  },
+  {
+    "id": "codrops-scroll-grid",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/codrops-scroll-grid",
+    "desc": "Scroll animations for images when they enter/leave the viewport"
+  },
+  {
+    "id": "codrops-scroll-layout",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/codrops-scroll-layout",
+    "desc": "An exploration of different scroll based layout switch animations."
+  },
+  {
+    "id": "codrops-scroll-text",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/codrops-scroll-text",
+    "desc": "On-scroll animations for typogrphic elements with GSAP inspired by this shot from satto.st"
+  },
+  {
+    "id": "crue-creative",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "React",
+      "GSAP",
+      "Framer Motion",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "03-fashion-agency/crue-creative",
+    "desc": "For more designs and inspiring website development /"
+  },
+  {
+    "id": "cruip-open-react-template",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/cruip-open-react-template",
+    "desc": "Open is a free React / Next.js landing page template built with Tailwind CSS for developer"
+  },
+  {
+    "id": "cruip-tailwind-landing",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/cruip-tailwind-landing",
+    "desc": "Simple Light is a free landing page template built on top of TailwindCSS and fully coded i"
+  },
+  {
+    "id": "curtainsjs-dom-webgl",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/curtainsjs-dom-webgl",
+    "desc": "<h2>What is it ?</h2> <p> Shaders are the next front-end web developpment big thing, with "
+  },
+  {
+    "id": "cynthia-ugwu-locomotive",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "SCSS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/cynthia-ugwu-locomotive",
+    "desc": "Cynthia Ugwu's website has been featured in Awwwards and has won multiple awards for its s"
+  },
+  {
+    "id": "darkroom-satus-starter",
+    "cat": "saas-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/darkroom-satus-starter",
+    "desc": "Next.js 16 starter by darkroom.engineering — React 19, TypeScript strict, Tailwind v4, Zod"
+  },
+  {
+    "id": "davidev-awwwards-collection",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Astro",
+      "Svelte",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/davidev-awwwards-collection",
+    "desc": "In this project you will find the best websites ranked in 2023 by Awwards."
+  },
+  {
+    "id": "dennis-snellenberg-clone",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/dennis-snellenberg-clone",
+    "desc": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-"
+  },
+  {
+    "id": "drill-webgi-3d",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "TypeScript",
+      "WebGI",
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 2,
+    "lic": "unknown",
+    "path": "05-hidden-gems/drill-webgi-3d",
+    "desc": "WebGi + TypeScript example starter project"
+  },
+  {
+    "id": "elegant-cologne-gsap",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/elegant-cologne-gsap",
+    "desc": "A stylish luxury product landing page built with Next.js 15, GSAP, Prismic CMS, and Tailwi"
+  },
+  {
+    "id": "elementis-clone",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/elementis-clone",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "elementis-neovimmer",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/elementis-neovimmer",
+    "desc": "A pixel-perfect recreation of an Awwwards \"Site of the Day\" website"
+  },
+  {
+    "id": "exoape-clone",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/exoape-clone",
+    "desc": "This project is a clone of the Exo Ape website (https://www.exoape.com/)."
+  },
+  {
+    "id": "fanta-beverage",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/fanta-beverage",
+    "desc": "This is for my youtube channel tutorial."
+  },
+  {
+    "id": "fireship-threejs-scroll",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Three.js"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/fireship-threejs-scroll",
+    "desc": "- Watch the full tutorial on YouTube"
+  },
+  {
+    "id": "fizzi-3d-soda",
+    "cat": "e-commerce",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 4,
+    "lic": "Apache-2.0",
+    "path": "01-awwwards-clones/fizzi-3d-soda",
+    "desc": "Fizzi is an innovative web application showcasing an interactive landing page with advance"
+  },
+  {
+    "id": "floema-awwwards-course",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "SCSS",
+      "Prismic",
+      "OGL",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "05-hidden-gems/floema-awwwards-course",
+    "desc": "Frontend template: floema awwwards course"
+  },
+  {
+    "id": "floema-gawema",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "SCSS",
+      "Prismic",
+      "OGL",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/floema-gawema",
+    "desc": "Frontend template: floema gawema"
+  },
+  {
+    "id": "framer-website-clone",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/framer-website-clone",
+    "desc": "Framer is a landing page website that simulates a Mock for the Framer platform."
+  },
+  {
+    "id": "frontendfyi-linear-rebuild",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/frontendfyi-linear-rebuild",
+    "desc": "NOTE: I am NOT affiliated with Linear.app, but just really like their website, and think r"
+  },
+  {
+    "id": "fullstack-empire-gsap",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/fullstack-empire-gsap",
+    "desc": "Ready to build a website that has won an Awwwards Site of the Day?"
+  },
+  {
+    "id": "furrow-nextjs",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/furrow-nextjs",
+    "desc": "Awwwards Furrow Studio Website Rebuilt"
+  },
+  {
+    "id": "gaming-website-gsap",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "04-gaming/gaming-website-gsap",
+    "desc": "Modern UI/UX 3D Animated Gaming Website using React and GSAP"
+  },
+  {
+    "id": "gaussian-splats-threejs",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/gaussian-splats-threejs",
+    "desc": "Three.js-based 3D Gaussian splat viewer"
+  },
+  {
+    "id": "gaussian-splatting-webgl",
+    "cat": "editorial-websites",
+    "type": "shader-demo",
+    "stack": [
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/gaussian-splatting-webgl",
+    "desc": "Javascript and WebGL2 implementation of a 3D gaussian rasterizer based on the paper [3D Ga"
+  },
+  {
+    "id": "gentlerain-ai-webgl",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/gentlerain-ai-webgl",
+    "desc": "A front-end UI clone inspired by the Awwwards‑winning website"
+  },
+  {
+    "id": "github-clone-framer",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/github-clone-framer",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "glass-3d-landing",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "SolidJS",
+      "Tailwind CSS",
+      "Three.js",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "02-apple-product/glass-3d-landing",
+    "desc": "Stunning 3D dimensional glass landing page with prismatic refraction effects, scroll-drive"
+  },
+  {
+    "id": "glnoise-library",
+    "cat": "experimental-websites",
+    "type": "component-library",
+    "stack": [
+      "TypeScript",
+      "OGL",
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/glnoise-library",
+    "desc": "A collection of GLSL noise functions for use with WebGL with an easy to use API."
+  },
+  {
+    "id": "gonzalo-saas-landing",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/gonzalo-saas-landing",
+    "desc": "A modern, production-ready SaaS landing page template built with Next.js, React, Tailwind "
+  },
+  {
+    "id": "gpu-curtains-webgpu",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "Vite",
+      "TypeScript"
+    ],
+    "assets3d": 4,
+    "lic": "MIT",
+    "path": "05-hidden-gems/gpu-curtains-webgpu",
+    "desc": "gpu-curtains is a 3D WebGPU rendering engine. It can be used as a standalone 3D engine, bu"
+  },
+  {
+    "id": "gsimone-r3f-raymarching",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "React",
+      "Three.js",
+      "Drei",
+      "GLSL"
+    ],
+    "assets3d": 1,
+    "lic": "unknown",
+    "path": "05-hidden-gems/gsimone-r3f-raymarching",
+    "desc": "I followed this tutorial/live coding video https://www.youtube.com/watch?v=afc8qabsGYg&t=1"
+  },
+  {
+    "id": "gta-vi-landing-jsm",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "07-new-batch/gta-vi-landing-jsm",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "heat-distortion-webgl",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "05-hidden-gems/heat-distortion-webgl",
+    "desc": "A tutorial on how to use fragment shaders in WebGL to create an animated heat haze distort"
+  },
+  {
+    "id": "immersive-garden-clone",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/immersive-garden-clone",
+    "desc": "This project was bootstrapped with Create React App."
+  },
+  {
+    "id": "inertia-keerthi-gsap",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/inertia-keerthi-gsap",
+    "desc": "It is just built based on Figma Design inspiration by  Keerthi."
+  },
+  {
+    "id": "inwind-saas-framer",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/inwind-saas-framer",
+    "desc": "🌍 English ∙ 简体中文"
+  },
+  {
+    "id": "iphone-15-jsm",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 1,
+    "lic": "unknown",
+    "path": "02-apple-product/iphone-15-jsm",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "iphone-15-pro",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 1,
+    "lic": "unknown",
+    "path": "02-apple-product/iphone-15-pro",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "jesko-jets-scroll",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/jesko-jets-scroll",
+    "desc": "Jesko Jets is a high-end, animated landing page designed for a private aviation operator. "
+  },
+  {
+    "id": "jongleur-r3f-scroll",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Astro",
+      "TypeScript",
+      "SCSS",
+      "Three.js"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/jongleur-r3f-scroll",
+    "desc": "An react-three-fiber orchestration library"
+  },
+  {
+    "id": "k72-agency-clone",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/k72-agency-clone",
+    "desc": "1. 🌟 Introduction"
+  },
+  {
+    "id": "k72-agency-gsap",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/k72-agency-gsap",
+    "desc": "1. 🌟 Introduction"
+  },
+  {
+    "id": "karthik-saas-dark",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/karthik-saas-dark",
+    "desc": "landing page template for saas products"
+  },
+  {
+    "id": "kromin-creative-agency",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/kromin-creative-agency",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "ladunjexa-saas-bento",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/ladunjexa-saas-bento",
+    "desc": "Explore the live demonstration of the project:"
+  },
+  {
+    "id": "lagunitas-3d",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "03-fashion-agency/lagunitas-3d",
+    "desc": "Frontend template: lagunitas 3d"
+  },
+  {
+    "id": "lazarev-agency-clone",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "07-new-batch/lazarev-agency-clone",
+    "desc": "Welcome to the Lazarev Website Clone repository! This project is a work-in-progress clone "
+  },
+  {
+    "id": "lightship-rv",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/lightship-rv",
+    "desc": "It's a clone website of Lightship Company ( \"https://lightshiprv.com/\" ) It is related to "
+  },
+  {
+    "id": "linear-app-rebuild",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/linear-app-rebuild",
+    "desc": "NOTE: I am NOT affiliated with Linear.app, but just really like their website, and think r"
+  },
+  {
+    "id": "linear-homepage-gsap",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "07-new-batch/linear-homepage-gsap",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "linear-vaporwave-r3f",
+    "cat": "saas-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/linear-vaporwave-r3f",
+    "desc": "This project is an attempt at recreating the WebGL animation featured in the 2021 Linear r"
+  },
+  {
+    "id": "liquid-glass-react",
+    "cat": "saas-websites",
+    "type": "component-library",
+    "stack": [
+      "React",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/liquid-glass-react",
+    "desc": "Apple's Liquid Glass effect for React"
+  },
+  {
+    "id": "lusion-clone",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/lusion-clone",
+    "desc": "This project aims to clone the animation of Lusion"
+  },
+  {
+    "id": "lusion-reverse-engineered",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL"
+    ],
+    "assets3d": 33,
+    "lic": "CC0-1.0",
+    "path": "05-hidden-gems/lusion-reverse-engineered",
+    "desc": "I recreated https://lusion.co with the purpose of learning how to make 3D immersive websit"
+  },
+  {
+    "id": "lusion-webgl-scroll-sync",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/lusion-webgl-scroll-sync",
+    "desc": "TL;DR: An imperfect solution. One that creates another issue, but it's a problem we can mi"
+  },
+  {
+    "id": "macbook-3d-landing",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 6,
+    "lic": "unknown",
+    "path": "02-apple-product/macbook-3d-landing",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "macbook-gsap-jsm",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 6,
+    "lic": "unknown",
+    "path": "02-apple-product/macbook-gsap-jsm",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "macbookpro-3d-aarxn",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 6,
+    "lic": "unknown",
+    "path": "02-apple-product/macbookpro-3d-aarxn",
+    "desc": "A functional and animated clone of the Apple MacBook Pro M4 landing page, built to explore"
+  },
+  {
+    "id": "maggi-awwward-rebuild-2",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "SCSS",
+      "Three.js",
+      "CurtainsJS",
+      "GSAP",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "01-awwwards-clones/maggi-awwward-rebuild-2",
+    "desc": "complete home page (not-responsive)"
+  },
+  {
+    "id": "maggi-awwwards-rebuild",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 2,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/maggi-awwwards-rebuild",
+    "desc": "Frontend template: maggi awwwards rebuild"
+  },
+  {
+    "id": "maggi-sotd-1",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "SCSS",
+      "GSAP",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "01-awwwards-clones/maggi-sotd-1",
+    "desc": "You need to have Node.js and npm installed in your machine, these are our only dependencie"
+  },
+  {
+    "id": "maggi-sotd-2",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "SCSS",
+      "Prismic",
+      "Three.js",
+      "OGL",
+      "CurtainsJS"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "01-awwwards-clones/maggi-sotd-2",
+    "desc": "This is the repository of Exo-ape Dummy Code. We decided to be transparent and take a step"
+  },
+  {
+    "id": "maggi-webgl-academy-template",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "Three.js",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "01-awwwards-clones/maggi-webgl-academy-template",
+    "desc": "this template is collect from https://www.awwwards.com/academy/course/merging-webgl-and-ht"
+  },
+  {
+    "id": "maggi-webgl-portfolio",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/maggi-webgl-portfolio",
+    "desc": "animated webgl portfolio using html,css,javascript (three js, locomotive js, gsap)...."
+  },
+  {
+    "id": "maggi-webgl-portfolio-05",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/maggi-webgl-portfolio",
+    "desc": "animated webgl portfolio using html,css,javascript (three js, locomotive js, gsap)...."
+  },
+  {
+    "id": "maggi-webgl-portfolio-2",
+    "cat": "portfolios",
+    "type": "3d-showcase",
+    "stack": [
+      "Three.js",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "ISC",
+    "path": "01-awwwards-clones/maggi-webgl-portfolio-2",
+    "desc": "hello this is portfolio."
+  },
+  {
+    "id": "magicui-animated",
+    "cat": "saas-websites",
+    "type": "component-library",
+    "stack": [
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/magicui-animated",
+    "desc": "UI Library for Design Engineers"
+  },
+  {
+    "id": "magma-diivvuu",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/magma-diivvuu",
+    "desc": "Frontend template: magma diivvuu"
+  },
+  {
+    "id": "magma-gsap-locomotive",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "SCSS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/magma-gsap-locomotive",
+    "desc": "This project is a clone of the landing page of 'https://thisismagma.com/' with the goal of"
+  },
+  {
+    "id": "magma-nameerakhter",
+    "cat": "interactive-storytelling",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/magma-nameerakhter",
+    "desc": "This project is a clone of the website https://thisismagma.com/. The goal of this project "
+  },
+  {
+    "id": "marius-awwwards-webgl-course",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "Vue",
+      "GLSL"
+    ],
+    "assets3d": 4,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/marius-awwwards-webgl-course",
+    "desc": "This Git Repository is the documentation and entrypoint for every assets demos and others "
+  },
+  {
+    "id": "matiasngf-r3f-shaders",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "TypeScript",
+      "GLSL"
+    ],
+    "assets3d": 8,
+    "lic": "unknown",
+    "path": "05-hidden-gems/matiasngf-r3f-shaders",
+    "desc": "3D experiments with three-js"
+  },
+  {
+    "id": "maxime-blog",
+    "cat": "editorial-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/maxime-blog",
+    "desc": "blog.maximeheckel.com - Blog"
+  },
+  {
+    "id": "meadlight-pink-drink",
+    "cat": "e-commerce",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "R3F",
+      "Drei",
+      "GSAP"
+    ],
+    "assets3d": 3,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/meadlight-pink-drink",
+    "desc": "This time I decided to clone the #SOTD of Awwwards"
+  },
+  {
+    "id": "metalflow-liquid-metal",
+    "cat": "editorial-websites",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/metalflow-liquid-metal",
+    "desc": "> A ported fork of paper-design/liquid-logo with enhanced features and optimized layout."
+  },
+  {
+    "id": "metaverse-landing",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/metaverse-landing",
+    "desc": "Frontend template: metaverse landing"
+  },
+  {
+    "id": "motion-primitives-ibelick",
+    "cat": "saas-websites",
+    "type": "component-library",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/motion-primitives-ibelick",
+    "desc": "Beautifully designed, easy-to-integrate motion components for engineers and designers, bui"
+  },
+  {
+    "id": "motion-website-awwwards",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/motion-website-awwwards",
+    "desc": "This is the project for a design agency"
+  },
+  {
+    "id": "musab-svelte-threejs",
+    "cat": "portfolios",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Svelte",
+      "TypeScript",
+      "SCSS",
+      "Three.js"
+    ],
+    "assets3d": 0,
+    "lic": "custom-see-file",
+    "path": "05-hidden-gems/musab-svelte-threejs",
+    "desc": "Source code for my personal portfolio, musabhassan.com"
+  },
+  {
+    "id": "musabhassan-awwwards-hm",
+    "cat": "portfolios",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Svelte",
+      "TypeScript",
+      "SCSS",
+      "Three.js"
+    ],
+    "assets3d": 0,
+    "lic": "custom-see-file",
+    "path": "01-awwwards-clones/musabhassan-awwwards-hm",
+    "desc": "Source code for my personal portfolio, musabhassan.com"
+  },
+  {
+    "id": "musee-r3f-framer",
+    "cat": "editorial-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 1,
+    "lic": "unknown",
+    "path": "06-saas-modern/musee-r3f-framer",
+    "desc": "https://github.com/barvian/musee/assets/868352/af5b5bf6-2a97-4a08-9328-3b4cbe523b8e"
+  },
+  {
+    "id": "neef-generative-sketches",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Three.js",
+      "R3F"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "04-gaming/neef-generative-sketches",
+    "desc": "A digital playground for experimenting with generative art, WebGL and Machine Learning"
+  },
+  {
+    "id": "nextjs-animated-components",
+    "cat": "saas-websites",
+    "type": "component-library",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 1,
+    "lic": "MIT",
+    "path": "06-saas-modern/nextjs-animated-components",
+    "desc": "110+ free animated React components for Next.js. Framer Motion, GSAP, Three.js, Tailwind C"
+  },
+  {
+    "id": "nextjs-animated-slider",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/nextjs-animated-slider",
+    "desc": "A production-ready animated slider component built with Next.js, Framer Motion, and Tailwi"
+  },
+  {
+    "id": "nft-landing-codestackr",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "04-gaming/nft-landing-codestackr",
+    "desc": "This repo is a work-in-progress and pairs with the Mint 10k NFT project."
+  },
+  {
+    "id": "norrav-studio",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "03-fashion-agency/norrav-studio",
+    "desc": "A modern, interactive landing page showcasing the creative studio “Norrav.” Built to demon"
+  },
+  {
+    "id": "obys-agency-sheryjs",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "07-new-batch/obys-agency-sheryjs",
+    "desc": "git clone <a href=\"https://github.com/your-username/obys-agency-clone.git\">https://github."
+  },
+  {
+    "id": "obys-httpharshjindal",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/obys-httpharshjindal",
+    "desc": "This project is a clone of the OBYS Agency website, built using HTML, CSS, and JavaScript."
+  },
+  {
+    "id": "obys-vashu-aggarwal",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/obys-vashu-aggarwal",
+    "desc": "Frontend template: obys vashu aggarwal"
+  },
+  {
+    "id": "ochi-atishaytuli",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/ochi-atishaytuli",
+    "desc": "This project is a recreation of the Ochi UI, built using React and Tailwind CSS. The focus"
+  },
+  {
+    "id": "ochi-design",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/ochi-design",
+    "desc": "✅ Locomotive Scroll"
+  },
+  {
+    "id": "ochi-devwithzain",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/ochi-devwithzain",
+    "desc": "✅ Locomotive Scroll"
+  },
+  {
+    "id": "ochi-jatin",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/ochi-jatin",
+    "desc": "This project is a clone website of Ochi, built using React.js, Tailwind CSS, Framer Motion"
+  },
+  {
+    "id": "ochi-jatin-react",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/ochi-jatin-react",
+    "desc": "This project is a clone website of Ochi, built using React.js, Tailwind CSS, Framer Motion"
+  },
+  {
+    "id": "olivier-awwwards-landing",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "SCSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/olivier-awwwards-landing",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "olivier-awwwards-nextjs",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "SCSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/olivier-awwwards-nextjs",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "olivier-cards-parallax",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "SCSS",
+      "Framer Motion",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/olivier-cards-parallax",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "olivier-glass-webgl",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 2,
+    "lic": "unknown",
+    "path": "05-hidden-gems/olivier-glass-webgl",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "olivier-landing",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "SCSS",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/olivier-landing",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "olivier-parallax-lenis",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "SCSS",
+      "Framer Motion",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/olivier-parallax-lenis",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "pavel-webgl-fluid-simulation",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/pavel-webgl-fluid-simulation",
+    "desc": "https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-flui"
+  },
+  {
+    "id": "qaisar-skateboard-3d",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 5,
+    "lic": "unknown",
+    "path": "04-gaming/qaisar-skateboard-3d",
+    "desc": "Frontend template: qaisar skateboard 3d"
+  },
+  {
+    "id": "r3f-atmos-awwwards",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 2,
+    "lic": "unknown",
+    "path": "05-hidden-gems/r3f-atmos-awwwards",
+    "desc": "A brief description of your project"
+  },
+  {
+    "id": "r3f-atmos-madewill",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Vite",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 2,
+    "lic": "unknown",
+    "path": "05-hidden-gems/r3f-atmos-madewill",
+    "desc": "A brief description of your project"
+  },
+  {
+    "id": "r3f-audio-visualizer",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/r3f-audio-visualizer",
+    "desc": "An interactive audio visualizer built with react and THREE.js."
+  },
+  {
+    "id": "r3f-dogstudio",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 1,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/r3f-dogstudio",
+    "desc": "An immersive, modern 3D website inspired by high‑end creative studios like dogstudio.co. B"
+  },
+  {
+    "id": "r3f-scroll-rig-14islands",
+    "cat": "interactive-storytelling",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/r3f-scroll-rig-14islands",
+    "desc": "Progressively enhance any React website with WebGL using @react-three/fiber"
+  },
+  {
+    "id": "r3f-webgpu-starter",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 4,
+    "lic": "unknown",
+    "path": "05-hidden-gems/r3f-webgpu-starter",
+    "desc": "Shows how to form self-contained components with their own state and user interaction."
+  },
+  {
+    "id": "raft-saas-gsap",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "GSAP",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/raft-saas-gsap",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "react-bits-animated",
+    "cat": "saas-websites",
+    "type": "component-library",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 8,
+    "lic": "MIT",
+    "path": "06-saas-modern/react-bits-animated",
+    "desc": "React Bits helps you ship stunning interfaces faster. Instead of spending hours crafting a"
+  },
+  {
+    "id": "refokus-clone",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "07-new-batch/refokus-clone",
+    "desc": "Welcome to the Refokus website clone project! This project aims to replicate the design an"
+  },
+  {
+    "id": "refokus-pranjal",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/refokus-pranjal",
+    "desc": "Frontend template: refokus pranjal"
+  },
+  {
+    "id": "refokus-react-tailwind",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/refokus-react-tailwind",
+    "desc": "This project is a clone of the renowned and awarded Refokus website, created to learn and "
+  },
+  {
+    "id": "rejouice-agency",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/rejouice-agency",
+    "desc": "A simple clone of the REJOUICE agency landing page using HTML, CSS, JavaScript, GSAP, and "
+  },
+  {
+    "id": "rejouice-anurag",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/rejouice-anurag",
+    "desc": "FRONTEND PROJECT FULL RESOPNSIVE"
+  },
+  {
+    "id": "rejouice-chetan",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/rejouice-chetan",
+    "desc": "A simple clone of the REJOUICE agency landing page using HTML, CSS, JavaScript, GSAP, and "
+  },
+  {
+    "id": "rejouice-clone-2",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/rejouice-clone-2",
+    "desc": "It's a clone website of \"rejouice.com\""
+  },
+  {
+    "id": "rejouice-codeaashu",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/rejouice-codeaashu",
+    "desc": "It's a clone website of \"rejouice.com\""
+  },
+  {
+    "id": "resn-clone",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "GLSL"
+    ],
+    "assets3d": 4,
+    "lic": "custom-see-file",
+    "path": "01-awwwards-clones/resn-clone",
+    "desc": "Frontend template: resn clone"
+  },
+  {
+    "id": "sahid-gsap-awwward",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/sahid-gsap-awwward",
+    "desc": "1. 🚀 Project Introduction"
+  },
+  {
+    "id": "sanidhyy-game-website",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "04-gaming/sanidhyy-game-website",
+    "desc": "Modern UI/UX 3D Animated Gaming Website using React and GSAP"
+  },
+  {
+    "id": "sanidhyy-zentry-three",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/sanidhyy-zentry-three",
+    "desc": "Modern UI/UX 3D Animated Gaming Website using React and GSAP"
+  },
+  {
+    "id": "scroll-it-blender",
+    "cat": "experimental-websites",
+    "type": "template",
+    "stack": [
+      "Vite",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/scroll-it-blender",
+    "desc": "Frontend template: scroll it blender"
+  },
+  {
+    "id": "shader-web-background",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "GPL-3.0",
+    "path": "05-hidden-gems/shader-web-background",
+    "desc": "Displays GLSL fragment shaders as a website background. Supports Shadertoy shaders,"
+  },
+  {
+    "id": "shatlyk-agency-gsap",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "SCSS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/shatlyk-agency-gsap",
+    "desc": "> Explore my personal website's source code - you may like it"
+  },
+  {
+    "id": "sidcup-family-golf-2",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/sidcup-family-golf-2",
+    "desc": "- Developed a website that replicate some features of Sid-cup Family Golf."
+  },
+  {
+    "id": "sidcup-family-golf-gsap",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/sidcup-family-golf-gsap",
+    "desc": "Welcome to my animated website project! This website is built using HTML, CSS, and JavaScr"
+  },
+  {
+    "id": "slicy-prismic-ai-saas",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 0,
+    "lic": "Apache-2.0",
+    "path": "06-saas-modern/slicy-prismic-ai-saas",
+    "desc": "Want to quickly get started building your own project with [Prismic][prismic], [Next.js][n"
+  },
+  {
+    "id": "solidjs-glass-3d",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "SolidJS",
+      "Tailwind CSS",
+      "Three.js",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "07-new-batch/solidjs-glass-3d",
+    "desc": "Stunning 3D dimensional glass landing page with prismatic refraction effects, scroll-drive"
+  },
+  {
+    "id": "spline-3d-landing",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Spline"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "06-saas-modern/spline-3d-landing",
+    "desc": "Frontend template: spline 3d landing"
+  },
+  {
+    "id": "splyt-awwwards",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/splyt-awwwards",
+    "desc": "A modern frontend clone of the Awwwards SOTD-winning website Spylt.com — originally design"
+  },
+  {
+    "id": "spylt-milk-clone",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/spylt-milk-clone",
+    "desc": "A modern frontend clone of the Awwwards SOTD-winning website Spylt.com — originally design"
+  },
+  {
+    "id": "stable-fluid-r3f",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/stable-fluid-r3f",
+    "desc": "Stable Fluids with three.js - the three.js original version"
+  },
+  {
+    "id": "stripe-gradient-r3e",
+    "cat": "saas-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/stripe-gradient-r3e",
+    "desc": "A reverse engineered JavaScript library using Three.js & Vite to replicate the animated St"
+  },
+  {
+    "id": "stripe-navbar-framer",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/stripe-navbar-framer",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "suburbia-3d-skateboard",
+    "cat": "saas-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 8,
+    "lic": "unknown",
+    "path": "06-saas-modern/suburbia-3d-skateboard",
+    "desc": "使用 Next.js 15、GSAP、Prismic、Three.js、Tailwind 和 TypeScript 构建 3D 滑板官网！"
+  },
+  {
+    "id": "suburbia-matter-physics",
+    "cat": "saas-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 5,
+    "lic": "MIT",
+    "path": "06-saas-modern/suburbia-matter-physics",
+    "desc": "This is a Next.js project bootstrapped with create-next-app."
+  },
+  {
+    "id": "suburbia-skate-physics",
+    "cat": "saas-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Prismic"
+    ],
+    "assets3d": 5,
+    "lic": "custom-see-file",
+    "path": "06-saas-modern/suburbia-skate-physics",
+    "desc": "A modern skateboard customization web application featuring an interactive 3D builder, tea"
+  },
+  {
+    "id": "supadupa-clone",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/supadupa-clone",
+    "desc": "Frontend template: supadupa clone"
+  },
+  {
+    "id": "supahfunk-webgl-carousel",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "07-new-batch/supahfunk-webgl-carousel",
+    "desc": "A recreation of a carousel similar to the one seen on alcre.co.kr, created by Eum Ray, usi"
+  },
+  {
+    "id": "svelte-agency-gsap",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Vite",
+      "Svelte",
+      "Tailwind CSS",
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "07-new-batch/svelte-agency-gsap",
+    "desc": "A production-ready, high-performance creative agency landing page built with Svelte 5, Tai"
+  },
+  {
+    "id": "tabrizz-kinetic-gsap",
+    "cat": "landing-pages",
+    "type": "shader-demo",
+    "stack": [
+      "React",
+      "SCSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/tabrizz-kinetic-gsap",
+    "desc": "This project was bootstrapped with Create React App."
+  },
+  {
+    "id": "tesla-landing-clone",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Astro",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/tesla-landing-clone",
+    "desc": "Responsive Tesla Landing page Clone built using HTML, CSS, Tailwind CSS, JavaScript and As"
+  },
+  {
+    "id": "thakuma-elementis",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/thakuma-elementis",
+    "desc": "> Elementis is a state-of-the-art interactive digital experience crafted with precision, b"
+  },
+  {
+    "id": "thakuma-flow-awwward",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/thakuma-flow-awwward",
+    "desc": "Flow is a [high-performance / lightweight / intuitive] [type of application, e.g., task ma"
+  },
+  {
+    "id": "thakuma-telescope",
+    "cat": "editorial-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/thakuma-telescope",
+    "desc": "This project is a React-powered recreation of the stunning scroll and gallery experiences "
+  },
+  {
+    "id": "thakuma-zajno-digital",
+    "cat": "interactive-storytelling",
+    "type": "3d-showcase",
+    "stack": [
+      "Next.js",
+      "React",
+      "Three.js",
+      "GLSL",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/thakuma-zajno-digital",
+    "desc": "A high-end, premium digital experience recreated with Next.js, featuring fluid WebGL effec"
+  },
+  {
+    "id": "thirtysixstudio-canvas",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/thirtysixstudio-canvas",
+    "desc": "A pixel-perfect recreation of the visually striking ThirtySixStudio website, featuring sop"
+  },
+  {
+    "id": "three-fps-browser-game",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "Three.js"
+    ],
+    "assets3d": 11,
+    "lic": "MIT",
+    "path": "04-gaming/three-fps-browser-game",
+    "desc": "Three.js FPS Demo"
+  },
+  {
+    "id": "threejs-drone-landing",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 3,
+    "lic": "unknown",
+    "path": "05-hidden-gems/threejs-drone-landing",
+    "desc": "Transparent backdrop and model staging"
+  },
+  {
+    "id": "threejs-holographic-material",
+    "cat": "experimental-websites",
+    "type": "3d-showcase",
+    "stack": [
+      "React",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "assets3d": 5,
+    "lic": "MIT",
+    "path": "05-hidden-gems/threejs-holographic-material",
+    "desc": "This component, created by Anderson Mancini, represents a holographic material in a Three."
+  },
+  {
+    "id": "truus-awwwards",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/truus-awwwards",
+    "desc": "A highly interactive, visually stunning recreation of the Truus.co website, rebuilt as a N"
+  },
+  {
+    "id": "truus-elastic-cursor",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "Next.js",
+      "React",
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/truus-elastic-cursor",
+    "desc": "A highly interactive, visually stunning recreation of the Truus.co website, rebuilt as a N"
+  },
+  {
+    "id": "two-good-co",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/two-good-co",
+    "desc": "A responsive clone of Twogood created using HTML, CSS, JavaScript, GSAP, ScrollTrigger, an"
+  },
+  {
+    "id": "two-good-co-amardeep",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/two-good-co-amardeep",
+    "desc": "This is a clone of Two Good Co, created for educational purposes. The goal of this project"
+  },
+  {
+    "id": "vanta-3d-backgrounds",
+    "cat": "experimental-websites",
+    "type": "component-library",
+    "stack": [
+      "GLSL"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/vanta-3d-backgrounds",
+    "desc": "3D animated backgrounds for your website"
+  },
+  {
+    "id": "vercel-homepage-clone",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "SCSS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/vercel-homepage-clone",
+    "desc": "UI Clone #17 - Vercel (Homepage)"
+  },
+  {
+    "id": "vue-gsap-portfolio",
+    "cat": "portfolios",
+    "type": "template",
+    "stack": [
+      "Vite",
+      "Vue",
+      "Tailwind CSS",
+      "TypeScript",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/vue-gsap-portfolio",
+    "desc": "Welcome to my portfolio! I'm Ebraheem Alhetari, a full-stack developer and freelancer with"
+  },
+  {
+    "id": "webgl-barba-transitions",
+    "cat": "interactive-storytelling",
+    "type": "shader-demo",
+    "stack": [
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Barba.js"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "05-hidden-gems/webgl-barba-transitions",
+    "desc": "Frontend template: webgl barba transitions"
+  },
+  {
+    "id": "webgl-fluid-enhanced",
+    "cat": "experimental-websites",
+    "type": "shader-demo",
+    "stack": [
+      "Vite",
+      "TypeScript"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "05-hidden-gems/webgl-fluid-enhanced",
+    "desc": "WebGL Fluid Simulation for modern webpages (works even on mobile)"
+  },
+  {
+    "id": "wibe-fashion-studio",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "GSAP",
+      "Framer Motion",
+      "Locomotive Scroll"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "03-fashion-agency/wibe-fashion-studio",
+    "desc": "This repository contains final code for Fashion Studio Website in ReactJS. <br />"
+  },
+  {
+    "id": "wrongakram-ar-episode1",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "SCSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/wrongakram-ar-episode1",
+    "desc": "This project was bootstrapped with Create React App."
+  },
+  {
+    "id": "wrongakram-ar-episode2",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Gatsby",
+      "Framer Motion"
+    ],
+    "assets3d": 0,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/wrongakram-ar-episode2",
+    "desc": "A simple starter to get up and developing quickly with Gatsby"
+  },
+  {
+    "id": "xora-saas-jsm",
+    "cat": "saas-websites",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "06-saas-modern/xora-saas-jsm",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "york-and-dante",
+    "cat": "e-commerce",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "TypeScript",
+      "SCSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "03-fashion-agency/york-and-dante",
+    "desc": "Frontend template: york and dante"
+  },
+  {
+    "id": "zentry-award-winning-clone",
+    "cat": "landing-pages",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "01-awwwards-clones/zentry-award-winning-clone",
+    "desc": "Build this project step by step with our detailed tutorial on <a href=\"https://www.youtube"
+  },
+  {
+    "id": "zentry-gaming-clone",
+    "cat": "3d-experiences",
+    "type": "template",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "assets3d": 0,
+    "lic": "unknown",
+    "path": "04-gaming/zentry-gaming-clone",
+    "desc": "Check out the live demo: Awards Winning Website"
+  }
+]

@@ -1,0 +1,456 @@
+[
+  {
+    "id": "akella-webgl-hover",
+    "name": "akella-webgl-hover",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/akella-webgl-hover",
+    "stack": [
+      "Three.js",
+      "GLSL"
+    ],
+    "description": "A simple tutorial on how to achieve an interactive mouseover/hover effect on images in some easy steps.",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "akella-webgl-image-transitions",
+    "name": "akella-webgl-image-transitions",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/akella-webgl-image-transitions",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "A set of interesting looking image transitions including distortion and warp effects made with WebGL.",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "akella-webgl-transitions",
+    "name": "akella-webgl-transitions",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/akella-webgl-transitions",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "A set of interesting looking image transitions including distortion and warp effects made with WebGL.",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "aladino-dom-webgl",
+    "name": "aladino-dom-webgl",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/aladino-dom-webgl",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "Aladino is a tiny and dependency-free javascript library that allows to enhance your site using shader effects",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "animate-ui-motion",
+    "name": "animate-ui-motion",
+    "type": "component-library",
+    "path": "06-saas-modern/animate-ui-motion",
+    "stack": [
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "description": "A fully animated, open-source component distribution built with React, TypeScript, Tailwind CSS, and Motion.",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "audio-particles-3d",
+    "name": "audio-particles-3d",
+    "type": "shader-demo",
+    "path": "07-new-batch/audio-particles-3d",
+    "stack": [
+      "Vite",
+      "SCSS",
+      "Three.js",
+      "GLSL",
+      "GSAP"
+    ],
+    "description": "Learn how to create a music visualizer in Three.js, inspired by ARKx's work for Coala Music's website.",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "axel-svg-mask-scroll",
+    "name": "axel-svg-mask-scroll",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/axel-svg-mask-scroll",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "Axel Vanhessche's portfolio (https://axelvanhessche.com/) stands as an Awwwards-awarded website celebrated for its concise layout and the in",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "background-snippets-ibelick",
+    "name": "background-snippets-ibelick",
+    "type": "component-library",
+    "path": "06-saas-modern/background-snippets-ibelick",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "description": "Collection of modern, background snippets.",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "barba-page-transitions",
+    "name": "barba-page-transitions",
+    "type": "shader-demo",
+    "path": "07-new-batch/barba-page-transitions",
+    "stack": [
+      "SCSS"
+    ],
+    "description": "Smooth page transition using BarbaJS and GSAP.",
+    "license": "GPL-3.0",
+    "licenseStatus": "copyleft"
+  },
+  {
+    "id": "codrops-fullscreen-transitions",
+    "name": "codrops-fullscreen-transitions",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/codrops-fullscreen-transitions",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "FullscreenLayoutPageTransitions",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "codrops-kinetic-type",
+    "name": "codrops-kinetic-type",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/codrops-kinetic-type",
+    "stack": [
+      "GSAP"
+    ],
+    "description": "A concept for a kinetic typography based page transition where background letters come into the foreground and reveal a new content level.",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "codrops-morphing-shapes",
+    "name": "codrops-morphing-shapes",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/codrops-morphing-shapes",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "A decorative website background effect where SVG shapes morph and transform on scroll.",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "codrops-noise-transition",
+    "name": "codrops-noise-transition",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/codrops-noise-transition",
+    "stack": [
+      "React",
+      "Vite",
+      "Three.js",
+      "R3F",
+      "Drei",
+      "Framer Motion"
+    ],
+    "description": "This WebGL experiment explores two visual effects: a texture transition on a 3D can model and a procedural radial noise field. The model's t",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "codrops-pixel-transition",
+    "name": "codrops-pixel-transition",
+    "type": "shader-demo",
+    "path": "06-saas-modern/codrops-pixel-transition",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "Ideas for pixel page transitions based on an animation by Niccolò Miranda.",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "curtainsjs-dom-webgl",
+    "name": "curtainsjs-dom-webgl",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/curtainsjs-dom-webgl",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "<h2>What is it ?</h2> <p> Shaders are the next front-end web developpment big thing, with the ability to create very powerful 3D interaction",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "gaussian-splats-threejs",
+    "name": "gaussian-splats-threejs",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/gaussian-splats-threejs",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "Three.js-based 3D Gaussian splat viewer",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "gaussian-splatting-webgl",
+    "name": "gaussian-splatting-webgl",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/gaussian-splatting-webgl",
+    "stack": [
+      "GLSL"
+    ],
+    "description": "Javascript and WebGL2 implementation of a 3D gaussian rasterizer based on the paper [3D Gaussian Splatting",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "glnoise-library",
+    "name": "glnoise-library",
+    "type": "component-library",
+    "path": "05-hidden-gems/glnoise-library",
+    "stack": [
+      "TypeScript",
+      "OGL",
+      "GLSL"
+    ],
+    "description": "A collection of GLSL noise functions for use with WebGL with an easy to use API.",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "gsimone-r3f-raymarching",
+    "name": "gsimone-r3f-raymarching",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/gsimone-r3f-raymarching",
+    "stack": [
+      "React",
+      "Three.js",
+      "Drei",
+      "GLSL"
+    ],
+    "description": "I followed this tutorial/live coding video https://www.youtube.com/watch?v=afc8qabsGYg&t=1336s by @akella",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "heat-distortion-webgl",
+    "name": "heat-distortion-webgl",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/heat-distortion-webgl",
+    "stack": [
+      "GLSL",
+      "GSAP"
+    ],
+    "description": "A tutorial on how to use fragment shaders in WebGL to create an animated heat haze distortion effect on images and text. By Lucas Bebber.",
+    "license": "ISC",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "liquid-glass-react",
+    "name": "liquid-glass-react",
+    "type": "component-library",
+    "path": "06-saas-modern/liquid-glass-react",
+    "stack": [
+      "React",
+      "TypeScript"
+    ],
+    "description": "Apple's Liquid Glass effect for React",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "magicui-animated",
+    "name": "magicui-animated",
+    "type": "component-library",
+    "path": "06-saas-modern/magicui-animated",
+    "stack": [
+      "TypeScript"
+    ],
+    "description": "UI Library for Design Engineers",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "matiasngf-r3f-shaders",
+    "name": "matiasngf-r3f-shaders",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/matiasngf-r3f-shaders",
+    "stack": [
+      "TypeScript",
+      "GLSL"
+    ],
+    "description": "3D experiments with three-js",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "motion-primitives-ibelick",
+    "name": "motion-primitives-ibelick",
+    "type": "component-library",
+    "path": "06-saas-modern/motion-primitives-ibelick",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Framer Motion"
+    ],
+    "description": "Beautifully designed, easy-to-integrate motion components for engineers and designers, built with motion and Tailwind CSS.",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "nextjs-animated-components",
+    "name": "nextjs-animated-components",
+    "type": "component-library",
+    "path": "06-saas-modern/nextjs-animated-components",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js",
+      "R3F",
+      "Drei",
+      "Spline",
+      "GSAP",
+      "Framer Motion",
+      "Lenis"
+    ],
+    "description": "110+ free animated React components for Next.js. Framer Motion, GSAP, Three.js, Tailwind CSS. Dock, Spotlight Cards, Glassmorphism, Scroll A",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "pavel-webgl-fluid-simulation",
+    "name": "pavel-webgl-fluid-simulation",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/pavel-webgl-fluid-simulation",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "react-bits-animated",
+    "name": "react-bits-animated",
+    "type": "component-library",
+    "path": "06-saas-modern/react-bits-animated",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js",
+      "R3F",
+      "Drei",
+      "OGL",
+      "GSAP",
+      "Framer Motion",
+      "Lenis"
+    ],
+    "description": "React Bits helps you ship stunning interfaces faster. Instead of spending hours crafting animations from scratch, grab a polished component ",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "shader-web-background",
+    "name": "shader-web-background",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/shader-web-background",
+    "stack": [
+      "HTML/CSS/JS"
+    ],
+    "description": "Displays GLSL fragment shaders as a website background. Supports Shadertoy shaders,",
+    "license": "GPL-3.0",
+    "licenseStatus": "copyleft"
+  },
+  {
+    "id": "stable-fluid-r3f",
+    "name": "stable-fluid-r3f",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/stable-fluid-r3f",
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "Three.js",
+      "R3F",
+      "Drei"
+    ],
+    "description": "Stable Fluids with three.js - the three.js original version",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "tabrizz-kinetic-gsap",
+    "name": "tabrizz-kinetic-gsap",
+    "type": "shader-demo",
+    "path": "01-awwwards-clones/tabrizz-kinetic-gsap",
+    "stack": [
+      "React",
+      "SCSS",
+      "GSAP"
+    ],
+    "description": "This project was bootstrapped with Create React App.",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "vanta-3d-backgrounds",
+    "name": "vanta-3d-backgrounds",
+    "type": "component-library",
+    "path": "05-hidden-gems/vanta-3d-backgrounds",
+    "stack": [
+      "GLSL"
+    ],
+    "description": "3D animated backgrounds for your website",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  },
+  {
+    "id": "webgl-barba-transitions",
+    "name": "webgl-barba-transitions",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/webgl-barba-transitions",
+    "stack": [
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Barba.js"
+    ],
+    "description": "Frontend template: webgl barba transitions",
+    "license": "unknown",
+    "licenseStatus": "unverified"
+  },
+  {
+    "id": "webgl-fluid-enhanced",
+    "name": "webgl-fluid-enhanced",
+    "type": "shader-demo",
+    "path": "05-hidden-gems/webgl-fluid-enhanced",
+    "stack": [
+      "Vite",
+      "TypeScript"
+    ],
+    "description": "WebGL Fluid Simulation for modern webpages (works even on mobile)",
+    "license": "MIT",
+    "licenseStatus": "permissive"
+  }
+]
