@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-24T19:21:27.506Z",
+  "inputCount": 3018,
+  "uniqueCount": 3007,
+  "removedCount": 11,
+  "byReason": {
+    "duplicate-source-name-size": 11
+  },
+  "sampleRemoved": [
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    },
+    {
+      "id": "local-bruno-folio-2019-collision",
+      "name": "collision",
+      "source": "gokulraj-templates-local",
+      "reason": "duplicate-source-name-size"
+    }
+  ]
+}

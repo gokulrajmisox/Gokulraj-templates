@@ -1,20 +1,27 @@
 #!/usr/bin/env node
 /**
- * Gokulraj Templates — Token-Efficient Registry Search CLI
+ * Gokulraj Templates — Token-Efficient Unified Search CLI
+ *
+ * Searches:
+ *   1. Templates registry (default)
+ *   2. Local template assets (--assets <category>)
+ *   3. Interactive UI Component Arsenal (--arsenal)
+ *   4. 3,007+ 3D Asset Vault (--vault)
  *
  * Usage:
  *   node scripts/search-registry.mjs --query "iphone"
- *   node scripts/search-registry.mjs --category 3d-experiences --limit 10
- *   node scripts/search-registry.mjs --stack r3f,gsap
- *   node scripts/search-registry.mjs --assets models-3d --query "drone"
- *   node scripts/search-registry.mjs --license permissive --limit 15
+ *   node scripts/search-registry.mjs --arsenal --category cursors
+ *   node scripts/search-registry.mjs --arsenal --query "magnetic"
+ *   node scripts/search-registry.mjs --vault --category automotive --license CC0-1.0 --limit 10
+ *   node scripts/search-registry.mjs --vault --animated --limit 10
  *   node scripts/search-registry.mjs --info iphone-15-jsm
  */
 
 import fs from "node:fs";
 import path from "node:path";
 
-const REGISTRY_DIR = path.resolve(process.cwd(), "registry");
+const ROOT = path.resolve(process.cwd());
+const REGISTRY_DIR = path.join(ROOT, "registry");
 const args = process.argv.slice(2);
 
 function getFlag(name, fallback = null) {
@@ -29,8 +36,61 @@ const stackFilter = getFlag("stack");
 const assetCat = getFlag("assets");
 const licenseFilter = getFlag("license");
 const infoId = getFlag("info");
+const animatedOnly = args.includes("--animated");
+const searchVault = args.includes("--vault");
+const searchArsenal = args.includes("--arsenal");
 const limit = parseInt(getFlag("limit", "15"), 10) || 15;
 const asJson = args.includes("--json");
+
+if (searchArsenal) {
+  const catalogPath = path.join(ROOT, "components/catalog.json");
+  const data = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  let results = data.components || [];
+  if (category) results = results.filter((c) => c.category === category);
+  if (licenseFilter) results = results.filter((c) => c.license.toLowerCase().includes(String(licenseFilter).toLowerCase()));
+  if (query) {
+    results = results.filter((c) =>
+      `${c.id} ${c.name} ${c.category} ${c.sourceLibrary} ${c.accessibility}`.toLowerCase().includes(query)
+    );
+  }
+  const sliced = results.slice(0, limit);
+  if (asJson) {
+    console.log(JSON.stringify({ total: results.length, shown: sliced.length, results: sliced }, null, 2));
+  } else {
+    console.log(`Found ${results.length} UI Arsenal component(s) (showing ${sliced.length}):\n`);
+    for (const c of sliced) {
+      console.log(`- ${c.name} (${c.category}) [${c.license} / ${c.origin}]`);
+      console.log(`  code: ${c.codePath} | source: ${c.sourceLibrary}`);
+    }
+  }
+  process.exit(0);
+}
+
+if (searchVault) {
+  const indexPath = path.join(ROOT, "assets/3d/catalog/index.json");
+  const models = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  let results = models;
+  if (category) results = results.filter((m) => m.c === category);
+  if (licenseFilter) results = results.filter((m) => m.l.toLowerCase().includes(String(licenseFilter).toLowerCase()) || m.ls === licenseFilter);
+  if (animatedOnly) results = results.filter((m) => m.a === 1);
+  if (query) {
+    results = results.filter((m) =>
+      `${m.id} ${m.n} ${m.c} ${m.s} ${m.cr} ${(m.tg || []).join(" ")}`.toLowerCase().includes(query)
+    );
+  }
+  const sliced = results.slice(0, limit);
+  if (asJson) {
+    console.log(JSON.stringify({ total: results.length, shown: sliced.length, results: sliced }, null, 2));
+  } else {
+    console.log(`Found ${results.length} 3D Asset Vault model(s) (showing ${sliced.length}):\n`);
+    for (const m of sliced) {
+      const sz = m.sz ? `${(m.sz / 1048576).toFixed(2)} MB` : "—";
+      console.log(`- ${m.n} [${m.id}] (${m.c} | ${m.f} | ${m.l} | ${sz})`);
+      console.log(`  creator: ${m.cr} | url: ${m.u || m.lp}`);
+    }
+  }
+  process.exit(0);
+}
 
 if (infoId) {
   const templates = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, "templates.json"), "utf8"));
@@ -39,69 +99,67 @@ if (infoId) {
     console.error(`Template not found: ${infoId}`);
     process.exit(1);
   }
-  const assets = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, "assets.json"), "utf8"))
-    .filter((a) => a.templateId === tpl.id);
-  console.log(JSON.stringify({ ...tpl, assets: assets.slice(0, 25), totalAssetsLinked: assets.length }, null, 2));
+  const assets = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, "assets.json"), "utf8"));
+  const linkedAssets = assets.filter((a) => a.templateId === tpl.id);
+  const out = { ...tpl, linkedAssets: linkedAssets.map((a) => ({ category: a.category, path: a.path, sizeBytes: a.sizeBytes })) };
+  console.log(JSON.stringify(out, null, 2));
   process.exit(0);
 }
 
 if (assetCat) {
   const assets = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, "assets.json"), "utf8"));
-  const matches = assets.filter((a) => {
-    if (assetCat !== true && a.category !== assetCat) return false;
-    if (query && !`${a.name} ${a.path} ${a.templateId}`.toLowerCase().includes(query)) return false;
-    if (licenseFilter && a.licenseStatus !== licenseFilter && a.license.toLowerCase() !== licenseFilter.toLowerCase()) return false;
-    return true;
-  });
-  const out = matches.slice(0, limit);
+  let results = assets.filter((a) => assetCat === true || a.category === assetCat);
+  if (query) {
+    results = results.filter(
+      (a) => a.name.toLowerCase().includes(query) || a.path.toLowerCase().includes(query) || a.templateId.toLowerCase().includes(query)
+    );
+  }
+  if (licenseFilter) results = results.filter((a) => a.licenseStatus === licenseFilter || a.license === licenseFilter);
+  const sliced = results.slice(0, limit);
   if (asJson) {
-    console.log(JSON.stringify({ total: matches.length, shown: out.length, results: out }, null, 2));
+    console.log(JSON.stringify({ total: results.length, shown: sliced.length, results: sliced }, null, 2));
   } else {
-    console.log(`Found ${matches.length} asset(s) (showing ${out.length}):\n`);
-    for (const a of out) {
-      console.log(`- [${a.category}] ${a.name} (${(a.sizeBytes / 1024).toFixed(1)} KB) | lic: ${a.license} | ${a.path}`);
+    console.log(`Found ${results.length} asset(s) (showing ${sliced.length}):\n`);
+    for (const a of sliced) {
+      const kb = (a.sizeBytes / 1024).toFixed(1);
+      console.log(`- [${a.category}] ${a.path} (${kb} KB, ${a.licenseStatus})`);
     }
   }
   process.exit(0);
 }
 
-const templates = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, "templates.json"), "utf8"));
-const requiredStacks = stackFilter
-  ? stackFilter.toLowerCase().split(",").map((s) => s.trim()).filter(Boolean)
-  : [];
+const templates = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, "templates-index.json"), "utf8"));
+let results = templates;
 
-const matches = templates.filter((t) => {
-  if (category && t.category !== category && !t.secondaryCategories.includes(category)) return false;
-  if (licenseFilter && t.licenseStatus !== licenseFilter && t.license.toLowerCase() !== licenseFilter.toLowerCase()) return false;
-  if (requiredStacks.length > 0) {
-    const stackLower = t.stack.map((s) => s.toLowerCase());
-    if (!requiredStacks.every((rs) => stackLower.some((s) => s.includes(rs)))) return false;
-  }
-  if (query) {
-    const hay = `${t.id} ${t.name} ${t.description} ${t.stack.join(" ")} ${t.category}`.toLowerCase();
-    if (!hay.includes(query)) return false;
-  }
-  return true;
-});
+if (category) {
+  results = results.filter((t) => t.category === category);
+}
+if (licenseFilter) {
+  results = results.filter((t) => t.licenseStatus === licenseFilter || t.license === licenseFilter);
+}
+if (stackFilter) {
+  const tokens = String(stackFilter).toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+  results = results.filter((t) => {
+    const hay = [...(t.stack || []), ...(t.animationLibs || []), ...(t.threeDLibs || [])].join(" ").toLowerCase();
+    return tokens.every((tok) => hay.includes(tok));
+  });
+}
+if (query) {
+  results = results.filter((t) => {
+    const hay = `${t.id} ${t.name} ${t.category} ${t.description} ${(t.stack || []).join(" ")}`.toLowerCase();
+    return hay.includes(query);
+  });
+}
 
-const out = matches.slice(0, limit).map((t) => ({
-  id: t.id,
-  category: t.category,
-  stack: t.stack,
-  assets3d: t.assetCounts["models-3d"] + t.assetCounts["hdr-environments"],
-  license: t.license,
-  path: t.path,
-  entryFiles: t.entryFiles,
-  description: t.description,
-}));
-
+const sliced = results.slice(0, limit);
 if (asJson) {
-  console.log(JSON.stringify({ total: matches.length, shown: out.length, results: out }, null, 2));
+  console.log(JSON.stringify({ total: results.length, shown: sliced.length, results: sliced }, null, 2));
 } else {
-  console.log(`Found ${matches.length} template(s) (showing ${out.length}):\n`);
-  for (const t of out) {
-    console.log(`- ${t.id} [${t.category}] (${t.stack.join(", ") || "HTML"}) | 3D:${t.assets3d} | lic:${t.license}`);
-    console.log(`  path: ${t.path}`);
-    console.log(`  desc: ${t.description}`);
+  console.log(`Found ${results.length} template(s) (showing ${sliced.length}):\n`);
+  for (const t of sliced) {
+    const libs = [...(t.stack || [])].slice(0, 4).join(", ");
+    const flags = [t.has3D ? "3D" : null, t.hasAnimation ? "Anim" : null].filter(Boolean).join("+");
+    console.log(`- ${t.id} [${t.category}] (${libs})${flags ? " {" + flags + "}" : ""} — ${t.licenseStatus}`);
+    console.log(`  ${t.path}`);
   }
 }

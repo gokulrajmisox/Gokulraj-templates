@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — Interactive UI Arsenal &amp; 3D Asset Vault</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #141413;
+      --muted: #5c5850;
+      --line: rgba(20, 20, 19, 0.12);
+      --accent: #c84b31;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    header {
+      padding: 2.5rem 2rem 1.75rem;
+      border-bottom: 1px solid var(--line);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    h1 { margin: 0.35rem 0 0.5rem; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; }
+    .sub { margin: 0; color: var(--muted); max-width: 68ch; font-size: 1rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .tab {
+      padding: 0.55rem 1.1rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 560;
+    }
+    .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    main { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+    section[hidden] { display: none; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .stat strong { display: block; font-size: 1.75rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 240ms cubic-bezier(0.22,1,0.36,1), border-color 180ms ease;
+    }
+    .card:hover { border-color: rgba(20,20,19,0.3); transform: translateY(-2px); }
+    .card img.thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #ece9e1; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 9999px;
+      background: #ece9e1;
+      color: var(--ink);
+      width: fit-content;
+    }
+    .badge--accent { background: rgba(200,75,49,0.12); color: var(--accent); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+    input, select {
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+    }
+    /* Interactive button showcase */
+    .btn-demo {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.7rem 1.2rem; border-radius: 9999px; border: 1px solid var(--ink);
+      background: var(--ink); color: var(--bg); font-size: 0.88rem; cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.22,1,0.36,1), background 200ms ease, border-radius 220ms ease, box-shadow 200ms ease;
+    }
+    .btn-demo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .btn-demo--tactile { border-radius: 10px; box-shadow: 0 4px 0 #0a0a09; }
+    .btn-demo--tactile:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a0a09; }
+    .btn-demo--morph { border-radius: 10px; }
+    .btn-demo--morph:hover { border-radius: 9999px; background: var(--accent); border-color: var(--accent); }
+    .btn-demo--elastic:hover { transform: scale(1.06, 0.94); }
+    .btn-demo--outline { background: transparent; color: var(--ink); }
+    .btn-demo--outline:hover { background: var(--ink); color: var(--bg); }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .code-btn { font-family: var(--mono); font-size: 0.74rem; padding: 0.35rem 0.65rem; border-radius: 6px; border: 1px solid var(--line); background: #f6f4ef; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Gokulraj Templates · Frontend Craft Ecosystem</div>
+    <h1>Interactive UI Arsenal &amp; 3D Asset Vault</h1>
+    <p class="sub">Zero-dependency preview gallery backed by real repository metadata: 68 reusable UI components, 10 verified source libraries, 255 templates, and 3,007 deduplicated GLB/GLTF 3D assets across 29 categories. Governed by <code>frontend-craft-director</code>.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="arsenal">Component Arsenal</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="vault">3D Asset Vault (3,007)</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="playground">Live Tactile Demos</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="sources">10 Source Libraries</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats" id="stats-bar">
+      <div class="stat"><strong>255</strong><span>Templates Indexed</span></div>
+      <div class="stat"><strong>68</strong><span>Arsenal Components</span></div>
+      <div class="stat"><strong id="vault-total">3,007</strong><span>3D Vault Models</span></div>
+      <div class="stat"><strong>29 / 29</strong><span>3D Categories Filled</span></div>
+      <div class="stat"><strong>10</strong><span>Verified UI Sources</span></div>
+    </div>
+
+    <section id="tab-arsenal">
+      <div class="controls">
+        <input id="arsenal-q" type="search" placeholder="Search cursors, buttons, cards, micro..." />
+        <select id="arsenal-cat">
+          <option value="all">All categories</option>
+          <option value="cursors">cursors</option>
+          <option value="buttons">buttons</option>
+          <option value="cards">cards</option>
+          <option value="micro-interactions">micro-interactions</option>
+          <option value="3d-interactions">3d-interactions</option>
+          <option value="forms">forms</option>
+        </select>
+      </div>
+      <div class="grid" id="arsenal-grid"></div>
+    </section>
+
+    <section id="tab-vault" hidden>
+      <div class="controls">
+        <input id="vault-q" type="search" placeholder="Search 3,007 GLB/GLTF models..." />
+        <select id="vault-cat"><option value="all">All 29 categories</option></select>
+        <select id="vault-lic"><option value="all">All licenses</option></select>
+        <select id="vault-size">
+          <option value="0">Any file size</option>
+          <option value="2">Under 2 MB</option>
+          <option value="5">Under 5 MB</option>
+          <option value="15">Under 15 MB</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.86rem;">
+          <input id="vault-anim" type="checkbox" /> Animated only
+        </label>
+      </div>
+      <p class="muted" id="vault-count">Loading catalog index...</p>
+      <div class="grid" id="vault-grid"></div>
+      <div style="text-align:center;margin-top:1.5rem;">
+        <button class="tab" id="vault-more" hidden>Load more models</button>
+      </div>
+    </section>
+
+    <section id="tab-playground" hidden>
+      <div class="grid">
+        <div class="card">
+          <span class="badge badge--accent">Buttons</span>
+          <strong>Tactile Interaction Trio</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.5rem;">
+            <button class="btn-demo btn-demo--tactile" type="button">3D Tactile</button>
+            <button class="btn-demo btn-demo--morph" type="button">Morph Shape</button>
+            <button class="btn-demo btn-demo--elastic" type="button">Elastic</button>
+            <button class="btn-demo btn-demo--outline" type="button">Editorial Outline</button>
+          </div>
+          <p class="muted">Zero default purple/blue gradients. Full <code>:focus-visible</code> and reduced-motion safety.</p>
+        </div>
+        <div class="card" id="tilt-demo">
+          <span class="badge">Cards · Pointer</span>
+          <strong>3D Tilt &amp; Spotlight Demo</strong>
+          <p class="muted">Move pointer across this card to preview subtle clamped tilt (<code>±6deg</code>) and editorial ink depth.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Rule #0</span>
+          <strong>Content Preservation Standard</strong>
+          <p class="muted"><strong>Change the design, not the business.</strong> Every redesign preserves original brand identity, headlines, product info, genuine images, testimonials, and links.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-sources" hidden>
+      <div class="grid" id="sources-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const SOURCES = [
+      ["React Bits", "https://reactbits.dev/", "MIT + Commons Clause v1.0", "Text animations, custom cursors, Magnet, SpotlightCard, TiltedCard"],
+      ["Craftwork", "https://craftwork.design/", "Verify per item", "Animated React components and build prompts"],
+      ["unstill", "https://unstill.dev/", "Verify per item", "Customizable motion components and interactive animations"],
+      ["21st.dev", "https://21st.dev/", "Verify per component", "Community buttons, navigation, AI interfaces"],
+      ["shadcn/ui", "https://ui.shadcn.com/", "MIT", "Accessible Radix/Base UI primitives, forms, dialogs, tabs"],
+      ["Untitled UI", "https://www.untitledui.com/", "Mixed (MIT starter / Commercial Pro)", "Consistent React + Figma component systems"],
+      ["ReUI", "https://reui.io/", "Verify per component", "Data grids, filters, dashboard components"],
+      ["Intent UI", "https://intentui.com/", "MIT (verify latest)", "React Aria forms, menus and overlays"],
+      ["Kibo UI", "https://www.kibo-ui.com/", "MIT (verify latest)", "Kanban, calendars, rich-text editors"],
+      ["Animate UI", "https://animate-ui.com/", "MIT + Commons Clause", "Animated switches, tabs, dialogs and interactions"]
+    ];
+
+    document.getElementById("sources-grid").innerHTML = SOURCES.map(([name, url, lic, desc]) =>
+      `<article class="card"><span class="badge">${lic}</span><strong>${name}</strong><p class="muted">${desc}</p><a href="${url}" target="_blank" rel="noreferrer" style="color:var(--accent);font-size:0.84rem;">${url} ↗</a></article>`
+    ).join("");
+
+    // Tabs
+    document.querySelectorAll(".tab[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab[data-tab]").forEach(b => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        const target = btn.dataset.tab;
+        document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "tab-" + target);
+        if (target === "vault" && !vaultLoaded) loadVault();
+      });
+    });
+
+    // Load component catalog
+    let arsenal = [];
+    fetch("../components/catalog.json")
+      .then(r => r.json())
+      .then(d => { arsenal = d.components || []; renderArsenal(); })
+      .catch(() => { document.getElementById("arsenal-grid").innerHTML = `<p class="muted">Serve repository over HTTP (e.g. <code>npx serve .</code>) to load <code>components/catalog.json</code> and <code>assets/3d/catalog/index.json</code>.</p>`; });
+
+    function renderArsenal() {
+      const q = document.getElementById("arsenal-q").value.toLowerCase().trim();
+      const cat = document.getElementById("arsenal-cat").value;
+      const items = arsenal.filter(c => (cat === "all" || c.category === cat) && (!q || `${c.name} ${c.category} ${c.sourceLibrary}`.toLowerCase().includes(q)));
+      document.getElementById("arsenal-grid").innerHTML = items.map(c =>
+        `<article class="card"><span class="badge">${c.category} · ${c.license}</span><strong>${c.name}</strong><p class="muted">${c.accessibility}</p><code style="font-size:0.74rem;color:var(--muted);">${c.codePath}</code></article>`
+      ).join("");
+    }
+    document.getElementById("arsenal-q").addEventListener("input", renderArsenal);
+    document.getElementById("arsenal-cat").addEventListener("change", renderArsenal);
+
+    // Lazy load 3D Asset Vault index (NEVER spawns WebGL for cards!)
+    let vault = [], vaultLoaded = false, vaultPage = 1, vaultFiltered = [];
+    function loadVault() {
+      vaultLoaded = true;
+      fetch("../assets/3d/catalog/index.json")
+        .then(r => r.json())
+        .then(data => {
+          vault = data;
+          document.getElementById("vault-total").textContent = vault.length.toLocaleString();
+          const cats = [...new Set(vault.map(m => m.c))].sort();
+          const lics = [...new Set(vault.map(m => m.l))].sort();
+          document.getElementById("vault-cat").innerHTML += cats.map(c => `<option value="${c}">${c}</option>`).join("");
+          document.getElementById("vault-lic").innerHTML += lics.map(l => `<option value="${l}">${l}</option>`).join("");
+          filterVault();
+        })
+        .catch(() => { document.getElementById("vault-count").textContent = "Serve over HTTP to load assets/3d/catalog/index.json."; });
+    }
+    function filterVault() {
+      const q = document.getElementById("vault-q").value.toLowerCase().trim();
+      const cat = document.getElementById("vault-cat").value;
+      const lic = document.getElementById("vault-lic").value;
+      const mb = Number(document.getElementById("vault-size").value);
+      const anim = document.getElementById("vault-anim").checked;
+      vaultFiltered = vault.filter(m => {
+        if (cat !== "all" && m.c !== cat) return false;
+        if (lic !== "all" && m.l !== lic) return false;
+        if (anim && !m.a) return false;
+        if (mb > 0 && m.sz && m.sz > mb * 1024 * 1024) return false;
+        if (q && !`${m.n} ${m.c} ${m.cr} ${m.s} ${(m.tg || []).join(" ")}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      vaultPage = 1;
+      renderVault();
+    }
+    function renderVault() {
+      const slice = vaultFiltered.slice(0, vaultPage * 24);
+      document.getElementById("vault-count").textContent = `Showing ${slice.length} of ${vaultFiltered.length} matching models (lazy thumbnails, zero idle WebGL).`;
+      document.getElementById("vault-grid").innerHTML = slice.map(m => {
+        const thumb = m.t && m.t.startsWith("http") ? m.t : "../" + m.t;
+        const size = m.sz ? (m.sz > 1048576 ? (m.sz/1048576).toFixed(2)+" MB" : Math.round(m.sz/1024)+" KB") : "—";
+        const snippet = m.u ? `<SmartModel modelUrl="${m.u}" posterUrl="${m.t}" title="${m.n}" attribution="${m.cr} (${m.l})" />` : "";
+        return `<article class="card">
+          <img class="thumb" src="${thumb}" alt="${m.n}" loading="lazy" decoding="async" onerror="this.src='../assets/3d/thumbnails/placeholders/${m.c}.svg'" />
+          <span class="badge">${m.c} · ${m.l} · ${m.f}</span>
+          <strong>${m.n}</strong>
+          <span class="muted">${m.cr} · ${size}</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:auto;">
+            ${m.u ? `<button class="code-btn" onclick="navigator.clipboard?.writeText('${m.u}')">Copy URL</button>` : ""}
+            ${snippet ? `<button class="code-btn" onclick='navigator.clipboard?.writeText(${JSON.stringify(snippet)})'>Copy React</button>` : ""}
+            <a class="code-btn" style="text-decoration:none;color:inherit;" href="${m.su}" target="_blank" rel="noreferrer">Source ↗</a>
+          </div>
+        </article>`;
+      }).join("");
+      const more = document.getElementById("vault-more");
+      more.hidden = slice.length >= vaultFiltered.length;
+      more.textContent = `Load more (${vaultFiltered.length - slice.length} remaining)`;
+    }
+    ["vault-q","vault-cat","vault-lic","vault-size","vault-anim"].forEach(id => {
+      document.getElementById(id).addEventListener("input", filterVault);
+      document.getElementById(id).addEventListener("change", filterVault);
+    });
+    document.getElementById("vault-more").addEventListener("click", () => { vaultPage++; renderVault(); });
+
+    // Subtle 3D tilt demo
+    const tilt = document.getElementById("tilt-demo");
+    tilt.addEventListener("pointermove", e => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = tilt.getBoundingClientRect();
+      const rx = ((0.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2);
+      const ry = (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2);
+      tilt.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
+  </script>
+</body>
+</html>
