@@ -22,6 +22,6 @@ node scripts/search-registry.mjs --stack barba --limit 10
 - Gate intensive scroll-scrubbed timelines and smooth scroll wrappers behind `prefers-reduced-motion: no-preference`.
 - Avoid duplicating multiple smooth-scroll libraries (pick either Lenis or Locomotive Scroll, never both).
 - **Section transitions for EVERY section:** No abrupt stacked boxes — connect every adjacent section with a scroll-linked, reversible transition (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements).
-- **Real 3D GLB + animations by default:** Pair the selected template with a real domain-relevant `.glb` model (`scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`) driven by its embedded clips and/or scroll-linked camera/transform choreography, keeping a static poster fallback for reduced motion or non-WebGL.
+- **Contextual, abstracted 3D (never forced):** When a real domain-relevant `.glb` model genuinely improves the brand experience (`scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`), render it with realistic PBR materials, textures, lighting, and scroll-linked/clip motion plus a static poster fallback for reduced motion or non-WebGL. Do NOT force 3D into every section, and never expose wireframes, debug visuals, `.glb` filenames, or `"Drag to orbit"` labels in customer-facing UI.
 
 See [`../../documentation/mandatory-template-hero-3d-rules.md`](../../documentation/mandatory-template-hero-3d-rules.md).

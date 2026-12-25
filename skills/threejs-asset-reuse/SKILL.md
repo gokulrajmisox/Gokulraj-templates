@@ -24,3 +24,10 @@ node scripts/search-registry.mjs --assets shaders --query "<effect>" --limit 10
    node scripts/search-registry.mjs --stack r3f,drei --limit 10
    ```
 6. Dispose geometries, materials, and textures on unmount and include a non-WebGL fallback.
+
+## Customer-Facing Presentation & Zero Technical Leakage
+
+- **Never leak implementation details into visible UI:** Do NOT show `.glb`/`.gltf`/`.fbx`, filenames, asset IDs, component names, debug stats, library names (`Three.js`, `React Three Fiber`), or `"Drag to orbit"` labels on ordinary business websites (unless genuinely a 3D configurator).
+- **Abstract 3D naturally:** Always use realistic PBR materials, textures, and lighting — never raw wireframes, untextured geometry, bounding boxes, or dev spline/debug helpers in production.
+- **Use 3D selectively:** Do not force 3D into every section or use the same generic viewer across industries. A fashion site shows fashion; a furniture site shows interiors; a flower shop shows botanicals.
+- **Example copy:** Use `"The Black Tuxedo"` / `"Discover the collection"` / `"Explore the look"` — NEVER `"Black Tuxedo Jacket (GLB)"` / `"Model: mint-black-tuxedo-jacket.glb"` / `"Drag to Orbit"`.

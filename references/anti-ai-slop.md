@@ -12,9 +12,13 @@ These rules are mandatory for every template adapted or generated using **Gokulr
 6. **Stock replacement over existing assets:** Check `registry/assets.json` before reaching for generic stock imagery or placeholder geometry.
 7. **Rewriting existing components:** Reuse indexed component libraries and shader demos instead of regenerating them from scratch.
 8. **Fake interactions:** Never ship dead buttons, broken links, or decorative toggles that do nothing.
+9. **Technical leakage in customer-facing UI:** Never expose `GLB`/`GLTF`/`FBX` labels, model filenames, asset IDs, file paths, component names, API endpoints, webhooks, internal service names, debug stats, library names, or `"Drag to orbit"` labels (unless genuinely building a 3D configurator). Keep implementation details strictly inside source code and developer documentation.
+10. **Raw wireframes, debug 3D, or generic forced 3D viewers:** Never display untextured geometry, bounding boxes, wireframe placeholders, or forced 3D viewers on ordinary business websites. Abstract 3D behind realistic PBR materials, lighting, and context-aware presentation.
 
 ## Required Design Priorities
 
+- **Invisible technology:** Technology powers the experience without becoming the experience (e.g., `"The Black Tuxedo"` / `"Discover the collection"`, never `"Black Tuxedo Jacket (GLB)"` / `"Drag to Orbit"`).
+- **Context-aware presentation:** Match visuals to the actual industry — fashion shows editorial clothing/fabric, furniture shows interiors/materials, architecture shows convincing visualization, automotive shows cinematic vehicles, flowers show natural botanical compositions.
 - **Typography:** Clear display/body pairing, disciplined line lengths (`60–75ch`), intentional tracking and leading.
 - **Composition:** Strong grid alignment, editorial negative space, clear focal point per viewport.
 - **Realism in 3D:** Proper HDR image-based lighting (`hdr-environments`), PBR materials, and realistic shadows.

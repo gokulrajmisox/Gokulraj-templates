@@ -27,4 +27,10 @@ Use this skill when adapting any template from Gokulraj Templates into a product
 - **Tuck title BEHIND the subject:** 3-layer stack (background plate → heavy serif headline → foreground masked/cutout subject).
 - **Halftone of the photo:** Add a subtle tonal halftone texture derived from the photograph's luminance/color for editorial print depth.
 
+## Zero Technical Leakage & Context-Aware Presentation
+
+- **Technology powers the experience — it never becomes the experience:** Never expose `GLB`/`GLTF`/`FBX` filenames, asset IDs, file paths, component names, webhooks, API endpoints, internal service names, debug stats, library names, or `"Drag to orbit"` labels in customer-facing UI (unless building a genuine 3D configurator).
+- **Context-aware visuals by industry:** Fashion → editorial photography & realistic clothing/fabric; Furniture → interiors & realistic materials; Architecture → convincing visualization; Automotive → cinematic vehicles; Flowers → natural floral/botanical compositions; Technology → product-focused visuals where appropriate.
+- **Preserve existing websites:** When fixing technical leakage or debug visuals, remove the exposed details without redesigning the existing site, content, identity, or layout unless redesign is explicitly requested.
+
 See [`../../documentation/mandatory-template-hero-3d-rules.md`](../../documentation/mandatory-template-hero-3d-rules.md) and [`../../references/anti-ai-slop.md`](../../references/anti-ai-slop.md) for detailed rules.

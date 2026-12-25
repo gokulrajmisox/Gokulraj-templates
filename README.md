@@ -5,7 +5,8 @@ Give your AI agent **255 real Awwwards-level websites, 69 reusable UI Arsenal co
 
 > **Highest-Priority Rules:**
 > - **Rule #0 — Use the template directly & change the design, not the business:** Open the matched template's real code, animations, and 3D setup, and swap in the user's actual content, branding, and images — never rebuild a generic page from scratch.
-> - **Rule #0C — Hero, 3D GLB & Every-Section Transitions:** Usually include a real animated `.glb` model, scroll-linked transitions between **every** section, and the 5-rule hero (much bigger photo, bigger heavy serif title, colors sampled from the photo, title tucked behind the subject, halftone texture of the photo). See [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md).
+> - **Rule #0C — Contextual 3D, Every-Section Transitions & 5-Rule Hero:** Use 3D only when it meaningfully improves the brand (never forced into every section), add scroll-linked transitions between **every** section, and apply the 5-rule hero (much bigger photo, bigger heavy serif title, colors sampled from the photo, title tucked behind the subject, halftone texture of the photo). See [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md).
+> - **Rule #0D — Zero Technical Leakage:** *Technology should power the experience, never accidentally become the experience.* Never display `GLB`/`GLTF`/`FBX`, filenames, asset IDs, API/webhook names, component names, debug wireframes, or `"Drag to orbit"` labels in customer-facing UI.
 
 ---
 
