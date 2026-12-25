@@ -1,6 +1,6 @@
 # Interactive Storytelling
 
-> **22 primary templates** indexed here without duplicating source files.
+> **28 primary templates** indexed here without duplicating source files.
 > Use `npm run search -- --category interactive-storytelling` for token-efficient lookup.
 
 | ID | Stack | 3D/HDR | License | Source Path | Description |
@@ -20,6 +20,12 @@
 | `codrops-kinetic-type` | GSAP | 0 | MIT | [`05-hidden-gems/codrops-kinetic-type`](../../05-hidden-gems/codrops-kinetic-type) | A concept for a kinetic typography based page transition where background letter |
 | `codrops-noise-transition` | React, Vite, Three.js, R3F | 2 | unknown | [`05-hidden-gems/codrops-noise-transition`](../../05-hidden-gems/codrops-noise-transition) | This WebGL experiment explores two visual effects: a texture transition on a 3D  |
 | `codrops-scroll-text` | HTML/CSS/JS | 0 | MIT | [`05-hidden-gems/codrops-scroll-text`](../../05-hidden-gems/codrops-scroll-text) | On-scroll animations for typogrphic elements with GSAP inspired by this shot fro |
+| `dioramas-abyssal` | Vite, Three.js, GLSL, GSAP | 4 | MIT | [`01-awwwards-clones/dioramas-main/examples/abyssal`](../../01-awwwards-clones/dioramas-main/examples/abyssal) | Abyssal: a private deep-ocean expedition house that takes 3 guests per dive to t |
+| `dioramas-artemis` | Vite, Three.js, GLSL, GSAP | 9 | MIT | [`01-awwwards-clones/dioramas-main/examples/artemis`](../../01-awwwards-clones/dioramas-main/examples/artemis) | Artemis: lunar tourism: a seven-day stay at a south-pole outpost. (Scroll to wal |
+| `dioramas-atlas` | Vite, Three.js, GLSL, GSAP | 4 | MIT | [`01-awwwards-clones/dioramas-main/examples/atlas`](../../01-awwwards-clones/dioramas-main/examples/atlas) | Atlas of Drifting Isles: a whimsical sky-travel agency (airship tours) for a fan |
+| `dioramas-keeper` | Vite, Three.js, GLSL, GSAP | 2 | MIT | [`01-awwwards-clones/dioramas-main/examples/keeper`](../../01-awwwards-clones/dioramas-main/examples/keeper) | The Keeper: a four-room lighthouse hotel on a rock in the North Atlantic. (Hold  |
+| `dioramas-koi` | Vite, Three.js, GLSL, GSAP | 4 | MIT | [`01-awwwards-clones/dioramas-main/examples/koi`](../../01-awwwards-clones/dioramas-main/examples/koi) | Still Water: a seven-room ryokan in Kyoto built around a 200-year-old koi pond.  |
+| `dioramas-lowfreq` | Vite, Three.js, GLSL, GSAP | 2 | MIT | [`01-awwwards-clones/dioramas-main/examples/lowfreq`](../../01-awwwards-clones/dioramas-main/examples/lowfreq) | Low Frequency: a Tokyo-style listening bar and record label. (Put your hand on t |
 | `jesko-jets-scroll` | Next.js, React, Tailwind CSS, GSAP | 0 | unknown | [`05-hidden-gems/jesko-jets-scroll`](../../05-hidden-gems/jesko-jets-scroll) | Jesko Jets is a high-end, animated landing page designed for a private aviation  |
 | `magma-diivvuu` | HTML/CSS/JS | 0 | unknown | [`01-awwwards-clones/magma-diivvuu`](../../01-awwwards-clones/magma-diivvuu) | Frontend template: magma diivvuu |
 | `magma-gsap-locomotive` | SCSS | 0 | MIT | [`01-awwwards-clones/magma-gsap-locomotive`](../../01-awwwards-clones/magma-gsap-locomotive) | This project is a clone of the landing page of 'https://thisismagma.com/' with t |

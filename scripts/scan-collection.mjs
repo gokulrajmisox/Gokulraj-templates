@@ -403,6 +403,8 @@ function extractDescription(templateDir, pkgJson, name) {
 function findEntryFiles(relFiles) {
   const preferred = [
     /^index\.html$/i,
+    /^main\.(tsx|jsx|ts|js)$/i,
+    /^style\.css$/i,
     /^src\/App\.(tsx|jsx|ts|js)$/i,
     /^src\/main\.(tsx|jsx|ts|js)$/i,
     /^src\/app\/page\.(tsx|jsx|ts|js)$/i,
@@ -428,6 +430,95 @@ function findEntryFiles(relFiles) {
   return found;
 }
 
+function expandMultiWorldRepo(group, name, fullPath) {
+  // Detect multi-world showcase repositories like dioramas-main (src/core/worlds.js + examples/<slug>/)
+  const worldsFile = path.join(fullPath, "src", "core", "worlds.js");
+  const examplesDir = path.join(fullPath, "examples");
+  if (!fs.existsSync(worldsFile) || !fs.existsSync(examplesDir)) return null;
+
+  const worldsSrc = fs.readFileSync(worldsFile, "utf8");
+  const worldRe = /\{\s*slug:\s*'([^']+)',\s*name:\s*'([^']+)',\s*line:\s*'([^']+)'/g;
+  const worldMeta = new Map();
+  let m;
+  while ((m = worldRe.exec(worldsSrc)) !== null) {
+    worldMeta.set(m[1], { name: m[2], line: m[3] });
+  }
+
+  const worldCategoryMap = {
+    horologie: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    nocturne: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    sucre: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    velocity: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    racer: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    lithos: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    ember: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    terrarium: { primary: "e-commerce", secondary: ["3d-experiences", "interactive-storytelling"] },
+    reliquary: { primary: "editorial-websites", secondary: ["3d-experiences", "interactive-storytelling"] },
+    florae: { primary: "editorial-websites", secondary: ["3d-experiences", "interactive-storytelling"] },
+    gambit: { primary: "editorial-websites", secondary: ["3d-experiences", "interactive-storytelling"] },
+    koen: { primary: "editorial-websites", secondary: ["3d-experiences", "interactive-storytelling"] },
+    monolith: { primary: "portfolios", secondary: ["3d-experiences", "interactive-storytelling"] },
+    abyssal: { primary: "interactive-storytelling", secondary: ["3d-experiences"] },
+    artemis: { primary: "interactive-storytelling", secondary: ["3d-experiences"] },
+    atlas: { primary: "interactive-storytelling", secondary: ["3d-experiences"] },
+    keeper: { primary: "interactive-storytelling", secondary: ["3d-experiences"] },
+    koi: { primary: "interactive-storytelling", secondary: ["3d-experiences"] },
+    lowfreq: { primary: "interactive-storytelling", secondary: ["3d-experiences"] },
+    hangar: { primary: "3d-experiences", secondary: ["experimental-websites", "interactive-storytelling"] },
+  };
+
+  const results = [];
+  const entries = fs.readdirSync(examplesDir, { withFileTypes: true });
+  for (const e of entries) {
+    if (!e.isDirectory() || e.name.startsWith("_")) continue;
+    const slug = e.name;
+    const worldDir = path.join(examplesDir, slug);
+    const meta = worldMeta.get(slug) || { name: slug, line: "" };
+
+    // Extract concise brand line from docs/briefs/<slug>.md (avoid repeating world name)
+    let briefLine = "";
+    const briefPath = path.join(fullPath, "docs", "briefs", `${slug}.md`);
+    if (fs.existsSync(briefPath)) {
+      const briefText = fs.readFileSync(briefPath, "utf8");
+      const brandMatch = briefText.match(/Brand:\s*(.+)/);
+      if (brandMatch) {
+        briefLine = brandMatch[1]
+          .replace(/[*_`]/g, "")
+          .replace(new RegExp(`^${meta.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[—–-]\\s*`, "i"), "")
+          .trim();
+      }
+    }
+
+    const descBase = briefLine
+      ? `${meta.name}: ${briefLine} (${meta.line})`
+      : `${meta.name} — ${meta.line}`;
+
+    const extraAssetDirs = [];
+    const modelDir = path.join(fullPath, "public", "models", slug);
+    const imgDir = path.join(fullPath, "public", "img", slug);
+    if (fs.existsSync(modelDir)) extraAssetDirs.push(modelDir);
+    if (fs.existsSync(imgDir)) extraAssetDirs.push(imgDir);
+
+    const previewAbs = path.join(fullPath, "docs", "media", `${slug}.jpg`);
+    const previewRel = fs.existsSync(previewAbs) ? toPosix(path.relative(ROOT, previewAbs)) : null;
+
+    results.push({
+      group,
+      name: `dioramas-${slug}`,
+      displayName: `${meta.name} (Dioramas)`,
+      fullPath: worldDir,
+      parentRepoPath: fullPath,
+      sharedCorePath: toPosix(path.relative(ROOT, path.join(fullPath, "src", "core"))),
+      extraAssetDirs,
+      extraAssetFiles: previewAbs && fs.existsSync(previewAbs) ? [previewAbs] : [],
+      overrideDescription: descBase.slice(0, 155),
+      overrideCategory: worldCategoryMap[slug] || { primary: "3d-experiences", secondary: ["interactive-storytelling"] },
+      previewPath: previewRel,
+    });
+  }
+  return results.length > 0 ? results : null;
+}
+
 function scan() {
   fs.mkdirSync(REGISTRY_DIR, { recursive: true });
 
@@ -447,7 +538,13 @@ function scan() {
     const entries = fs.readdirSync(groupPath, { withFileTypes: true });
     for (const e of entries) {
       if (e.isDirectory()) {
-        projectDirs.push({ group, name: e.name, fullPath: path.join(groupPath, e.name) });
+        const full = path.join(groupPath, e.name);
+        const expanded = expandMultiWorldRepo(group, e.name, full);
+        if (expanded) {
+          projectDirs.push(...expanded);
+        } else {
+          projectDirs.push({ group, name: e.name, fullPath: full });
+        }
       }
     }
   }
@@ -467,7 +564,7 @@ function scan() {
     folderNameMap.get(proj.name).push(relTemplatePath);
 
     let pkgJson = null;
-    const pkgPath = path.join(proj.fullPath, "package.json");
+    const pkgPath = path.join(proj.parentRepoPath || proj.fullPath, "package.json");
     if (fs.existsSync(pkgPath)) {
       try {
         pkgJson = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
@@ -483,9 +580,11 @@ function scan() {
     let fileCount = 0;
     let sizeBytes = 0;
     let codeFileCount = 0;
+    let usesInlineGlsl = false;
+    let usesRapier = false;
     const templateAssetIds = [];
 
-    walkDir(proj.fullPath, (fullFile, fileName) => {
+    const indexFile = (fullFile, fileName, baseDirForRel) => {
       let stat;
       try {
         stat = fs.statSync(fullFile);
@@ -497,12 +596,23 @@ function scan() {
       totalScannedFiles++;
       totalScannedBytes += stat.size;
 
-      const relFromTemplate = toPosix(path.relative(proj.fullPath, fullFile));
+      const relFromTemplate = toPosix(path.relative(baseDirForRel, fullFile));
       const relFromRoot = toPosix(path.relative(ROOT, fullFile));
       const ext = path.extname(fileName).toLowerCase();
       if (ext) exts.add(ext);
-      if (CODE_EXTS.has(ext)) codeFileCount++;
-      if (relFiles.length < 300) relFiles.push(relFromTemplate);
+      if (CODE_EXTS.has(ext)) {
+        codeFileCount++;
+        if (proj.parentRepoPath && ext === ".js") {
+          try {
+            const src = fs.readFileSync(fullFile, "utf8");
+            if (/ShaderMaterial|onBeforeCompile|glsl/i.test(src)) usesInlineGlsl = true;
+            if (/rapier/i.test(src)) usesRapier = true;
+          } catch {
+            // ignore
+          }
+        }
+      }
+      if (baseDirForRel === proj.fullPath && relFiles.length < 300) relFiles.push(relFromTemplate);
 
       const assetCat = ASSET_EXT_MAP[ext];
       if (assetCat) {
@@ -534,18 +644,34 @@ function scan() {
           hashMap.get(hash).push({ path: relFromRoot, sizeBytes: stat.size, category: assetCat, templateId: id });
         }
       }
-    });
+    };
 
-    const { license, licenseFile } = detectLicense(proj.fullPath, pkgJson);
+    walkDir(proj.fullPath, (fullFile, fileName) => indexFile(fullFile, fileName, proj.fullPath));
+    if (proj.extraAssetDirs) {
+      for (const extraDir of proj.extraAssetDirs) {
+        walkDir(extraDir, (fullFile, fileName) => indexFile(fullFile, fileName, proj.parentRepoPath));
+      }
+    }
+    if (proj.extraAssetFiles) {
+      for (const extraFile of proj.extraAssetFiles) {
+        indexFile(extraFile, path.basename(extraFile), proj.parentRepoPath);
+      }
+    }
+
+    const { license, licenseFile } = detectLicense(proj.parentRepoPath || proj.fullPath, pkgJson);
     const licenseStatus = classifyLicenseStatus(license);
     const { stack, animationLibs, threeDLibs } = detectStack(
       pkgJson,
       exts,
-      assetCounts["shaders"] > 0,
+      assetCounts["shaders"] > 0 || usesInlineGlsl,
       assetCounts["models-3d"] > 0
     );
-    const description = extractDescription(proj.fullPath, pkgJson, proj.name);
-    const { primary, secondary } = categorizeTemplate(proj.name, proj.group, stack, assetCounts, description);
+    if (proj.parentRepoPath && !usesRapier) {
+      const pIdx = threeDLibs.indexOf("physics");
+      if (pIdx !== -1) threeDLibs.splice(pIdx, 1);
+    }
+    const description = proj.overrideDescription || extractDescription(proj.fullPath, pkgJson, proj.name);
+    const { primary, secondary } = proj.overrideCategory || categorizeTemplate(proj.name, proj.group, stack, assetCounts, description);
     const reusableType = proj.group === "awesome-landing-pages-ref" ? "reference" : detectReusableType(proj.name, stack, pkgJson);
     const entryFiles = findEntryFiles(relFiles);
 
@@ -557,9 +683,10 @@ function scan() {
 
     templates.push({
       id,
-      name: proj.name,
+      name: proj.displayName || proj.name,
       sourceGroup: proj.group,
       path: relTemplatePath,
+      ...(proj.sharedCorePath ? { sharedCorePath: proj.sharedCorePath } : {}),
       category: primary,
       secondaryCategories: secondary,
       reusableType,
@@ -577,8 +704,8 @@ function scan() {
       license,
       licenseFile,
       licenseStatus,
-      hasPreview: false,
-      previewPath: null,
+      hasPreview: Boolean(proj.previewPath),
+      previewPath: proj.previewPath || null,
     });
   }
 
@@ -679,13 +806,18 @@ function scan() {
   // Ultra-compact index for minimum token usage in AI agent discovery
   const compactIndex = templates.map((t) => ({
     id: t.id,
+    name: t.name,
     cat: t.category,
+    sec: t.secondaryCategories,
     type: t.reusableType,
-    stack: t.stack.slice(0, 5),
+    stack: t.stack.slice(0, 6),
     assets3d: t.assetCounts["models-3d"] + t.assetCounts["hdr-environments"],
+    has3D: t.threeDLibs.length > 0,
+    hasAnim: t.animationLibs.length > 0,
     lic: t.license,
+    licStatus: t.licenseStatus,
     path: t.path,
-    desc: t.description.slice(0, 90),
+    desc: t.description.slice(0, 125),
   }));
 
   // Write JSON registries

@@ -228,6 +228,9 @@ async function handleTemplate(id) {
   console.log(`Template: ${tpl.name} [${tpl.id}]`);
   console.log(`  Category: ${tpl.category} | License: ${tpl.license} (${tpl.licenseStatus})`);
   console.log(`  Source dir: ${tpl.path}`);
+  if (tpl.sharedCorePath) {
+    console.log(`  Shared engine core: ${tpl.sharedCorePath}`);
+  }
   console.log(`  Stack / deps to inspect: ${(tpl.stack || []).join(", ")}`);
   console.log(`  Entry files only (${entryFiles.length}):`);
 
@@ -266,7 +269,7 @@ function handleList() {
     }
   } else if (type === "templates") {
     const tpls = loadTemplates().filter((t) =>
-      !query || `${t.id} ${t.name} ${t.category} ${(t.stack || []).join(" ")}`.toLowerCase().includes(query)
+      !query || `${t.id} ${t.name} ${t.category} ${t.description || ""} ${(t.stack || []).join(" ")}`.toLowerCase().includes(query)
     );
     console.log(`Templates matching "${query}" (${tpls.length} total, showing ${Math.min(limit, tpls.length)}):`);
     for (const t of tpls.slice(0, limit)) {

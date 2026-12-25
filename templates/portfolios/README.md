@@ -1,6 +1,6 @@
 # Portfolios
 
-> **20 primary templates** indexed here without duplicating source files.
+> **21 primary templates** indexed here without duplicating source files.
 > Use `npm run search -- --category portfolios` for token-efficient lookup.
 
 | ID | Stack | 3D/HDR | License | Source Path | Description |
@@ -18,6 +18,7 @@
 | `chanirulk-personal-v2` | React, GSAP, Locomotive Scroll | 0 | unknown | [`01-awwwards-clones/chanirulk-personal-v2`](../../01-awwwards-clones/chanirulk-personal-v2) | Awwwards remake \| CHANIRU V2  REACT JS CSS3 HTML5 |
 | `cynthia-ugwu-locomotive` | SCSS | 0 | MIT | [`01-awwwards-clones/cynthia-ugwu-locomotive`](../../01-awwwards-clones/cynthia-ugwu-locomotive) | Cynthia Ugwu's website has been featured in Awwwards and has won multiple awards |
 | `dennis-snellenberg-clone` | Next.js, React, Tailwind CSS, GSAP | 0 | unknown | [`01-awwwards-clones/dennis-snellenberg-clone`](../../01-awwwards-clones/dennis-snellenberg-clone) | Helping brands thrive in the digital world. Located in The Netherlands. Deliveri |
+| `dioramas-monolith` | Vite, Three.js, GLSL, GSAP | 1 | MIT | [`01-awwwards-clones/dioramas-main/examples/monolith`](../../01-awwwards-clones/dioramas-main/examples/monolith) | Monolith: a small architecture practice (Lisbon/Oslo) known for houses on extrem |
 | `maggi-webgl-portfolio` | HTML/CSS/JS | 0 | unknown | [`01-awwwards-clones/maggi-webgl-portfolio`](../../01-awwwards-clones/maggi-webgl-portfolio) | animated webgl portfolio using html,css,javascript (three js, locomotive js, gsa |
 | `maggi-webgl-portfolio-05` | HTML/CSS/JS | 0 | unknown | [`05-hidden-gems/maggi-webgl-portfolio`](../../05-hidden-gems/maggi-webgl-portfolio) | animated webgl portfolio using html,css,javascript (three js, locomotive js, gsa |
 | `maggi-webgl-portfolio-2` | Three.js, GLSL, GSAP | 0 | ISC | [`01-awwwards-clones/maggi-webgl-portfolio-2`](../../01-awwwards-clones/maggi-webgl-portfolio-2) | hello this is portfolio. |

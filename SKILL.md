@@ -1,6 +1,6 @@
 ---
 name: gokulraj-templates
-description: Frontend design intelligence library, Interactive UI Component Arsenal (69 components), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 256 reusable templates (including 20 full-page 3D worlds in dioramas-main). Enforces direct template reuse, cinematic scroll-driven 3D storytelling (no OrbitControls/spinning viewers), zero technical leakage (Rule #0D), transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
+description: Frontend design intelligence library, Interactive UI Component Arsenal (69 components), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 275 reusable templates (including 20 individually indexed full-page 3D worlds from dioramas-main). Enforces direct template reuse, cinematic scroll-driven 3D storytelling (no OrbitControls/spinning viewers), zero technical leakage (Rule #0D), transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
 ---
 
 # Gokulraj Templates — Frontend Design, Component Arsenal & 3D Asset Ecosystem
@@ -136,7 +136,7 @@ See full implementation specs: [`documentation/mandatory-template-hero-3d-rules.
    node scripts/search-registry.mjs --arsenal --category cursors
    node scripts/search-registry.mjs --arsenal --query "magnetic"
    ```
-3. Search **256 existing templates** (`registry/templates-index.json`), including `01-awwwards-clones/dioramas-main` (20 cinematic scroll-driven 3D worlds):
+3. Search **275 existing templates** (`registry/templates-index.json`), including **20 individually indexed Dioramas 3D worlds** (`dioramas-horologie`, `dioramas-nocturne`, `dioramas-monolith`, `dioramas-sucre`, `dioramas-florae`, `dioramas-racer`, `dioramas-artemis`, etc.):
    ```bash
    node scripts/search-registry.mjs --query "portfolio" --limit 10
    node scripts/search-registry.mjs --stack r3f,gsap --license permissive

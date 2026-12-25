@@ -132,10 +132,19 @@ const templates = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, "templates-
 let results = templates;
 
 if (category) {
-  results = results.filter((t) => t.category === category);
+  results = results.filter((t) => {
+    const primary = t.cat || t.category;
+    const sec = t.sec || t.secondaryCategories || [];
+    return primary === category || sec.includes(category);
+  });
 }
 if (licenseFilter) {
-  results = results.filter((t) => t.licenseStatus === licenseFilter || t.license === licenseFilter);
+  const lf = String(licenseFilter).toLowerCase();
+  results = results.filter((t) => {
+    const ls = (t.licStatus || t.licenseStatus || "").toLowerCase();
+    const l = (t.lic || t.license || "").toLowerCase();
+    return ls === lf || l === lf;
+  });
 }
 if (stackFilter) {
   const tokens = String(stackFilter).toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
@@ -146,7 +155,10 @@ if (stackFilter) {
 }
 if (query) {
   results = results.filter((t) => {
-    const hay = `${t.id} ${t.name} ${t.category} ${t.description} ${(t.stack || []).join(" ")}`.toLowerCase();
+    const cat = t.cat || t.category || "";
+    const sec = (t.sec || t.secondaryCategories || []).join(" ");
+    const desc = t.desc || t.description || "";
+    const hay = `${t.id} ${t.name || ""} ${cat} ${sec} ${desc} ${(t.stack || []).join(" ")}`.toLowerCase();
     return hay.includes(query);
   });
 }
@@ -157,9 +169,12 @@ if (asJson) {
 } else {
   console.log(`Found ${results.length} template(s) (showing ${sliced.length}):\n`);
   for (const t of sliced) {
+    const cat = t.cat || t.category || "uncategorized";
+    const lic = t.licStatus || t.licenseStatus || t.lic || t.license || "unknown";
+    const desc = t.desc || t.description || "";
     const libs = [...(t.stack || [])].slice(0, 4).join(", ");
-    const flags = [t.has3D ? "3D" : null, t.hasAnimation ? "Anim" : null].filter(Boolean).join("+");
-    console.log(`- ${t.id} [${t.category}] (${libs})${flags ? " {" + flags + "}" : ""} — ${t.licenseStatus}`);
-    console.log(`  ${t.path}`);
+    const flags = [t.has3D ? "3D" : null, (t.hasAnim || t.hasAnimation) ? "Anim" : null].filter(Boolean).join("+");
+    console.log(`- ${t.id} [${cat}] (${libs})${flags ? " {" + flags + "}" : ""} — ${lic}`);
+    console.log(`  ${t.path}${desc ? ` | ${desc}` : ""}`);
   }
 }

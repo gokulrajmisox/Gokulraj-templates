@@ -16,7 +16,7 @@ node scripts/search-registry.mjs --stack gsap,lenis --limit 10
 node scripts/search-registry.mjs --stack three,gsap,lenis --limit 10
 node scripts/search-registry.mjs --stack framer-motion --limit 10
 node scripts/search-registry.mjs --stack barba --limit 10
-node scripts/search-registry.mjs --info dioramas-main
+node scripts/search-registry.mjs --query "dioramas" --limit 20
 ```
 
 ## Scroll Behavior Rules (Mandatory)

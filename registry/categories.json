@@ -72,7 +72,7 @@
     ]
   },
   "portfolios": {
-    "count": 20,
+    "count": 21,
     "secondaryCount": 0,
     "templates": [
       "agency-gsap-framer",
@@ -88,6 +88,7 @@
       "chanirulk-personal-v2",
       "cynthia-ugwu-locomotive",
       "dennis-snellenberg-clone",
+      "dioramas-monolith",
       "maggi-webgl-portfolio",
       "maggi-webgl-portfolio-05",
       "maggi-webgl-portfolio-2",
@@ -163,7 +164,7 @@
     "templates": []
   },
   "e-commerce": {
-    "count": 14,
+    "count": 22,
     "secondaryCount": 0,
     "templates": [
       "adidas-awwwards",
@@ -171,6 +172,14 @@
       "chanirulk-re-grocery",
       "chanirulk-vestiaire",
       "crue-creative",
+      "dioramas-ember",
+      "dioramas-horologie",
+      "dioramas-lithos",
+      "dioramas-nocturne",
+      "dioramas-racer",
+      "dioramas-sucre",
+      "dioramas-terrarium",
+      "dioramas-velocity",
       "elegant-cologne-gsap",
       "fanta-beverage",
       "fizzi-3d-soda",
@@ -183,12 +192,16 @@
     ]
   },
   "editorial-websites": {
-    "count": 8,
+    "count": 12,
     "secondaryCount": 27,
     "templates": [
       "awesome-casestudy-list",
       "chanirulk-miranda-paper",
       "codrops-pixel-transition",
+      "dioramas-florae",
+      "dioramas-gambit",
+      "dioramas-koen",
+      "dioramas-reliquary",
       "gaussian-splatting-webgl",
       "maxime-blog",
       "metalflow-liquid-metal",
@@ -198,7 +211,7 @@
   },
   "experimental-websites": {
     "count": 45,
-    "secondaryCount": 6,
+    "secondaryCount": 7,
     "templates": [
       "akella-distorted-pixels",
       "akella-exploding-objects",
@@ -249,14 +262,14 @@
   },
   "3d-experiences": {
     "count": 27,
-    "secondaryCount": 78,
+    "secondaryCount": 97,
     "templates": [
       "airpods-pro",
       "awwwards-gaming-sdinesh",
       "bernie-skateboard-customizer",
       "camera-webgi-ektogamat",
       "chiara-luzzana-original-sotd",
-      "dioramas-main",
+      "dioramas-hangar",
       "gaming-website-gsap",
       "gentlerain-ai-webgl",
       "glass-3d-landing",
@@ -281,8 +294,8 @@
     ]
   },
   "interactive-storytelling": {
-    "count": 22,
-    "secondaryCount": 54,
+    "count": 28,
+    "secondaryCount": 68,
     "templates": [
       "akella-webgl-image-transitions",
       "akella-webgl-transitions",
@@ -299,6 +312,12 @@
       "codrops-kinetic-type",
       "codrops-noise-transition",
       "codrops-scroll-text",
+      "dioramas-abyssal",
+      "dioramas-artemis",
+      "dioramas-atlas",
+      "dioramas-keeper",
+      "dioramas-koi",
+      "dioramas-lowfreq",
       "jesko-jets-scroll",
       "magma-diivvuu",
       "magma-gsap-locomotive",

@@ -1,7 +1,7 @@
 # Gokulraj Templates v2.0
 
 **Stop letting AI build you generic, boring websites.**
-Give your AI agent **256 real Awwwards-level websites (including 20 full-page 3D worlds in `dioramas-main`), 69 reusable UI Arsenal components, 406 visually verified production GLB 3D models (`343` photoreal PBR + `63` stylized), a 5-tier Intelligent Image Fallback Engine, 223 GLSL shaders, and 132 animated sites** — governed by [`frontend-craft-director`](https://github.com/gokulrajmisox/frontend-craft-director).
+Give your AI agent **275 real Awwwards-level websites (including 20 individually indexed full-page 3D worlds from `dioramas-main`), 69 reusable UI Arsenal components, 406 visually verified production GLB 3D models (`343` photoreal PBR + `63` stylized), a 5-tier Intelligent Image Fallback Engine, 223 GLSL shaders, and 151 animated sites** — governed by [`frontend-craft-director`](https://github.com/gokulrajmisox/frontend-craft-director).
 
 > **Highest-Priority Rules:**
 > - **Rule #0 — Use the template directly & change the design, not the business:** Open the matched template's real code, animations, and 3D setup, and swap in the user's actual content, branding, and images — never rebuild a generic page from scratch.
@@ -53,7 +53,7 @@ Before you design or write a single line of frontend code:
 4. Fill only genuinely missing image slots via the 5-tier Image Fallback Engine; never invent filler copy or fake testimonials.
 ```
 
-That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 256 templates, 69 UI components, and 406 visually verified 3D assets on speed dial**.
+That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 275 templates, 69 UI components, and 406 visually verified 3D assets on speed dial**.
 
 ---
 
@@ -63,10 +63,10 @@ Why spend hours tweaking prompts (and burning thousands of tokens) when the hard
 
 | Without Gokulraj Templates | With Gokulraj Templates |
 |---|---|
-| Generic purple gradients & cookie-cutter cards | **256 real websites** across 9 categories |
-| AI invents ugly primitive boxes for 3D | **378 real 3D models** in templates + **406 audited PBR GLBs** |
+| Generic purple gradients & cookie-cutter cards | **275 real websites** across 9 categories (including 20 Dioramas 3D worlds) |
+| AI invents ugly primitive boxes for 3D | **376 real 3D models** in templates + **406 audited PBR GLBs** |
 | Flat, plastic-looking lighting | **37 real HDR/EXR environments** for studio-grade Three.js / R3F |
-| Broken, jittery scroll animations | **132 proven GSAP, ScrollTrigger, Lenis & Framer Motion setups** |
+| Broken, jittery scroll animations | **151 proven GSAP, ScrollTrigger, Lenis & Framer Motion setups** |
 | Boring static hero sections | **223 GLSL shaders** (water, glass, distortion, particles, fluids) |
 | Huge token bills from dumping giant repos | **Instant JSON registry** — AI reads only what it needs |
 | Starting every project from zero | **33 plug-and-play component & WebGL effect libraries** |

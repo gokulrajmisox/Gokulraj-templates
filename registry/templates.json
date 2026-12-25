@@ -211,7 +211,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -742,7 +743,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 6,
     "codeFileCount": 4,
@@ -2367,7 +2369,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -2534,7 +2537,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 3,
@@ -2616,7 +2620,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -2862,7 +2867,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 4,
@@ -2941,7 +2947,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "main.js"
     ],
     "fileCount": 6,
     "codeFileCount": 5,
@@ -4049,7 +4056,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 13,
     "codeFileCount": 10,
@@ -4224,17 +4232,985 @@
     "previewPath": null
   },
   {
-    "id": "dioramas-main",
-    "name": "dioramas-main",
+    "id": "dioramas-abyssal",
+    "name": "Abyssal (Dioramas)",
     "sourceGroup": "01-awwwards-clones",
-    "path": "01-awwwards-clones/dioramas-main",
-    "category": "3d-experiences",
-    "secondaryCategories": [],
+    "path": "01-awwwards-clones/dioramas-main/examples/abyssal",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "interactive-storytelling",
+    "secondaryCategories": [
+      "3d-experiences"
+    ],
     "reusableType": "3d-showcase",
-    "description": "A framework for cinematic, interactive 3D websites with AI-generated assets (Nano Banana 2 + Meshy 7.1 on fal).",
+    "description": "Abyssal: a private deep-ocean expedition house that takes 3 guests per dive to the Challenger Deep in the submersible Pelagia. (Descend eleven thousand met",
     "stack": [
       "Vite",
       "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 12,
+    "codeFileCount": 7,
+    "sizeBytes": 20876545,
+    "assetCounts": {
+      "images": 1,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 4,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 5,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/abyssal.jpg"
+  },
+  {
+    "id": "dioramas-artemis",
+    "name": "Artemis (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/artemis",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "interactive-storytelling",
+    "secondaryCategories": [
+      "3d-experiences"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Artemis: lunar tourism: a seven-day stay at a south-pole outpost. (Scroll to walk on the Moon)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 25,
+    "codeFileCount": 12,
+    "sizeBytes": 24314268,
+    "assetCounts": {
+      "images": 4,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 9,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 13,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
+    "id": "dioramas-atlas",
+    "name": "Atlas of Drifting Isles (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/atlas",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "interactive-storytelling",
+    "secondaryCategories": [
+      "3d-experiences"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Atlas of Drifting Isles: a whimsical sky-travel agency (airship tours) for a fantasy archipelago. (Travel between floating islands)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 12,
+    "codeFileCount": 8,
+    "sizeBytes": 29012016,
+    "assetCounts": {
+      "images": 0,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 4,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 4,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
+    "id": "dioramas-ember",
+    "name": "Hammer & Ember (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/ember",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Hammer & Ember: a two-person bladesmith atelier forging pattern-welded (damascus) swords to commission. (Heat the blade. Strike the steel.)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 16,
+    "codeFileCount": 8,
+    "sizeBytes": 13880194,
+    "assetCounts": {
+      "images": 5,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 3,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 8,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
+    "id": "dioramas-florae",
+    "name": "Florae (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/florae",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "editorial-websites",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Florae: a botanical archive and flower atelier that sends one extraordinary specimen per month. (Two hundred thousand petals, one gesture)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 10,
+    "codeFileCount": 5,
+    "sizeBytes": 15229387,
+    "assetCounts": {
+      "images": 1,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 4,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 5,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/florae.jpg"
+  },
+  {
+    "id": "dioramas-gambit",
+    "name": "Gambit (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/gambit",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "editorial-websites",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Gambit: makers of hand-carved marble chess sets and a members' chess salon. (The Immortal Game, replayed in marble)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 20,
+    "codeFileCount": 7,
+    "sizeBytes": 12865960,
+    "assetCounts": {
+      "images": 0,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 13,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 13,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
+    "id": "dioramas-hangar",
+    "name": "Hangar Nine (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/hangar",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "3d-experiences",
+    "secondaryCategories": [
+      "experimental-websites",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Hangar Nine: a (fictional) mech manufacturer's recruitment site for its test-pilot program. (Power up a forty-ton machine)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 12,
+    "codeFileCount": 7,
+    "sizeBytes": 12269785,
+    "assetCounts": {
+      "images": 3,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 2,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 5,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/hangar.jpg"
+  },
+  {
+    "id": "dioramas-horologie",
+    "name": "Aurel Horologie (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/horologie",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Aurel Horologie: an independent Genevan watchmaker; the calibre AH-01 skeleton tourbillon. (Take a movement apart)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 10,
+    "codeFileCount": 9,
+    "sizeBytes": 5707149,
+    "assetCounts": {
+      "images": 0,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 1,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 1,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
+    "id": "dioramas-keeper",
+    "name": "The Keeper (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/keeper",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "interactive-storytelling",
+    "secondaryCategories": [
+      "3d-experiences"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "The Keeper: a four-room lighthouse hotel on a rock in the North Atlantic. (Hold the light against the storm)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 15,
+    "codeFileCount": 8,
+    "sizeBytes": 12483553,
+    "assetCounts": {
+      "images": 5,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 2,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 7,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/keeper.jpg"
+  },
+  {
+    "id": "dioramas-koen",
+    "name": "Kōen (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/koen",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "editorial-websites",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Kōen: a bonsai nursery in Saitama with trees older than the country's railways. (One tree, four seasons)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 15,
+    "codeFileCount": 7,
+    "sizeBytes": 12441115,
+    "assetCounts": {
+      "images": 6,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 2,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 8,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
+    "id": "dioramas-koi",
+    "name": "Still Water (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/koi",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "interactive-storytelling",
+    "secondaryCategories": [
+      "3d-experiences"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Still Water: a seven-room ryokan in Kyoto built around a 200-year-old koi pond. (Touch the pond)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 21,
+    "codeFileCount": 9,
+    "sizeBytes": 17281903,
+    "assetCounts": {
+      "images": 8,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 4,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 12,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/koi.jpg"
+  },
+  {
+    "id": "dioramas-lithos",
+    "name": "Lithos (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/lithos",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Lithos: a gallery of museum-grade mineral specimens and a fine-jewellery line cut from them. (Crack the stone open)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 15,
+    "codeFileCount": 6,
+    "sizeBytes": 19894946,
+    "assetCounts": {
+      "images": 5,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 4,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 9,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/lithos.jpg"
+  },
+  {
+    "id": "dioramas-lowfreq",
+    "name": "Low Frequency (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/lowfreq",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "interactive-storytelling",
+    "secondaryCategories": [
+      "3d-experiences"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Low Frequency: a Tokyo-style listening bar and record label. (Put your hand on the record)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 14,
+    "codeFileCount": 6,
+    "sizeBytes": 8487915,
+    "assetCounts": {
+      "images": 6,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 2,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 8,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
+    "id": "dioramas-monolith",
+    "name": "Monolith (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/monolith",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "portfolios",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Monolith: a small architecture practice (Lisbon/Oslo) known for houses on extreme sites. (Drag the sun across a house)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 13,
+    "codeFileCount": 6,
+    "sizeBytes": 9738296,
+    "assetCounts": {
+      "images": 6,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 1,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 7,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/monolith.jpg"
+  },
+  {
+    "id": "dioramas-nocturne",
+    "name": "Nocturne (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/nocturne",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Nocturne: an extrait de parfum (\"No. 9, Iris & Oud\") from a small Grasse house. (A fragrance you can pour)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 12,
+    "codeFileCount": 6,
+    "sizeBytes": 18862449,
+    "assetCounts": {
+      "images": 1,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 5,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 6,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/nocturne.jpg"
+  },
+  {
+    "id": "dioramas-racer",
+    "name": "Nightshift Motor Co. (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/racer",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Nightshift Motor Co.: a custom motorcycle workshop building 12 café racers a year. (Rev a café racer in the rain)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 14,
+    "codeFileCount": 6,
+    "sizeBytes": 15366713,
+    "assetCounts": {
+      "images": 6,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 2,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 8,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/racer.jpg"
+  },
+  {
+    "id": "dioramas-reliquary",
+    "name": "Reliquary (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/reliquary",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "editorial-websites",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Reliquary — A museum you can only see by lantern light",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 11,
+    "codeFileCount": 3,
+    "sizeBytes": 29391744,
+    "assetCounts": {
+      "images": 2,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 6,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 8,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/reliquary.jpg"
+  },
+  {
+    "id": "dioramas-sucre",
+    "name": "Maison Sucre (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/sucre",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Maison Sucre: a Parisian patisserie famous for its macarons. (A patisserie with gravity)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
       "GSAP",
       "Lenis"
     ],
@@ -4246,32 +5222,149 @@
       "three",
       "postprocessing",
       "physics",
+      "glsl",
       "3d-assets"
     ],
     "hasPackageJson": true,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "main.js",
+      "style.css"
     ],
-    "fileCount": 381,
-    "codeFileCount": 167,
-    "sizeBytes": 348740847,
+    "fileCount": 25,
+    "codeFileCount": 8,
+    "sizeBytes": 28084461,
     "assetCounts": {
-      "images": 83,
+      "images": 1,
       "gifs": 0,
       "videos": 0,
-      "models-3d": 91,
+      "models-3d": 16,
       "textures": 0,
       "hdr-environments": 0,
       "fonts": 0,
       "svgs-icons": 0,
       "shaders": 0
     },
-    "assetCount": 174,
+    "assetCount": 17,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/sucre.jpg"
+  },
+  {
+    "id": "dioramas-terrarium",
+    "name": "Bell & Moss (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/terrarium",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Bell & Moss: a London studio building sealed glass-cloche terrariums that live for decades without watering. (Wipe the glass. Meet the world inside.)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 8,
+    "codeFileCount": 5,
+    "sizeBytes": 22788615,
+    "assetCounts": {
+      "images": 0,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 3,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 3,
     "license": "MIT",
     "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
     "licenseStatus": "permissive",
     "hasPreview": false,
     "previewPath": null
+  },
+  {
+    "id": "dioramas-velocity",
+    "name": "Velocity Lab (Dioramas)",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main/examples/velocity",
+    "sharedCorePath": "01-awwwards-clones/dioramas-main/src/core",
+    "category": "e-commerce",
+    "secondaryCategories": [
+      "3d-experiences",
+      "interactive-storytelling"
+    ],
+    "reusableType": "3d-showcase",
+    "description": "Velocity Lab: launch page for the VX-1 Carbon, a carbon-plated racing trainer. (See through the shoe)",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GLSL",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "glsl",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html",
+      "main.js",
+      "style.css"
+    ],
+    "fileCount": 9,
+    "codeFileCount": 6,
+    "sizeBytes": 8350516,
+    "assetCounts": {
+      "images": 1,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 2,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 3,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": true,
+    "previewPath": "01-awwwards-clones/dioramas-main/docs/media/velocity.jpg"
   },
   {
     "id": "drill-webgi-3d",
@@ -4532,7 +5625,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -4577,7 +5671,9 @@
     ],
     "hasPackageJson": true,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "main.js",
+      "style.css"
     ],
     "fileCount": 7,
     "codeFileCount": 3,
@@ -5078,7 +6174,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -6063,7 +7160,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 3,
@@ -6104,7 +7202,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 4,
@@ -6143,7 +7242,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 3,
@@ -6357,7 +7457,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -6405,7 +7506,8 @@
     ],
     "hasPackageJson": true,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "main.js"
     ],
     "fileCount": 91,
     "codeFileCount": 25,
@@ -7066,7 +8168,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 3,
@@ -7144,7 +8247,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -7383,7 +8487,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "main.js"
     ],
     "fileCount": 8,
     "codeFileCount": 3,
@@ -7975,7 +9080,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 3,
@@ -8016,7 +9122,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 7,
     "codeFileCount": 4,
@@ -8055,7 +9162,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 6,
     "codeFileCount": 3,
@@ -9347,7 +10455,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -9428,7 +10537,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -9467,7 +10577,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -9700,7 +10811,9 @@
     "threeDLibs": [],
     "hasPackageJson": true,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "main.js",
+      "style.css"
     ],
     "fileCount": 7,
     "codeFileCount": 3,
@@ -9833,7 +10946,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -9874,7 +10988,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 5,
     "codeFileCount": 3,
@@ -10199,7 +11314,8 @@
     ],
     "hasPackageJson": true,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 13,
     "codeFileCount": 4,
@@ -11189,7 +12305,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
@@ -11228,7 +12345,8 @@
     "threeDLibs": [],
     "hasPackageJson": false,
     "entryFiles": [
-      "index.html"
+      "index.html",
+      "style.css"
     ],
     "fileCount": 4,
     "codeFileCount": 3,
