@@ -1304,6 +1304,105 @@
   background: rgba(255, 255, 255, 0.22);
 }
 
+/* ============================================================
+   8. SmartHeader — default e-commerce sticky header
+   Hides on scroll down; returns in 240ms (<500ms) on scroll up.
+   Never stays hidden while focused (:focus-within).
+   ============================================================ */
+.gk-sh {
+  position: sticky;
+  top: 0;
+  z-index: var(--gk-nav-z);
+  width: 100%;
+  background: var(--gk-nav-bg);
+  border-bottom: 1px solid var(--gk-nav-border);
+  transform: translate3d(0, 0, 0);
+  transition: transform 240ms var(--gk-nav-ease), background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.gk-sh[data-elevated="true"] {
+  background: var(--gk-nav-surface);
+  box-shadow: var(--gk-nav-shadow-sm);
+}
+
+.gk-sh[data-hidden="true"]:not(:focus-within) {
+  transform: translate3d(0, -100%, 0);
+  transition-duration: 300ms;
+}
+
+.gk-sh-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gk-sh-links-wrap {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .gk-sh-links-wrap {
+    display: block;
+  }
+}
+
+.gk-sh-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.gk-sh-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border-radius: var(--gk-nav-pill);
+  color: var(--gk-nav-fg);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 530;
+  transition: background-color 160ms ease;
+}
+
+.gk-sh-link:hover,
+.gk-sh-link[aria-current="page"] {
+  background: var(--gk-nav-surface-muted);
+}
+
+.gk-sh-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gk-sh-mobile-btn {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  .gk-sh-mobile-btn {
+    display: none;
+  }
+}
+
+.gk-sh-mobile-menu {
+  border-top: 1px solid var(--gk-nav-border);
+  background: var(--gk-nav-surface);
+  padding: 0.5rem 1rem 1rem;
+}
+
+.gk-sh-mobile-menu[hidden] {
+  display: none;
+}
+
 /* Mobile refinements (375px safe, zero horizontal overflow) */
 @media (max-width: 420px) {
   .gk-fsn-header,

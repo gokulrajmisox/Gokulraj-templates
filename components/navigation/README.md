@@ -13,6 +13,7 @@ Animated navbars, pill navs, docks, breadcrumbs, command palettes, and staggered
 | `PageSwitcherNav` | [`PageSwitcherNav.tsx`](PageSwitcherNav.tsx) | Current page scales down and sibling pages appear beside it as live visual preview cards (click or ArrowLeft/ArrowRight + Enter). |
 | `ExpandingBarNav` | [`ExpandingBarNav.tsx`](ExpandingBarNav.tsx) | Apple-style sticky bar where title + CTA glide smoothly via true FLIP transform animation as secondary links fade/slide in on scroll. |
 | `BottomFloatingNav` | [`BottomFloatingNav.tsx`](BottomFloatingNav.tsx) | Floating bottom pill bar; on open, the bar itself morphs into the close (`×`) button while the menu grows upward above it (`safe-area-inset-bottom`). |
+| `SmartHeader` | [`SmartHeader.tsx`](SmartHeader.tsx) | **Default e-commerce header:** hides cleanly on scroll down, returns instantly (`240ms`, `<500ms`) on scroll up, never disappears at top or while focused (`:focus-within`). |
 
 Shared files: [`navigation.css`](navigation.css), [`types.ts`](types.ts), [`useNavUtils.ts`](useNavUtils.ts), and [`index.ts`](index.ts) barrel export.
 
