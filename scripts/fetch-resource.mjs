@@ -35,6 +35,8 @@ const profile = String(getFlag("profile", "standard")).toLowerCase();
 const query = String(getFlag("query", "") || "").toLowerCase();
 const dest = getFlag("dest");
 const dryRun = args.includes("--dry-run");
+const allowUnverified = args.includes("--allow-unverified");
+const tierFilter = String(getFlag("tier", "all")).toLowerCase();
 const limit = parseInt(getFlag("limit", "10"), 10) || 10;
 
 function fmtBytes(n) {
@@ -143,6 +145,10 @@ async function handleModel(id) {
   let usedProfile = profile;
 
   if (model) {
+    if (model.visualAuditStatus !== "verified" && !allowUnverified) {
+      console.error(`Refusing to select unverified model "${id}" (visualAuditStatus: ${model.visualAuditStatus || "unknown"}). Pass --allow-unverified only for manual inspection.`);
+      process.exit(1);
+    }
     name = model.modelName;
     category = model.category;
     license = model.license;
@@ -156,7 +162,12 @@ async function handleModel(id) {
     const vm = vault.find((m) => m.id === id);
     if (!vm) {
       console.error(`Model not found: ${id}`);
-      console.error(`Search with: node scripts/fetch-resource.mjs --list --type models --query "${id}"`);
+      console.error(`Search verified models with: node scripts/fetch-resource.mjs --list --type models --query "${id}"`);
+      process.exit(1);
+    }
+    if (!allowUnverified && vm.vs !== "visually-verified") {
+      console.error(`Refusing to auto-select unverified remote model "${id}". Only the 406 visually verified models in catalog/assets.json may be auto-selected.`);
+      console.error(`Pass --allow-unverified only for manual inspection/audit.`);
       process.exit(1);
     }
     name = vm.n;
@@ -243,10 +254,12 @@ async function handleTemplate(id) {
 
 function handleList() {
   if (type === "models") {
-    const models = loadModels().filter((m) =>
-      !query || `${m.assetId} ${m.modelName} ${m.category} ${(m.tags || []).join(" ")}`.toLowerCase().includes(query)
-    );
-    console.log(`Models matching "${query}" (${models.length} total, showing ${Math.min(limit, models.length)}):`);
+    const models = loadModels().filter((m) => {
+      if (!allowUnverified && m.visualAuditStatus !== "verified") return false;
+      if (tierFilter !== "all" && (m.qualityTier || "").toLowerCase() !== tierFilter) return false;
+      return !query || `${m.assetId} ${m.modelName} ${m.category} ${m.qualityTier || ""} ${(m.tags || []).join(" ")}`.toLowerCase().includes(query);
+    });
+    console.log(`Verified models matching "${query}" (tier=${tierFilter}, ${models.length} total, showing ${Math.min(limit, models.length)}):`);
     for (const m of models.slice(0, limit)) {
       const profs = Object.keys(m.profiles || {}).join("/");
       console.log(`  - ${m.assetId} | ${m.modelName} (${m.category}) [${m.license}] ${fmtBytes(m.fileSizeBytes)} profiles:${profs}`);

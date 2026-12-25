@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-25T07:14:38.303Z",
+  "generatedAt": "2026-12-25T08:50:00.000Z",
   "inputCount": 1236,
-  "uniqueValidOrReview": 1125,
-  "validatedClean": 1123,
-  "awaitingReviewCount": 2,
+  "uniqueValidOrReview": 406,
+  "validatedClean": 405,
+  "awaitingReviewCount": 0,
   "duplicateCount": 111,
   "failedCount": 0,
   "mobileSuitabilityBreakdown": {
-    "mobile-ready": 1055,
-    "desktop-recommended": 66,
-    "heavy-review": 4
+    "mobile-ready": 369,
+    "desktop-recommended": 34,
+    "heavy-review": 3
   },
-  "animatedCount": 22,
-  "skinnedCount": 72,
-  "morphTargetCount": 5,
+  "animatedCount": 2,
+  "skinnedCount": 2,
+  "morphTargetCount": 0,
   "duplicates": [
     {
       "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-033",
@@ -516,19 +516,8 @@
       "reason": "geometry-signature"
     }
   ],
-  "awaitingReview": [
-    {
-      "id": "threejs-soldier",
-      "errors": 6,
-      "warnings": 2,
-      "brokenExternalImages": 0
-    },
-    {
-      "id": "threejs-shadowmappablemesh",
-      "errors": 12,
-      "warnings": 0,
-      "brokenExternalImages": 0
-    }
-  ],
-  "failed": []
+  "awaitingReview": [],
+  "failed": [],
+  "auditNote": "Pruned to visually verified production assets only (see catalog/audit-report.json).",
+  "rejectedInQualityAudit": 719
 }

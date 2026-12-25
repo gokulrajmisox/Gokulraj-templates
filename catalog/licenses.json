@@ -1,28 +1,27 @@
 [
   {
     "license": "CC0-1.0",
-    "count": 1096,
+    "count": 398,
     "attributionRequired": false,
     "sources": [
       "Khronos glTF-Sample-Assets",
-      "Mint Free 3D Models (CC0)",
-      "Open Source 3D Assets (ToxSam)"
-    ]
-  },
-  {
-    "license": "CC-BY-4.0",
-    "count": 17,
-    "attributionRequired": true,
-    "sources": [
-      "Khronos glTF-Sample-Assets"
+      "Mint Free 3D Models (CC0)"
     ]
   },
   {
     "license": "MIT",
-    "count": 12,
+    "count": 4,
     "attributionRequired": true,
     "sources": [
       "Three.js Examples (MIT)"
+    ]
+  },
+  {
+    "license": "CC-BY-4.0",
+    "count": 4,
+    "attributionRequired": true,
+    "sources": [
+      "Khronos glTF-Sample-Assets"
     ]
   }
 ]

@@ -1,16 +1,28 @@
 {
-  "generatedAt": "2026-12-25T07:17:48.357Z",
+  "generatedAt": "2026-12-25T08:50:00.000Z",
   "tool": "@gltf-transform/core + @gltf-transform/functions + meshoptimizer",
-  "totalAssets": 1125,
-  "standardOptimizedCount": 1069,
-  "standardAlreadyOptimalOrFallback": 56,
-  "liteOptimizedCount": 600,
-  "ultraOptimizedCount": 150,
+  "totalAssets": 406,
+  "standardOptimizedCount": 406,
+  "standardAlreadyOptimalOrFallback": 0,
+  "liteOptimizedCount": 402,
+  "ultraOptimizedCount": 52,
   "failureCount": 0,
-  "rawTotalMB": 969.68,
-  "standardTotalMB": 697.29,
-  "liteEffectiveMB": 662.35,
-  "savedMB": 272.39,
-  "savedPercent": 28.1,
+  "rawTotalMB": 496.07,
+  "standardTotalMB": 318.1,
+  "savedMB": 177.98,
+  "savedPercent": 35.9,
+  "visualFidelityCheck": {
+    "sampleSize": 10,
+    "method": "Three.js PBR SwiftShader 320x240 RMSE vs Original",
+    "standardRmseRange": [
+      0.28,
+      0.69
+    ],
+    "liteRmseRange": [
+      1.06,
+      3.34
+    ],
+    "notes": "Standard profile visually indistinguishable from source. Lite (simplify 0.55) verified clean on 9/10; minor lampshade seam visible on threejs-iridescencelamp Lite."
+  },
   "failures": []
 }

@@ -1,122 +1,132 @@
 [
   {
-    "id": "animals",
-    "count": 99,
-    "totalBytes": 60252672,
-    "animatedCount": 5,
-    "mobileReadyCount": 98,
-    "totalMB": 57.46
-  },
-  {
-    "id": "nature",
-    "count": 96,
-    "totalBytes": 63948804,
-    "animatedCount": 2,
-    "mobileReadyCount": 96,
-    "totalMB": 60.99
-  },
-  {
-    "id": "space",
-    "count": 94,
-    "totalBytes": 75721176,
+    "id": "food",
+    "count": 53,
+    "photorealCount": 52,
+    "stylizedCount": 1,
+    "totalBytes": 39163380,
     "animatedCount": 0,
-    "mobileReadyCount": 92,
-    "totalMB": 72.21
-  },
-  {
-    "id": "fantasy",
-    "count": 90,
-    "totalBytes": 37805220,
-    "animatedCount": 0,
-    "mobileReadyCount": 90,
-    "totalMB": 36.05
-  },
-  {
-    "id": "interiors",
-    "count": 88,
-    "totalBytes": 70629040,
-    "animatedCount": 1,
-    "mobileReadyCount": 82,
-    "totalMB": 67.36
+    "mobileReadyCount": 53,
+    "totalMB": 37.35
   },
   {
     "id": "industrial",
-    "count": 86,
-    "totalBytes": 78108980,
+    "count": 52,
+    "photorealCount": 50,
+    "stylizedCount": 2,
+    "totalBytes": 44248048,
     "animatedCount": 0,
-    "mobileReadyCount": 70,
-    "totalMB": 74.49
+    "mobileReadyCount": 44,
+    "totalMB": 42.2
   },
   {
-    "id": "props",
-    "count": 85,
-    "totalBytes": 17573060,
-    "animatedCount": 7,
-    "mobileReadyCount": 81,
-    "totalMB": 16.76
-  },
-  {
-    "id": "sci-fi",
-    "count": 80,
-    "totalBytes": 25536656,
+    "id": "interiors",
+    "count": 48,
+    "photorealCount": 43,
+    "stylizedCount": 5,
+    "totalBytes": 46530364,
     "animatedCount": 0,
-    "mobileReadyCount": 80,
-    "totalMB": 24.35
-  },
-  {
-    "id": "environment",
-    "count": 76,
-    "totalBytes": 44198316,
-    "animatedCount": 1,
-    "mobileReadyCount": 76,
-    "totalMB": 42.15
-  },
-  {
-    "id": "architecture",
-    "count": 74,
-    "totalBytes": 56872324,
-    "animatedCount": 0,
-    "mobileReadyCount": 66,
-    "totalMB": 54.24
-  },
-  {
-    "id": "vehicles",
-    "count": 70,
-    "totalBytes": 65257200,
-    "animatedCount": 1,
-    "mobileReadyCount": 48,
-    "totalMB": 62.23
-  },
-  {
-    "id": "food",
-    "count": 66,
-    "totalBytes": 49797252,
-    "animatedCount": 0,
-    "mobileReadyCount": 65,
-    "totalMB": 47.49
+    "mobileReadyCount": 43,
+    "totalMB": 44.37
   },
   {
     "id": "fashion",
-    "count": 56,
-    "totalBytes": 36679676,
+    "count": 47,
+    "photorealCount": 44,
+    "stylizedCount": 3,
+    "totalBytes": 31250308,
     "animatedCount": 0,
-    "mobileReadyCount": 54,
-    "totalMB": 34.98
+    "mobileReadyCount": 46,
+    "totalMB": 29.8
+  },
+  {
+    "id": "animals",
+    "count": 46,
+    "photorealCount": 33,
+    "stylizedCount": 13,
+    "totalBytes": 38376280,
+    "animatedCount": 0,
+    "mobileReadyCount": 45,
+    "totalMB": 36.6
+  },
+  {
+    "id": "vehicles",
+    "count": 42,
+    "photorealCount": 35,
+    "stylizedCount": 7,
+    "totalBytes": 41226812,
+    "animatedCount": 0,
+    "mobileReadyCount": 26,
+    "totalMB": 39.32
+  },
+  {
+    "id": "nature",
+    "count": 32,
+    "photorealCount": 16,
+    "stylizedCount": 16,
+    "totalBytes": 23676012,
+    "animatedCount": 0,
+    "mobileReadyCount": 32,
+    "totalMB": 22.58
+  },
+  {
+    "id": "space",
+    "count": 27,
+    "photorealCount": 22,
+    "stylizedCount": 5,
+    "totalBytes": 23987344,
+    "animatedCount": 0,
+    "mobileReadyCount": 26,
+    "totalMB": 22.88
   },
   {
     "id": "electronics",
-    "count": 37,
-    "totalBytes": 29142984,
+    "count": 26,
+    "photorealCount": 26,
+    "stylizedCount": 0,
+    "totalBytes": 17686516,
     "animatedCount": 0,
-    "mobileReadyCount": 36,
-    "totalMB": 27.79
+    "mobileReadyCount": 26,
+    "totalMB": 16.87
+  },
+  {
+    "id": "fantasy",
+    "count": 14,
+    "photorealCount": 10,
+    "stylizedCount": 4,
+    "totalBytes": 9916292,
+    "animatedCount": 0,
+    "mobileReadyCount": 14,
+    "totalMB": 9.46
   },
   {
     "id": "characters",
-    "count": 28,
-    "totalBytes": 19638168,
-    "animatedCount": 5,
-    "mobileReadyCount": 21,
-    "totalMB": 18.73
+    "count": 11,
+    "photorealCount": 6,
+    "stylizedCount": 5,
+    "totalBytes": 11267988,
+    "animatedCount": 2,
+    "mobileReadyCount": 6,
+    "totalMB": 10.75
+  },
+  {
+    "id": "architecture",
+    "count": 7,
+    "photorealCount": 6,
+    "stylizedCount": 1,
+    "totalBytes": 5684112,
+    "animatedCount": 0,
+    "mobileReadyCount": 7,
+    "totalMB": 5.42
+  },
+  {
+    "id": "environment",
+    "count": 1,
+    "photorealCount": 0,
+    "stylizedCount": 1,
+    "totalBytes": 535180,
+    "animatedCount": 0,
+    "mobileReadyCount": 1,
+    "totalMB": 0.51
   }
 ]

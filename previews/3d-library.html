@@ -65,7 +65,7 @@
   <header>
     <div class="eyebrow">Gokulraj Templates · Production 3D GLB Library</div>
     <h1>Local 3D Asset Browser &amp; Quality Control Dashboard</h1>
-    <p class="sub">Real downloaded, validated (<code>gltf-validator</code>), deduplicated (SHA-256 + geometry fingerprint), and optimized (<code>@gltf-transform</code> + <code>meshoptimizer</code>) GLB library with live Three.js inspection.</p>
+    <p class="sub">Visually audited, PBR-checked, validated (<code>gltf-validator</code>), deduplicated, and optimized (<code>@gltf-transform</code> + <code>meshoptimizer</code>) GLB library — every retained model has a real rendered Three.js studio preview.</p>
   </header>
   <main>
     <div class="stats" id="qc-stats"></div>
@@ -74,9 +74,14 @@
     <div class="controls">
       <input id="q" type="search" placeholder="Search model name, author, tags..." />
       <select id="cat"><option value="all">All categories</option></select>
+      <select id="tier">
+        <option value="all">All styles (photoreal + stylized)</option>
+        <option value="photoreal">Photoreal only</option>
+        <option value="stylized">Stylized only</option>
+      </select>
       <select id="max-tris">
         <option value="0">Any triangle count</option>
-        <option value="5000">≤ 5,000 tris</option>
+        <option value="10000">≤ 10,000 tris</option>
         <option value="20000">≤ 20,000 tris</option>
         <option value="50000">≤ 50,000 tris</option>
       </select>
@@ -137,13 +142,13 @@
       assets = assetsData.assets || [];
 
       document.getElementById("qc-stats").innerHTML = [
-        [assetsData.totalAssets.toLocaleString(), "Unique Assets"],
-        [assetsData.validatedClean.toLocaleString(), "Validated Clean"],
+        [assetsData.totalAssets.toLocaleString(), "Visually Verified"],
+        [(assetsData.photorealCount || 0).toLocaleString(), "Photoreal PBR"],
+        [(assetsData.stylizedCount || 0).toLocaleString(), "High-Quality Stylized"],
         [optData.standardOptimizedCount.toLocaleString(), "Standard Optimized"],
         [optData.liteOptimizedCount.toLocaleString(), "Lite Profile"],
         [optData.ultraOptimizedCount.toLocaleString(), "Ultra Profile"],
-        [assetsData.awaitingReview.toLocaleString(), "Awaiting Review"],
-        [assetsData.duplicatesRemoved.toLocaleString(), "Duplicates Removed"],
+        [(assetsData.rejectedInQualityAudit || 0).toLocaleString(), "Rejected in Audit"],
         [`${optData.savedPercent}%`, `Saved (${optData.savedMB} MB)`],
       ].map(([v, l]) => `<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
 
@@ -155,24 +160,28 @@
         el.addEventListener("click", () => { document.getElementById("cat").value = el.dataset.cat; applyFilter(); });
       });
       document.getElementById("cat").innerHTML += catsData.map(c => `<option value="${c.id}">${c.id} (${c.count})</option>`).join("");
+      document.getElementById("tier").addEventListener("change", applyFilter);
       applyFilter();
     }
 
     function applyFilter() {
       const q = document.getElementById("q").value.toLowerCase().trim();
       const cat = document.getElementById("cat").value;
+      const tier = document.getElementById("tier").value;
       const maxTris = Number(document.getElementById("max-tris").value);
       const maxMb = Number(document.getElementById("max-mb").value);
       const optStatus = document.getElementById("opt-status").value;
       const anim = document.getElementById("anim").checked;
 
       filtered = assets.filter(a => {
+        if (a.visualAuditStatus !== "verified") return false;
         if (cat !== "all" && a.category !== cat) return false;
+        if (tier !== "all" && a.qualityTier !== tier) return false;
         if (optStatus !== "all" && a.optimizationStatus !== optStatus) return false;
         if (anim && !a.animationAvailable) return false;
         if (maxTris > 0 && a.polygonCount > maxTris) return false;
         if (maxMb > 0 && a.fileSizeBytes > maxMb * 1048576) return false;
-        if (q && !`${a.modelName} ${a.category} ${a.originalAuthor} ${(a.tags || []).join(" ")}`.toLowerCase().includes(q)) return false;
+        if (q && !`${a.modelName} ${a.category} ${a.qualityTier || ""} ${a.originalAuthor} ${(a.tags || []).join(" ")}`.toLowerCase().includes(q)) return false;
         return true;
       });
       page = 1;
@@ -181,16 +190,16 @@
 
     function render() {
       const slice = filtered.slice(0, page * 24);
-      document.getElementById("count").textContent = `Showing ${slice.length} of ${filtered.length} matching production GLB assets`;
+      document.getElementById("count").textContent = `Showing ${slice.length} of ${filtered.length} matching visually verified GLB assets`;
       document.getElementById("grid").innerHTML = slice.map(a => {
         const img = a.previewImage.startsWith("http") ? a.previewImage : "../" + a.previewImage;
-        const badgeCls = a.optimizationStatus === "optimized" ? "badge--ok" : "badge--warn";
+        const badgeCls = a.qualityTier === "photoreal" ? "badge--ok" : "badge--warn";
         return `<article class="card">
           <img src="${img}" alt="${a.modelName}" loading="lazy" decoding="async" onerror="this.src='../assets/3d/thumbnails/placeholders/${a.sourceCategory || 'products'}.svg'" />
           <div class="card__body">
             <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
               <span class="badge">${a.category}</span>
-              <span class="badge ${badgeCls}">${a.optimizationStatus}</span>
+              <span class="badge ${badgeCls}">${a.qualityTier || "verified"}</span>
               ${a.animationAvailable ? '<span class="badge">animated</span>' : ''}
             </div>
             <strong style="font-size:0.94rem;">${a.modelName}</strong>
