@@ -141,3 +141,43 @@ Every editorial, brand, product, portfolio, or boutique hero **MUST** implement 
 
 See **Rule #0D** in [`../SKILL.md`](../SKILL.md) for the authoritative standard.
 
+---
+
+## 6. Required Section-by-Section Transition Plan (Before Coding)
+
+Document every section handoff before writing code:
+
+| Section | Entrance behavior | Exit / handoff to next section | Scroll reversal | Mobile behavior | Reduced-motion fallback |
+|---|---|---|---|---|---|
+| `Hero` | Mask / scale settle + tucked serif title parallax | Seamless blend or animated edge into section 2 | Reversible `scrollY` / `ScrollTrigger` | Reduced parallax travel, full-bleed `svh` | Instant static composition |
+| `Section N` | Scroll-triggered reveal / stagger | Push-back, expanding panel, or edge morph | Reverses cleanly on scroll up | Touch-safe, no sticky trap | Full visibility, zero transform |
+
+Always verify both forward and reverse scroll in a real browser — never rely on source code alone.
+
+---
+
+## 7. AI Image Editing Priority & Tool Selection
+
+Aligns with `frontend-craft-director` Section 35:
+
+1. **Inspect actual tool access first.** Never claim an image was edited with an unavailable tool.
+2. **Choose the right tool:**
+   - **AI image editing** (e.g., Nano Banana / equivalent when available): background removal, subject isolation, object removal, cleanup, extension, reconstruction — preserving the original subject's identity, proportions, textures, and photographic quality.
+   - **CSS:** layout, typography, masks (`clip-path`, `mask-image`), blending (`mix-blend-mode`), clipping, and simple tonal overlays.
+   - **WebGL / GLSL shaders:** dynamic halftone, displacement, dithering, procedural textures, interactive image effects.
+   - **Python / Node scripts:** batch processing, deterministic pixel ops, resizing/conversion, or when AI editing is unavailable/unsuitable.
+3. **Never recreate an image from scratch** when editing the original suffices; avoid unnecessary intermediate files and scripts.
+
+---
+
+## 8. Evidence-Based Pre-Delivery Audit
+
+A checkbox is **not** proof. Run the executable verifier against every built page or project and attach concrete evidence (catalog IDs, imported source paths, image tool provenance, and rendered browser screenshots):
+
+```bash
+npm run audit -- <path-to-site-or-html>
+```
+
+The audit verifies: component source integration against `components/catalog.json`, button/navigation states & dead `href="#"` links, section transitions & scroll-reversal cues, Python image-script provenance & placeholder URLs, mobile/touch readiness (`viewport`, `@media`, `>=44px`), `prefers-reduced-motion: reduce`, Rule #0D technical leakage, and duplicate animation/scroll engines in `package.json`.
+
+

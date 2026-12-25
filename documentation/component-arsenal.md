@@ -1,20 +1,39 @@
 # Interactive UI Component Arsenal
 
-Searchable index: [`../components/catalog.json`](../components/catalog.json) (`69` entries).
-Interactive browser: [`../previews/index.html`](../previews/index.html).
+Searchable source of truth: [`../components/catalog.json`](../components/catalog.json) (`124` entries).
+Interactive browser gallery: [`../previews/index.html`](../previews/index.html).
 
 ## Collections
 
 - **Custom Cursor System** ([`../components/cursors/GokulrajCursor.tsx`](../components/cursors/GokulrajCursor.tsx)) — All 14 modes on ONE pointer listener & ONE `requestAnimationFrame` loop. Auto-disabled on touch devices and `prefers-reduced-motion`; preserves native cursor over form inputs.
 - **Premium Button Collection** ([`../components/buttons/GokulrajButtons.tsx`](../components/buttons/GokulrajButtons.tsx) + `buttons.css`) — All 18 variants (`magnetic`, `liquid`, `gooey`, `animated-border`, `gradient-border`, `text-swap`, `arrow-reveal`, `icon-transition`, `particle-burst`, `circular`, `morphing`, `split`, `toggle`, `loading`, `tactile-3d`, `elastic`, `cursor-follow`, `svg-animated`) with hover, active, `:focus-visible`, disabled, and loading states.
 - **Interactive Card Collection** ([`../components/cards/GokulrajCards.tsx`](../components/cards/GokulrajCards.tsx) + `cards.css`) — All 18 glass-free editorial card types including tilt, perspective, image-reveal, spotlight, magnetic, flip, expandable, stacking, scroll-driven, parallax, product showcase, portfolio, pricing, timeline, profile, hover video, and before/after reveal.
-- **Micro-interaction Collection** ([`../components/micro-interactions/MicroInteractions.tsx`](../components/micro-interactions/MicroInteractions.tsx) + `micro.css`) — Reusable tactile toggles, checkbox strike, like burst, ripple surface, text scramble, split text, scroll reveal, stagger group, progress indicator, tooltip, morphing icon, image displacement, and drag-and-drop zone.
+- **Micro-interaction Collection** ([`../components/micro-interactions/MicroInteractions.tsx`](../components/micro-interactions/MicroInteractions.tsx) + `micro.css`) — Tactile toggles, checkbox strike, like burst, ripple surface, text scramble, split text, scroll reveal, stagger group, progress indicator, tooltip, morphing icon, image displacement, and drag-and-drop zone.
+- **Navigation Patterns (Module 1)** ([`../components/navigation/`](../components/navigation/README.md)) — 8 original patterns incl. `SmartHeader` (default e-commerce header). Live preview: [`../previews/navigation.html`](../previews/navigation.html).
+- **Page Transitions (Module 2)** ([`../components/page-transitions/`](../components/page-transitions/README.md)) — 7 interruptible patterns + `usePageTransition`. Live preview: [`../previews/page-transitions.html`](../previews/page-transitions.html).
+- **App Tab Bars (Module 3)** ([`../components/tab-bar/`](../components/tab-bar/README.md)) — 10 touch-first patterns (`>= 44px` targets, safe-area insets). Live preview: [`../previews/tab-bar.html`](../previews/tab-bar.html).
+- **Named App Primitives (Module 4)** ([`../components/primitives/`](../components/primitives/README.md)) — 12 accessible parts (`PickerWheel`, `Tooltip`, `RatingStars`, `Accordion`, `SearchBar`, `ActionSheet`, `AvatarStack`, `Switch`, `Breadcrumbs`, `Slider`, `Modal`, `ContextMenu`). Live preview: [`../previews/primitives.html`](../previews/primitives.html).
+- **Showcase Animations (Module 5)** ([`../components/showcase/`](../components/showcase/README.md)) — 5 high-craft patterns (`FloatingCardGallery`, `UnderwaterRepel`, `PortfolioBinder`, `ProjectWall3D`, `CardCluster3D`). Live preview: [`../previews/showcase.html`](../previews/showcase.html).
+- **E-commerce Conversion Patterns (Module 9)** ([`../components/ecommerce/`](../components/ecommerce/README.md)) — 12 conversion patterns (`StickyActionBar`, `OnePrimaryButton`, `TotalPriceUpfront`, `LivePreview`, `ForgivingSearch`, `LabeledIcons`, `InlineValidationField`, `AddressAutocomplete`, `SmartDefaults`, `RecentlyViewed`, `SizeAdvisor`, `PremiumProductPage`). Live preview: [`../previews/ecommerce.html`](../previews/ecommerce.html).
+- **Dashboard `DataTable` (Module 10)** ([`../components/data-table/`](../components/data-table/README.md)) — 5 clarity rules baked in. Live preview: [`../previews/data-table.html`](../previews/data-table.html).
 - **3D & Asset Ecosystem** — `ScrollCameraRig`, `SmartModelViewer`, `SmartModel`, `AssetVaultBrowser`, `SmartImage`, and `image-fallback/engine.ts`.
-- **Category Guides** — `navigation/`, `forms/`, `overlays/`, `dashboards/`, `typography/`, `3d-interactions/`.
+- **Category Guides** — `forms/`, `overlays/`, `dashboards/`, `typography/`, `3d-interactions/`.
 
-## Search CLI
+## Mandatory Discovery & Adoption Workflow
 
-```bash
-node scripts/search-registry.mjs --arsenal --category buttons
-node scripts/search-registry.mjs --arsenal --query "spotlight"
-```
+Never just skim component names and rebuild generic UI from scratch:
+
+1. Search the live catalog (`components/catalog.json`):
+   ```bash
+   node scripts/search-registry.mjs --arsenal --category buttons
+   node scripts/search-registry.mjs --arsenal --query "spotlight"
+   ```
+2. Retrieve actual source files and inspect dependencies/variants:
+   ```bash
+   node scripts/fetch-resource.mjs --component <catalog-id> --dest ./src/components
+   ```
+3. Customize colors, typography, dimensions, easing tokens (`--gk-ease-enter`, `--gk-ease-exit`, `--gk-ease-move`), and motion behavior to match the project's art direction.
+4. Run the evidence-based pre-delivery audit:
+   ```bash
+   npm run audit -- <path-to-site-or-html>
+   ```
