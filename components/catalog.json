@@ -2,127 +2,1861 @@
   "version": "2.0.0",
   "updatedAt": "2026-12-25",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 111,
+  "totalEntries": 123,
   "components": [
-    { "id": "cursor-magnetic", "name": "Magnetic Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original / React Bits ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Disabled on touch & reduced-motion; pointer-events:none", "performance": "Single shared rAF loop" },
-    { "id": "cursor-smooth-follow", "name": "Smooth-Follow Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Touch-disabled, native cursor over inputs", "performance": "Exponential frame-rate-independent lerp" },
-    { "id": "cursor-custom-image", "name": "Custom Image Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Decorative aria-hidden", "performance": "GPU transform3d" },
-    { "id": "cursor-text-follow", "name": "Text-Follow Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original / React Bits TextCursor ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Edge-clamped inside viewport", "performance": "Transform-only" },
-    { "id": "cursor-label", "name": "Contextual Label Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "High-contrast pill label", "performance": "Shared rAF loop" },
-    { "id": "cursor-hover-expand", "name": "Hover Expansion Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Preserves native cursor over inputs", "performance": "CSS transition + transform3d" },
-    { "id": "cursor-distortion", "name": "Interactive Distortion Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original / React Bits BlobCursor ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Disabled under prefers-reduced-motion", "performance": "Velocity stretch via transform" },
-    { "id": "cursor-click-burst", "name": "Click Burst Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original / React Bits ClickSpark ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "No continuous spam; paused on reduced-motion", "performance": "Canvas 2D pooled particles (max 90)" },
-    { "id": "cursor-trailing-particles", "name": "Trailing Particles Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Disabled on touch & reduced-motion", "performance": "Canvas 2D capped particle ring" },
-    { "id": "cursor-image-preview", "name": "Image Preview Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Edge-clamped; declarative data-cursor-image", "performance": "Single shared preview node" },
-    { "id": "cursor-video-preview", "name": "Video Preview Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Muted autoplay playsInline preview only", "performance": "Mounted only while hovering target" },
-    { "id": "cursor-drag", "name": "Drag Indicator Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Does not block native drag-and-drop", "performance": "Shared rAF loop" },
-    { "id": "cursor-section-state", "name": "Section-Specific Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Declarative data-cursor-section attribute", "performance": "Single DOM listener" },
-    { "id": "cursor-magnetic-attraction", "name": "Magnetic Attraction Cursor", "category": "cursors", "codePath": "components/cursors/GokulrajCursor.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Clamped ±10px pull; reduced-motion off", "performance": "Transform3d only" },
-
-    { "id": "btn-magnetic", "name": "Magnetic Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original / React Bits Magnet ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Focus-visible, active, disabled, loading", "performance": "CSS custom prop transform" },
-    { "id": "btn-liquid", "name": "Liquid Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://21st.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Full button states + reduced motion", "performance": "GPU pseudo-element transform" },
-    { "id": "btn-gooey", "name": "Gooey Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Full button states", "performance": "Pure CSS scale blob (no heavy SVG blur)" },
-    { "id": "btn-animated-border", "name": "Animated Border Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original / React Bits StarBorder ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Full button states", "performance": "CSS @property conic-gradient" },
-    { "id": "btn-gradient-border", "name": "Gradient-Border Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://21st.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Brand-derived palette (no default purple/blue)", "performance": "CSS mask-composite" },
-    { "id": "btn-text-swap", "name": "Text-Swap Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://animate-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Duplicate hover label marked aria-hidden", "performance": "Transform translateY" },
-    { "id": "btn-arrow-reveal", "name": "Arrow-Reveal Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://21st.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Reveals on both :hover and :focus-visible", "performance": "Lightweight CSS transition" },
-    { "id": "btn-icon-transition", "name": "Icon-Transition Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original / Animate UI ref", "sourceUrl": "https://animate-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Supports activeIcon state", "performance": "Zero extra deps" },
-    { "id": "btn-particle-burst", "name": "Particle-Burst Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Skipped under prefers-reduced-motion", "performance": "Auto-removed burst DOM nodes" },
-    { "id": "btn-circular", "name": "Circular Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://ui.shadcn.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Requires aria-label for icon-only use", "performance": "Pure CSS" },
-    { "id": "btn-morphing", "name": "Morphing Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://unstill.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Full button states", "performance": "CSS border-radius + padding" },
-    { "id": "btn-split", "name": "Split Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original / shadcn/ui ref", "sourceUrl": "https://ui.shadcn.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=group + explicit trigger aria-label", "performance": "Zero extra deps" },
-    { "id": "btn-toggle", "name": "Toggle Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original / Intent UI ref", "sourceUrl": "https://intentui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Controlled/uncontrolled aria-pressed", "performance": "Zero extra deps" },
-    { "id": "btn-loading", "name": "Loading Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original / shadcn/ui ref", "sourceUrl": "https://ui.shadcn.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "aria-busy=true and disabled while loading", "performance": "Pure CSS spinner" },
-    { "id": "btn-tactile-3d", "name": "3D Tactile Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://21st.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Tactile press displacement", "performance": "Pure CSS box-shadow + transform" },
-    { "id": "btn-elastic", "name": "Elastic Hover Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://unstill.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Reduced-motion safe", "performance": "CSS cubic-bezier overshoot" },
-    { "id": "btn-cursor-follow", "name": "Cursor-Following Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Radial spotlight stays legible", "performance": "CSS custom prop gradient" },
-    { "id": "btn-svg-animated", "name": "SVG Animated Button", "category": "buttons", "codePath": "components/buttons/GokulrajButtons.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://craftwork.design/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Decorative SVG aria-hidden", "performance": "stroke-dashoffset transition" },
-
-    { "id": "card-3d-tilt", "name": "3D Tilt Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original / React Bits TiltedCard ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Semantic article + reduced-motion off", "performance": "CSS perspective transform" },
-    { "id": "card-perspective", "name": "Perspective Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Semantic content slots", "performance": "CSS 3D transform" },
-    { "id": "card-image-reveal", "name": "Image-Reveal Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://craftwork.design/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Lazy image with alt text", "performance": "Transform scale reveal" },
-    { "id": "card-spotlight", "name": "Cursor-Following Spotlight Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original / React Bits SpotlightCard ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Warm editorial tint, high contrast", "performance": "CSS radial gradient" },
-    { "id": "card-magnetic", "name": "Magnetic Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Reduced-motion safe", "performance": "Transform3d" },
-    { "id": "card-flip", "name": "Flip Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://animate-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Keyboard Enter/Space flip + aria-pressed", "performance": "GPU rotateY backface-hidden" },
-    { "id": "card-expandable", "name": "Expandable Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://ui.shadcn.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "aria-expanded button control", "performance": "Conditional DOM mount" },
-    { "id": "card-stacking", "name": "Stacking Cards", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original / React Bits ScrollStack ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Native scroll, zero scroll hijacking", "performance": "Pure CSS position:sticky" },
-    { "id": "card-scroll-driven", "name": "Scroll-Driven Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://unstill.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Pair with ScrollReveal", "performance": "IntersectionObserver" },
-    { "id": "card-parallax", "name": "Parallax Image Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Reduced-motion safe", "performance": "Transform3d" },
-    { "id": "card-glass-free", "name": "Glass-Free Premium Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Zero blur haze, strong ink/paper contrast", "performance": "Zero backdrop-filter cost" },
-    { "id": "card-product-showcase", "name": "Product Showcase Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original / Untitled UI ref", "sourceUrl": "https://www.untitledui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Structured image/title/price/CTA slots", "performance": "Lazy image loading" },
-    { "id": "card-project-portfolio", "name": "Project Portfolio Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Preserves real project screenshots", "performance": "16/10 locked aspect ratio" },
-    { "id": "card-pricing", "name": "Interactive Pricing Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original / Untitled UI ref", "sourceUrl": "https://www.untitledui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Tabular numerals for price alignment", "performance": "Pure CSS" },
-    { "id": "card-timeline", "name": "Timeline Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://www.kibo-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Semantic time element; responsive single-column mobile", "performance": "Pure CSS grid" },
-    { "id": "card-profile", "name": "Profile Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original / React Bits ProfileCard ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Genuine team member photo slot", "performance": "Lazy image" },
-    { "id": "card-hover-video", "name": "Hover Video Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://craftwork.design/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Poster image + muted loop playsInline", "performance": "preload=metadata; plays only on hover" },
-    { "id": "card-before-after", "name": "Before/After Reveal Card", "category": "cards", "codePath": "components/cards/GokulrajCards.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Native keyboard-accessible range input", "performance": "CSS clip-path" },
-
-    { "id": "micro-like-burst", "name": "Like Burst", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://animate-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "aria-pressed + tabular count", "performance": "CSS scale transform" },
-    { "id": "micro-toggle-switch", "name": "Toggle Switch", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / Animate UI ref", "sourceUrl": "https://animate-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=switch + aria-checked + focus-visible", "performance": "Pure CSS" },
-    { "id": "micro-checkbox-strike", "name": "Checkbox Strike", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://intentui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Native checkbox input", "performance": "CSS scaleX strikethrough" },
-    { "id": "micro-ripple", "name": "Ripple Effect", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://21st.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Skipped under reduced-motion", "performance": "Auto-disposed ripple node" },
-    { "id": "micro-text-scramble", "name": "Text Scramble", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / React Bits ScrambledText ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Paused on reduced-motion; tabular-nums", "performance": "Bounded interval cleanup" },
-    { "id": "micro-split-text", "name": "Split Text", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / React Bits SplitText ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Single aria-label on host span", "performance": "Zero layout thrash" },
-    { "id": "micro-image-displacement", "name": "Image Displacement", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Alt text required", "performance": "CSS transform + contrast" },
-    { "id": "micro-scroll-reveal", "name": "Scroll Reveal", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / React Bits ScrollReveal ref", "sourceUrl": "https://reactbits.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Visible immediately under reduced-motion", "performance": "IntersectionObserver disconnect on reveal" },
-    { "id": "micro-stagger", "name": "Stagger Animation", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://unstill.dev/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Respects reduced-motion", "performance": "CSS transitionDelay" },
-    { "id": "micro-morph-icon", "name": "Morphing Icons", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / Animate UI ref", "sourceUrl": "https://animate-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "aria-expanded + aria-label", "performance": "Inline 3-line SVG" },
-    { "id": "micro-progress", "name": "Progress Indicators", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / shadcn/ui ref", "sourceUrl": "https://ui.shadcn.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=progressbar + aria-valuenow", "performance": "GPU scaleX" },
-    { "id": "micro-tooltip", "name": "Custom Tooltips", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / Intent UI ref", "sourceUrl": "https://intentui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=tooltip; hover + focus-within", "performance": "Pure CSS" },
-    { "id": "micro-dnd", "name": "Drag-and-Drop Feedback", "category": "micro-interactions", "codePath": "components/micro-interactions/MicroInteractions.tsx", "sourceLibrary": "Gokulraj Original / Kibo UI ref", "sourceUrl": "https://www.kibo-ui.com/", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Native file input fallback", "performance": "Zero extra deps" },
-
-    { "id": "vault-browser", "name": "Searchable 3D Asset Vault Browser", "category": "3d-interactions", "codePath": "components/asset-browser/AssetVaultBrowser.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react", "three", "@react-three/fiber", "@react-three/drei"], "accessibility": "Dialog aria-modal, filters labeled", "performance": "Lazy thumbnail grid; max 1 WebGL canvas" },
-    { "id": "smart-model-viewer", "name": "SmartModelViewer (R3F/Drei)", "category": "3d-interactions", "codePath": "components/model-viewer/SmartModelViewer.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react", "three", "@react-three/fiber", "@react-three/drei"], "accessibility": "ErrorBoundary poster fallback + reduced-motion pause", "performance": "Explicit useGLTF cache clear on unmount" },
-    { "id": "smart-model", "name": "SmartModel (Lazy Viewport Loader)", "category": "3d-interactions", "codePath": "components/smart-model/SmartModel.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react", "three", "@react-three/fiber", "@react-three/drei"], "accessibility": "Explicit Load 3D Model button fallback", "performance": "IntersectionObserver lazy mount" },
-    { "id": "image-fallback-engine", "name": "Intelligent Image Fallback Engine", "category": "forms", "codePath": "components/image-fallback/engine.ts", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": [], "accessibility": "Tracks alt text, license, creator attribution", "performance": "Official API adapters + neutral SVG fallback" },
-    { "id": "smart-image", "name": "SmartImage Component", "category": "cards", "codePath": "components/smart-image/SmartImage.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Alt text, optional attribution caption, no broken icons", "performance": "loading=lazy, decoding=async, locked aspect-ratio" },
-    { "id": "scroll-camera-rig", "name": "ScrollCameraRig (Spline & Quality Tiers)", "category": "3d-interactions", "codePath": "components/3d-interactions/ScrollCameraRig.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director", "license": "MIT", "origin": "original", "dependencies": ["react", "three", "@react-three/fiber"], "accessibility": "Reversible scroll, prefers-reduced-motion snap, 6px click-vs-drag guard", "performance": "HIGH/MEDIUM/LOW quality tiers, zero setState in useFrame, disposal on unmount" },
-
-    { "id": "nav-full-screen", "name": "FullScreenNav", "category": "navigation", "codePath": "components/navigation/FullScreenNav.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Semantic <nav>, aria-expanded/aria-controls, Esc close, focus trap, :focus-visible rings, reduced-motion instant state", "performance": "GPU transform3d + clip-path stagger; zero runtime deps" },
-    { "id": "nav-morphing", "name": "MorphingNav", "category": "navigation", "codePath": "components/navigation/MorphingNav.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "ArrowLeft/ArrowRight/ArrowDown/Esc keys, aria-expanded, focus trap, mobile sheet recomposition", "performance": "Single shared panel with GPU translate3d + measured width/height morph" },
-    { "id": "nav-expanding-notch", "name": "ExpandingNotchNav", "category": "navigation", "codePath": "components/navigation/ExpandingNotchNav.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "aria-live active section, role=progressbar, Esc close, focus trap, >=44px tap targets", "performance": "Single rAF scrollspy + GPU scaleX progress bar" },
-    { "id": "nav-top-drawer", "name": "TopDrawerNav", "category": "navigation", "codePath": "components/navigation/TopDrawerNav.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=dialog aria-modal, backdrop click & Esc close, focus trap, staggered links", "performance": "GPU translate3d drawer + opacity backdrop" },
-    { "id": "nav-page-switcher", "name": "PageSwitcherNav", "category": "navigation", "codePath": "components/navigation/PageSwitcherNav.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "ArrowLeft/ArrowRight card navigation, Esc close, focus trap, aria-current=page", "performance": "GPU scale/translate stage + CSS scroll-snap deck" },
-    { "id": "nav-expanding-bar", "name": "ExpandingBarNav (Apple-style FLIP)", "category": "navigation", "codePath": "components/navigation/ExpandingBarNav.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Focus trap on mobile sheet, aria-current, reduced-motion skips FLIP transforms", "performance": "True committed-rect FLIP transform animation; zero layout thrash" },
-    { "id": "nav-bottom-floating", "name": "BottomFloatingNav", "category": "navigation", "codePath": "components/navigation/BottomFloatingNav.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Esc close, focus trap, safe-area-inset-bottom, >=44px tap targets", "performance": "Morphing pill-to-close bar + GPU upward menu reveal" },
-    { "id": "nav-smart-header", "name": "SmartHeader (Default E-Commerce)", "category": "navigation", "codePath": "components/navigation/SmartHeader.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Never hidden at top or :focus-within, aria-expanded, Esc close, >=44px targets", "performance": "Single rAF scroll direction listener; 240ms GPU return on scroll up" },
-
-    { "id": "pt-bending-images", "name": "BendingImages Transition", "category": "page-transitions", "codePath": "components/page-transitions/BendingImages.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Semantic <main>, interruptible, instant swap on prefers-reduced-motion", "performance": "GPU translate3d + skewY" },
-    { "id": "pt-scribble-reveal", "name": "ScribbleReveal Transition", "category": "page-transitions", "codePath": "components/page-transitions/ScribbleReveal.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Decorative SVG aria-hidden, interruptible, reduced-motion instant swap", "performance": "Single SVG stroke-dashoffset" },
-    { "id": "pt-clip-reveal", "name": "ClipReveal Transition", "category": "page-transitions", "codePath": "components/page-transitions/ClipReveal.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Semantic <main>, interruptible, reduced-motion instant swap", "performance": "GPU clip-path inset + transform" },
-    { "id": "pt-fade-sweep", "name": "FadeSweep Transition", "category": "page-transitions", "codePath": "components/page-transitions/FadeSweep.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Interruptible, decorative curtain aria-hidden, reduced-motion safe", "performance": "GPU translate3d gradient sweep + opacity" },
-    { "id": "pt-color-stack", "name": "ColorStack Transition", "category": "page-transitions", "codePath": "components/page-transitions/ColorStack.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Interruptible, semantic <main>, reduced-motion instant swap", "performance": "GPU scale/translate stack choreography" },
-    { "id": "pt-diagonal-clip-reveal", "name": "DiagonalClipReveal Transition", "category": "page-transitions", "codePath": "components/page-transitions/DiagonalClipReveal.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Interruptible, semantic <main>, reduced-motion instant swap", "performance": "GPU polygon clip-path + blur-to-sharp" },
-    { "id": "pt-logo-cover", "name": "LogoCover Transition", "category": "page-transitions", "codePath": "components/page-transitions/LogoCover.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Decorative cover aria-hidden, interruptible, reduced-motion instant swap", "performance": "GPU translate3d cover + brand mark fade" },
-
-    { "id": "tab-shrinking", "name": "ShrinkingTabBar", "category": "tab-bar", "codePath": "components/tab-bar/ShrinkingTabBar.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": ">=48px targets, aria-current, safe-area insets", "performance": "CSS padding/opacity shrink on scroll" },
-    { "id": "tab-floating-pill", "name": "FloatingPillTabBar", "category": "tab-bar", "codePath": "components/tab-bar/FloatingPillTabBar.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=tablist/tab, aria-selected, >=44px targets", "performance": "Pure CSS pill dock" },
-    { "id": "tab-growing-menu", "name": "GrowingMenuTabBar", "category": "tab-bar", "codePath": "components/tab-bar/GrowingMenuTabBar.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Esc close, aria-expanded/controls, >=48px targets", "performance": "GPU transform scale upward sheet" },
-    { "id": "tab-swipe", "name": "SwipeTabs", "category": "tab-bar", "codePath": "components/tab-bar/SwipeTabs.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=tablist/tabpanel, ArrowLeft/ArrowRight keys", "performance": "GPU translate3d panel track" },
-    { "id": "tab-animated-icon", "name": "AnimatedIconTabs", "category": "tab-bar", "codePath": "components/tab-bar/AnimatedIconTabs.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "aria-current, reduced-motion instant, >=48px targets", "performance": "Single keyframe scale pop" },
-    { "id": "tab-bottom-search", "name": "BottomSearchBar", "category": "tab-bar", "codePath": "components/tab-bar/BottomSearchBar.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=search, labeled input & clear button, >=44px", "performance": "Zero extra deps" },
-    { "id": "tab-push-drawer", "name": "PushDrawer", "category": "tab-bar", "codePath": "components/tab-bar/PushDrawer.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Esc close, aria-expanded/controls, >=44px targets", "performance": "GPU translate3d + scale push" },
-    { "id": "tab-hold-shortcuts", "name": "HoldForShortcuts", "category": "tab-bar", "codePath": "components/tab-bar/HoldForShortcuts.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Long-press 420ms, contextmenu, Shift+F10, Esc close", "performance": "Zero extra deps" },
-    { "id": "tab-collapsing-title", "name": "CollapsingTitle", "category": "tab-bar", "codePath": "components/tab-bar/CollapsingTitle.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Semantic <h1>, reduced-motion instant", "performance": "GPU transform scale header shrink" },
-    { "id": "tab-swipe-back", "name": "SwipeBackAnywhere", "category": "tab-bar", "codePath": "components/tab-bar/SwipeBackAnywhere.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Keyboard-accessible explicit Back button fallback", "performance": "Pointer drag via CSS custom prop translate3d" },
-
-    { "id": "prim-picker-wheel", "name": "PickerWheel", "category": "primitives", "codePath": "components/primitives/PickerWheel.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=listbox/option, ArrowUp/ArrowDown, scroll-snap", "performance": "Pure CSS scroll-snap" },
-    { "id": "prim-tooltip", "name": "Tooltip", "category": "primitives", "codePath": "components/primitives/Tooltip.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=tooltip, aria-describedby, hover + focus-within", "performance": "CSS opacity/transform" },
-    { "id": "prim-rating-stars", "name": "RatingStars", "category": "primitives", "codePath": "components/primitives/RatingStars.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=radiogroup/radio, 44px targets, readOnly support", "performance": "Zero extra deps" },
-    { "id": "prim-accordion", "name": "Accordion", "category": "primitives", "codePath": "components/primitives/Accordion.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "aria-expanded/controls, role=region", "performance": "Conditional DOM mount" },
-    { "id": "prim-search-bar", "name": "SearchBar", "category": "primitives", "codePath": "components/primitives/SearchBar.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=search, labeled input + clear button", "performance": "Zero extra deps" },
-    { "id": "prim-action-sheet", "name": "ActionSheet", "category": "primitives", "codePath": "components/primitives/ActionSheet.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=dialog aria-modal, Esc close, safe-area padding", "performance": "Zero extra deps" },
-    { "id": "prim-avatar-stack", "name": "AvatarStack", "category": "primitives", "codePath": "components/primitives/AvatarStack.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=group, alt text + initials fallback", "performance": "Lazy images" },
-    { "id": "prim-switch", "name": "Switch", "category": "primitives", "codePath": "components/primitives/Switch.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=switch, aria-checked, disabled support", "performance": "GPU translate3d thumb" },
-    { "id": "prim-breadcrumbs", "name": "Breadcrumbs", "category": "primitives", "codePath": "components/primitives/Breadcrumbs.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "nav aria-label=Breadcrumb, aria-current=page", "performance": "Pure CSS" },
-    { "id": "prim-slider", "name": "Slider", "category": "primitives", "codePath": "components/primitives/Slider.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Native labeled input[type=range], tabular-nums", "performance": "Native browser control" },
-    { "id": "prim-modal", "name": "Modal", "category": "primitives", "codePath": "components/primitives/Modal.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=dialog aria-modal, aria-labelledby, Esc close", "performance": "Conditional DOM mount" },
-    { "id": "prim-context-menu", "name": "ContextMenu", "category": "primitives", "codePath": "components/primitives/ContextMenu.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=menu/menuitem, contextmenu + Shift+F10, Esc close", "performance": "Viewport-clamped positioning" },
-
-    { "id": "show-floating-gallery", "name": "FloatingCardGallery", "category": "showcase", "codePath": "components/showcase/FloatingCardGallery.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Keyboard slider control, static grid on reduced-motion", "performance": "Direct GPU transform3d, zero React state per card frame" },
-    { "id": "show-underwater-repel", "name": "UnderwaterRepel", "category": "showcase", "codePath": "components/showcase/UnderwaterRepel.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Decorative canvas aria-hidden, hidden on reduced-motion", "performance": "Lazy Canvas 2D ripple overlay, DPR<=1.5, off-screen paused" },
-    { "id": "show-portfolio-binder", "name": "PortfolioBinder", "category": "showcase", "codePath": "components/showcase/PortfolioBinder.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "role=tablist/tab side tabs, keyboard buttons", "performance": "Pure CSS 3D rotateY cover" },
-    { "id": "show-project-wall-3d", "name": "ProjectWall3D", "category": "showcase", "codePath": "components/showcase/ProjectWall3D.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Flat grid fallback on reduced-motion, semantic links", "performance": "Inertia lerp rAF loop, IntersectionObserver paused" },
-    { "id": "show-card-cluster-3d", "name": "CardCluster3D", "category": "showcase", "codePath": "components/showcase/CardCluster3D.tsx", "sourceLibrary": "Gokulraj Original", "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates", "license": "MIT", "origin": "original", "dependencies": ["react"], "accessibility": "Reduced-motion static, semantic content", "performance": "IntersectionObserver paused GPU transform3d" }
+    {
+      "id": "cursor-magnetic",
+      "name": "Magnetic Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Disabled on touch & reduced-motion; pointer-events:none",
+      "performance": "Single shared rAF loop"
+    },
+    {
+      "id": "cursor-smooth-follow",
+      "name": "Smooth-Follow Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Touch-disabled, native cursor over inputs",
+      "performance": "Exponential frame-rate-independent lerp"
+    },
+    {
+      "id": "cursor-custom-image",
+      "name": "Custom Image Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative aria-hidden",
+      "performance": "GPU transform3d"
+    },
+    {
+      "id": "cursor-text-follow",
+      "name": "Text-Follow Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits TextCursor ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Edge-clamped inside viewport",
+      "performance": "Transform-only"
+    },
+    {
+      "id": "cursor-label",
+      "name": "Contextual Label Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "High-contrast pill label",
+      "performance": "Shared rAF loop"
+    },
+    {
+      "id": "cursor-hover-expand",
+      "name": "Hover Expansion Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Preserves native cursor over inputs",
+      "performance": "CSS transition + transform3d"
+    },
+    {
+      "id": "cursor-distortion",
+      "name": "Interactive Distortion Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits BlobCursor ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Disabled under prefers-reduced-motion",
+      "performance": "Velocity stretch via transform"
+    },
+    {
+      "id": "cursor-click-burst",
+      "name": "Click Burst Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits ClickSpark ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "No continuous spam; paused on reduced-motion",
+      "performance": "Canvas 2D pooled particles (max 90)"
+    },
+    {
+      "id": "cursor-trailing-particles",
+      "name": "Trailing Particles Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Disabled on touch & reduced-motion",
+      "performance": "Canvas 2D capped particle ring"
+    },
+    {
+      "id": "cursor-image-preview",
+      "name": "Image Preview Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Edge-clamped; declarative data-cursor-image",
+      "performance": "Single shared preview node"
+    },
+    {
+      "id": "cursor-video-preview",
+      "name": "Video Preview Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Muted autoplay playsInline preview only",
+      "performance": "Mounted only while hovering target"
+    },
+    {
+      "id": "cursor-drag",
+      "name": "Drag Indicator Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Does not block native drag-and-drop",
+      "performance": "Shared rAF loop"
+    },
+    {
+      "id": "cursor-section-state",
+      "name": "Section-Specific Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Declarative data-cursor-section attribute",
+      "performance": "Single DOM listener"
+    },
+    {
+      "id": "cursor-magnetic-attraction",
+      "name": "Magnetic Attraction Cursor",
+      "category": "cursors",
+      "codePath": "components/cursors/GokulrajCursor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Clamped ±10px pull; reduced-motion off",
+      "performance": "Transform3d only"
+    },
+    {
+      "id": "btn-magnetic",
+      "name": "Magnetic Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits Magnet ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Focus-visible, active, disabled, loading",
+      "performance": "CSS custom prop transform"
+    },
+    {
+      "id": "btn-liquid",
+      "name": "Liquid Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://21st.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Full button states + reduced motion",
+      "performance": "GPU pseudo-element transform"
+    },
+    {
+      "id": "btn-gooey",
+      "name": "Gooey Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Full button states",
+      "performance": "Pure CSS scale blob (no heavy SVG blur)"
+    },
+    {
+      "id": "btn-animated-border",
+      "name": "Animated Border Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits StarBorder ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Full button states",
+      "performance": "CSS @property conic-gradient"
+    },
+    {
+      "id": "btn-gradient-border",
+      "name": "Gradient-Border Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://21st.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Brand-derived palette (no default purple/blue)",
+      "performance": "CSS mask-composite"
+    },
+    {
+      "id": "btn-text-swap",
+      "name": "Text-Swap Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://animate-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Duplicate hover label marked aria-hidden",
+      "performance": "Transform translateY"
+    },
+    {
+      "id": "btn-arrow-reveal",
+      "name": "Arrow-Reveal Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://21st.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Reveals on both :hover and :focus-visible",
+      "performance": "Lightweight CSS transition"
+    },
+    {
+      "id": "btn-icon-transition",
+      "name": "Icon-Transition Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original / Animate UI ref",
+      "sourceUrl": "https://animate-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Supports activeIcon state",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "btn-particle-burst",
+      "name": "Particle-Burst Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Skipped under prefers-reduced-motion",
+      "performance": "Auto-removed burst DOM nodes"
+    },
+    {
+      "id": "btn-circular",
+      "name": "Circular Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://ui.shadcn.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Requires aria-label for icon-only use",
+      "performance": "Pure CSS"
+    },
+    {
+      "id": "btn-morphing",
+      "name": "Morphing Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://unstill.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Full button states",
+      "performance": "CSS border-radius + padding"
+    },
+    {
+      "id": "btn-split",
+      "name": "Split Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original / shadcn/ui ref",
+      "sourceUrl": "https://ui.shadcn.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=group + explicit trigger aria-label",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "btn-toggle",
+      "name": "Toggle Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original / Intent UI ref",
+      "sourceUrl": "https://intentui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Controlled/uncontrolled aria-pressed",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "btn-loading",
+      "name": "Loading Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original / shadcn/ui ref",
+      "sourceUrl": "https://ui.shadcn.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-busy=true and disabled while loading",
+      "performance": "Pure CSS spinner"
+    },
+    {
+      "id": "btn-tactile-3d",
+      "name": "3D Tactile Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://21st.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Tactile press displacement",
+      "performance": "Pure CSS box-shadow + transform"
+    },
+    {
+      "id": "btn-elastic",
+      "name": "Elastic Hover Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://unstill.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Reduced-motion safe",
+      "performance": "CSS cubic-bezier overshoot"
+    },
+    {
+      "id": "btn-cursor-follow",
+      "name": "Cursor-Following Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Radial spotlight stays legible",
+      "performance": "CSS custom prop gradient"
+    },
+    {
+      "id": "btn-svg-animated",
+      "name": "SVG Animated Button",
+      "category": "buttons",
+      "codePath": "components/buttons/GokulrajButtons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://craftwork.design/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative SVG aria-hidden",
+      "performance": "stroke-dashoffset transition"
+    },
+    {
+      "id": "card-3d-tilt",
+      "name": "3D Tilt Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits TiltedCard ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic article + reduced-motion off",
+      "performance": "CSS perspective transform"
+    },
+    {
+      "id": "card-perspective",
+      "name": "Perspective Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic content slots",
+      "performance": "CSS 3D transform"
+    },
+    {
+      "id": "card-image-reveal",
+      "name": "Image-Reveal Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://craftwork.design/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Lazy image with alt text",
+      "performance": "Transform scale reveal"
+    },
+    {
+      "id": "card-spotlight",
+      "name": "Cursor-Following Spotlight Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits SpotlightCard ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Warm editorial tint, high contrast",
+      "performance": "CSS radial gradient"
+    },
+    {
+      "id": "card-magnetic",
+      "name": "Magnetic Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Reduced-motion safe",
+      "performance": "Transform3d"
+    },
+    {
+      "id": "card-flip",
+      "name": "Flip Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://animate-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Keyboard Enter/Space flip + aria-pressed",
+      "performance": "GPU rotateY backface-hidden"
+    },
+    {
+      "id": "card-expandable",
+      "name": "Expandable Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://ui.shadcn.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-expanded button control",
+      "performance": "Conditional DOM mount"
+    },
+    {
+      "id": "card-stacking",
+      "name": "Stacking Cards",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits ScrollStack ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Native scroll, zero scroll hijacking",
+      "performance": "Pure CSS position:sticky"
+    },
+    {
+      "id": "card-scroll-driven",
+      "name": "Scroll-Driven Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://unstill.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Pair with ScrollReveal",
+      "performance": "IntersectionObserver"
+    },
+    {
+      "id": "card-parallax",
+      "name": "Parallax Image Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Reduced-motion safe",
+      "performance": "Transform3d"
+    },
+    {
+      "id": "card-glass-free",
+      "name": "Glass-Free Premium Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Zero blur haze, strong ink/paper contrast",
+      "performance": "Zero backdrop-filter cost"
+    },
+    {
+      "id": "card-product-showcase",
+      "name": "Product Showcase Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original / Untitled UI ref",
+      "sourceUrl": "https://www.untitledui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Structured image/title/price/CTA slots",
+      "performance": "Lazy image loading"
+    },
+    {
+      "id": "card-project-portfolio",
+      "name": "Project Portfolio Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Preserves real project screenshots",
+      "performance": "16/10 locked aspect ratio"
+    },
+    {
+      "id": "card-pricing",
+      "name": "Interactive Pricing Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original / Untitled UI ref",
+      "sourceUrl": "https://www.untitledui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Tabular numerals for price alignment",
+      "performance": "Pure CSS"
+    },
+    {
+      "id": "card-timeline",
+      "name": "Timeline Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://www.kibo-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic time element; responsive single-column mobile",
+      "performance": "Pure CSS grid"
+    },
+    {
+      "id": "card-profile",
+      "name": "Profile Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits ProfileCard ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Genuine team member photo slot",
+      "performance": "Lazy image"
+    },
+    {
+      "id": "card-hover-video",
+      "name": "Hover Video Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://craftwork.design/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Poster image + muted loop playsInline",
+      "performance": "preload=metadata; plays only on hover"
+    },
+    {
+      "id": "card-before-after",
+      "name": "Before/After Reveal Card",
+      "category": "cards",
+      "codePath": "components/cards/GokulrajCards.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Native keyboard-accessible range input",
+      "performance": "CSS clip-path"
+    },
+    {
+      "id": "micro-like-burst",
+      "name": "Like Burst",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://animate-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-pressed + tabular count",
+      "performance": "CSS scale transform"
+    },
+    {
+      "id": "micro-toggle-switch",
+      "name": "Toggle Switch",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / Animate UI ref",
+      "sourceUrl": "https://animate-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=switch + aria-checked + focus-visible",
+      "performance": "Pure CSS"
+    },
+    {
+      "id": "micro-checkbox-strike",
+      "name": "Checkbox Strike",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://intentui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Native checkbox input",
+      "performance": "CSS scaleX strikethrough"
+    },
+    {
+      "id": "micro-ripple",
+      "name": "Ripple Effect",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://21st.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Skipped under reduced-motion",
+      "performance": "Auto-disposed ripple node"
+    },
+    {
+      "id": "micro-text-scramble",
+      "name": "Text Scramble",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits ScrambledText ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Paused on reduced-motion; tabular-nums",
+      "performance": "Bounded interval cleanup"
+    },
+    {
+      "id": "micro-split-text",
+      "name": "Split Text",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits SplitText ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Single aria-label on host span",
+      "performance": "Zero layout thrash"
+    },
+    {
+      "id": "micro-image-displacement",
+      "name": "Image Displacement",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Alt text required",
+      "performance": "CSS transform + contrast"
+    },
+    {
+      "id": "micro-scroll-reveal",
+      "name": "Scroll Reveal",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / React Bits ScrollReveal ref",
+      "sourceUrl": "https://reactbits.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Visible immediately under reduced-motion",
+      "performance": "IntersectionObserver disconnect on reveal"
+    },
+    {
+      "id": "micro-stagger",
+      "name": "Stagger Animation",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://unstill.dev/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Respects reduced-motion",
+      "performance": "CSS transitionDelay"
+    },
+    {
+      "id": "micro-morph-icon",
+      "name": "Morphing Icons",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / Animate UI ref",
+      "sourceUrl": "https://animate-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-expanded + aria-label",
+      "performance": "Inline 3-line SVG"
+    },
+    {
+      "id": "micro-progress",
+      "name": "Progress Indicators",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / shadcn/ui ref",
+      "sourceUrl": "https://ui.shadcn.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=progressbar + aria-valuenow",
+      "performance": "GPU scaleX"
+    },
+    {
+      "id": "micro-tooltip",
+      "name": "Custom Tooltips",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / Intent UI ref",
+      "sourceUrl": "https://intentui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=tooltip; hover + focus-within",
+      "performance": "Pure CSS"
+    },
+    {
+      "id": "micro-dnd",
+      "name": "Drag-and-Drop Feedback",
+      "category": "micro-interactions",
+      "codePath": "components/micro-interactions/MicroInteractions.tsx",
+      "sourceLibrary": "Gokulraj Original / Kibo UI ref",
+      "sourceUrl": "https://www.kibo-ui.com/",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Native file input fallback",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "vault-browser",
+      "name": "Searchable 3D Asset Vault Browser",
+      "category": "3d-interactions",
+      "codePath": "components/asset-browser/AssetVaultBrowser.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react",
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "accessibility": "Dialog aria-modal, filters labeled",
+      "performance": "Lazy thumbnail grid; max 1 WebGL canvas"
+    },
+    {
+      "id": "smart-model-viewer",
+      "name": "SmartModelViewer (R3F/Drei)",
+      "category": "3d-interactions",
+      "codePath": "components/model-viewer/SmartModelViewer.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react",
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "accessibility": "ErrorBoundary poster fallback + reduced-motion pause",
+      "performance": "Explicit useGLTF cache clear on unmount"
+    },
+    {
+      "id": "smart-model",
+      "name": "SmartModel (Lazy Viewport Loader)",
+      "category": "3d-interactions",
+      "codePath": "components/smart-model/SmartModel.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react",
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "accessibility": "Explicit Load 3D Model button fallback",
+      "performance": "IntersectionObserver lazy mount"
+    },
+    {
+      "id": "image-fallback-engine",
+      "name": "Intelligent Image Fallback Engine",
+      "category": "forms",
+      "codePath": "components/image-fallback/engine.ts",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [],
+      "accessibility": "Tracks alt text, license, creator attribution",
+      "performance": "Official API adapters + neutral SVG fallback"
+    },
+    {
+      "id": "smart-image",
+      "name": "SmartImage Component",
+      "category": "cards",
+      "codePath": "components/smart-image/SmartImage.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Alt text, optional attribution caption, no broken icons",
+      "performance": "loading=lazy, decoding=async, locked aspect-ratio"
+    },
+    {
+      "id": "scroll-camera-rig",
+      "name": "ScrollCameraRig (Spline & Quality Tiers)",
+      "category": "3d-interactions",
+      "codePath": "components/3d-interactions/ScrollCameraRig.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/frontend-craft-director",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react",
+        "three",
+        "@react-three/fiber"
+      ],
+      "accessibility": "Reversible scroll, prefers-reduced-motion snap, 6px click-vs-drag guard",
+      "performance": "HIGH/MEDIUM/LOW quality tiers, zero setState in useFrame, disposal on unmount"
+    },
+    {
+      "id": "nav-full-screen",
+      "name": "FullScreenNav",
+      "category": "navigation",
+      "codePath": "components/navigation/FullScreenNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic <nav>, aria-expanded/aria-controls, Esc close, focus trap, :focus-visible rings, reduced-motion instant state",
+      "performance": "GPU transform3d + clip-path stagger; zero runtime deps"
+    },
+    {
+      "id": "nav-morphing",
+      "name": "MorphingNav",
+      "category": "navigation",
+      "codePath": "components/navigation/MorphingNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "ArrowLeft/ArrowRight/ArrowDown/Esc keys, aria-expanded, focus trap, mobile sheet recomposition",
+      "performance": "Single shared panel with GPU translate3d + measured width/height morph"
+    },
+    {
+      "id": "nav-expanding-notch",
+      "name": "ExpandingNotchNav",
+      "category": "navigation",
+      "codePath": "components/navigation/ExpandingNotchNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-live active section, role=progressbar, Esc close, focus trap, >=44px tap targets",
+      "performance": "Single rAF scrollspy + GPU scaleX progress bar"
+    },
+    {
+      "id": "nav-top-drawer",
+      "name": "TopDrawerNav",
+      "category": "navigation",
+      "codePath": "components/navigation/TopDrawerNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=dialog aria-modal, backdrop click & Esc close, focus trap, staggered links",
+      "performance": "GPU translate3d drawer + opacity backdrop"
+    },
+    {
+      "id": "nav-page-switcher",
+      "name": "PageSwitcherNav",
+      "category": "navigation",
+      "codePath": "components/navigation/PageSwitcherNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "ArrowLeft/ArrowRight card navigation, Esc close, focus trap, aria-current=page",
+      "performance": "GPU scale/translate stage + CSS scroll-snap deck"
+    },
+    {
+      "id": "nav-expanding-bar",
+      "name": "ExpandingBarNav (Apple-style FLIP)",
+      "category": "navigation",
+      "codePath": "components/navigation/ExpandingBarNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Focus trap on mobile sheet, aria-current, reduced-motion skips FLIP transforms",
+      "performance": "True committed-rect FLIP transform animation; zero layout thrash"
+    },
+    {
+      "id": "nav-bottom-floating",
+      "name": "BottomFloatingNav",
+      "category": "navigation",
+      "codePath": "components/navigation/BottomFloatingNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Esc close, focus trap, safe-area-inset-bottom, >=44px tap targets",
+      "performance": "Morphing pill-to-close bar + GPU upward menu reveal"
+    },
+    {
+      "id": "nav-smart-header",
+      "name": "SmartHeader (Default E-Commerce)",
+      "category": "navigation",
+      "codePath": "components/navigation/SmartHeader.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Never hidden at top or :focus-within, aria-expanded, Esc close, >=44px targets",
+      "performance": "Single rAF scroll direction listener; 240ms GPU return on scroll up"
+    },
+    {
+      "id": "pt-bending-images",
+      "name": "BendingImages Transition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/BendingImages.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic <main>, interruptible, instant swap on prefers-reduced-motion",
+      "performance": "GPU translate3d + skewY"
+    },
+    {
+      "id": "pt-scribble-reveal",
+      "name": "ScribbleReveal Transition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/ScribbleReveal.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative SVG aria-hidden, interruptible, reduced-motion instant swap",
+      "performance": "Single SVG stroke-dashoffset"
+    },
+    {
+      "id": "pt-clip-reveal",
+      "name": "ClipReveal Transition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/ClipReveal.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic <main>, interruptible, reduced-motion instant swap",
+      "performance": "GPU clip-path inset + transform"
+    },
+    {
+      "id": "pt-fade-sweep",
+      "name": "FadeSweep Transition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/FadeSweep.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Interruptible, decorative curtain aria-hidden, reduced-motion safe",
+      "performance": "GPU translate3d gradient sweep + opacity"
+    },
+    {
+      "id": "pt-color-stack",
+      "name": "ColorStack Transition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/ColorStack.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Interruptible, semantic <main>, reduced-motion instant swap",
+      "performance": "GPU scale/translate stack choreography"
+    },
+    {
+      "id": "pt-diagonal-clip-reveal",
+      "name": "DiagonalClipReveal Transition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/DiagonalClipReveal.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Interruptible, semantic <main>, reduced-motion instant swap",
+      "performance": "GPU polygon clip-path + blur-to-sharp"
+    },
+    {
+      "id": "pt-logo-cover",
+      "name": "LogoCover Transition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/LogoCover.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative cover aria-hidden, interruptible, reduced-motion instant swap",
+      "performance": "GPU translate3d cover + brand mark fade"
+    },
+    {
+      "id": "tab-shrinking",
+      "name": "ShrinkingTabBar",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/ShrinkingTabBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": ">=48px targets, aria-current, safe-area insets",
+      "performance": "CSS padding/opacity shrink on scroll"
+    },
+    {
+      "id": "tab-floating-pill",
+      "name": "FloatingPillTabBar",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/FloatingPillTabBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=tablist/tab, aria-selected, >=44px targets",
+      "performance": "Pure CSS pill dock"
+    },
+    {
+      "id": "tab-growing-menu",
+      "name": "GrowingMenuTabBar",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/GrowingMenuTabBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Esc close, aria-expanded/controls, >=48px targets",
+      "performance": "GPU transform scale upward sheet"
+    },
+    {
+      "id": "tab-swipe",
+      "name": "SwipeTabs",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/SwipeTabs.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=tablist/tabpanel, ArrowLeft/ArrowRight keys",
+      "performance": "GPU translate3d panel track"
+    },
+    {
+      "id": "tab-animated-icon",
+      "name": "AnimatedIconTabs",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/AnimatedIconTabs.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-current, reduced-motion instant, >=48px targets",
+      "performance": "Single keyframe scale pop"
+    },
+    {
+      "id": "tab-bottom-search",
+      "name": "BottomSearchBar",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/BottomSearchBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=search, labeled input & clear button, >=44px",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "tab-push-drawer",
+      "name": "PushDrawer",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/PushDrawer.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Esc close, aria-expanded/controls, >=44px targets",
+      "performance": "GPU translate3d + scale push"
+    },
+    {
+      "id": "tab-hold-shortcuts",
+      "name": "HoldForShortcuts",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/HoldForShortcuts.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Long-press 420ms, contextmenu, Shift+F10, Esc close",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "tab-collapsing-title",
+      "name": "CollapsingTitle",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/CollapsingTitle.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic <h1>, reduced-motion instant",
+      "performance": "GPU transform scale header shrink"
+    },
+    {
+      "id": "tab-swipe-back",
+      "name": "SwipeBackAnywhere",
+      "category": "tab-bar",
+      "codePath": "components/tab-bar/SwipeBackAnywhere.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Keyboard-accessible explicit Back button fallback",
+      "performance": "Pointer drag via CSS custom prop translate3d"
+    },
+    {
+      "id": "prim-picker-wheel",
+      "name": "PickerWheel",
+      "category": "primitives",
+      "codePath": "components/primitives/PickerWheel.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=listbox/option, ArrowUp/ArrowDown, scroll-snap",
+      "performance": "Pure CSS scroll-snap"
+    },
+    {
+      "id": "prim-tooltip",
+      "name": "Tooltip",
+      "category": "primitives",
+      "codePath": "components/primitives/Tooltip.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=tooltip, aria-describedby, hover + focus-within",
+      "performance": "CSS opacity/transform"
+    },
+    {
+      "id": "prim-rating-stars",
+      "name": "RatingStars",
+      "category": "primitives",
+      "codePath": "components/primitives/RatingStars.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=radiogroup/radio, 44px targets, readOnly support",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "prim-accordion",
+      "name": "Accordion",
+      "category": "primitives",
+      "codePath": "components/primitives/Accordion.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-expanded/controls, role=region",
+      "performance": "Conditional DOM mount"
+    },
+    {
+      "id": "prim-search-bar",
+      "name": "SearchBar",
+      "category": "primitives",
+      "codePath": "components/primitives/SearchBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=search, labeled input + clear button",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "prim-action-sheet",
+      "name": "ActionSheet",
+      "category": "primitives",
+      "codePath": "components/primitives/ActionSheet.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=dialog aria-modal, Esc close, safe-area padding",
+      "performance": "Zero extra deps"
+    },
+    {
+      "id": "prim-avatar-stack",
+      "name": "AvatarStack",
+      "category": "primitives",
+      "codePath": "components/primitives/AvatarStack.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=group, alt text + initials fallback",
+      "performance": "Lazy images"
+    },
+    {
+      "id": "prim-switch",
+      "name": "Switch",
+      "category": "primitives",
+      "codePath": "components/primitives/Switch.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=switch, aria-checked, disabled support",
+      "performance": "GPU translate3d thumb"
+    },
+    {
+      "id": "prim-breadcrumbs",
+      "name": "Breadcrumbs",
+      "category": "primitives",
+      "codePath": "components/primitives/Breadcrumbs.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "nav aria-label=Breadcrumb, aria-current=page",
+      "performance": "Pure CSS"
+    },
+    {
+      "id": "prim-slider",
+      "name": "Slider",
+      "category": "primitives",
+      "codePath": "components/primitives/Slider.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Native labeled input[type=range], tabular-nums",
+      "performance": "Native browser control"
+    },
+    {
+      "id": "prim-modal",
+      "name": "Modal",
+      "category": "primitives",
+      "codePath": "components/primitives/Modal.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=dialog aria-modal, aria-labelledby, Esc close",
+      "performance": "Conditional DOM mount"
+    },
+    {
+      "id": "prim-context-menu",
+      "name": "ContextMenu",
+      "category": "primitives",
+      "codePath": "components/primitives/ContextMenu.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=menu/menuitem, contextmenu + Shift+F10, Esc close",
+      "performance": "Viewport-clamped positioning"
+    },
+    {
+      "id": "show-floating-gallery",
+      "name": "FloatingCardGallery",
+      "category": "showcase",
+      "codePath": "components/showcase/FloatingCardGallery.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Keyboard slider control, static grid on reduced-motion",
+      "performance": "Direct GPU transform3d, zero React state per card frame"
+    },
+    {
+      "id": "show-underwater-repel",
+      "name": "UnderwaterRepel",
+      "category": "showcase",
+      "codePath": "components/showcase/UnderwaterRepel.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative canvas aria-hidden, hidden on reduced-motion",
+      "performance": "Lazy Canvas 2D ripple overlay, DPR<=1.5, off-screen paused"
+    },
+    {
+      "id": "show-portfolio-binder",
+      "name": "PortfolioBinder",
+      "category": "showcase",
+      "codePath": "components/showcase/PortfolioBinder.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=tablist/tab side tabs, keyboard buttons",
+      "performance": "Pure CSS 3D rotateY cover"
+    },
+    {
+      "id": "show-project-wall-3d",
+      "name": "ProjectWall3D",
+      "category": "showcase",
+      "codePath": "components/showcase/ProjectWall3D.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Flat grid fallback on reduced-motion, semantic links",
+      "performance": "Inertia lerp rAF loop, IntersectionObserver paused"
+    },
+    {
+      "id": "show-card-cluster-3d",
+      "name": "CardCluster3D",
+      "category": "showcase",
+      "codePath": "components/showcase/CardCluster3D.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Reduced-motion static, semantic content",
+      "performance": "IntersectionObserver paused GPU transform3d"
+    },
+    {
+      "id": "ec-sticky-action-bar",
+      "name": "StickyActionBar",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/StickyActionBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=region, safe-area inset, mirrors single primary action",
+      "performance": "GPU translateY transition, zero deps"
+    },
+    {
+      "id": "ec-one-primary-button",
+      "name": "OnePrimaryButton",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/OnePrimaryButton.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-busy lock, disabled while submitting, pulse confirm",
+      "performance": "Pure CSS stroke draw, zero deps"
+    },
+    {
+      "id": "ec-total-price-upfront",
+      "name": "TotalPriceUpfront",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/TotalPriceUpfront.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic list, right-aligned tabular-nums",
+      "performance": "Pure React SSR-safe"
+    },
+    {
+      "id": "ec-live-preview",
+      "name": "LivePreview",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/LivePreview.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Visual swatch buttons (>=44px hit area), aria-live stage",
+      "performance": "CSS background transitions, zero deps"
+    },
+    {
+      "id": "ec-forgiving-search",
+      "name": "ForgivingSearch",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/ForgivingSearch.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=search, listbox suggestions, Did you mean fallback",
+      "performance": "Client Levenshtein matching, zero deps"
+    },
+    {
+      "id": "ec-labeled-icons",
+      "name": "LabeledIcons",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/LabeledIcons.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Icons always paired with text labels, >=44px targets",
+      "performance": "GPU opacity/scale/blur icon crossfade"
+    },
+    {
+      "id": "ec-inline-validation",
+      "name": "InlineValidationField",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/InlineValidation.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Label above field, aria-invalid, role=alert on blur",
+      "performance": "Zero deps"
+    },
+    {
+      "id": "ec-address-autocomplete",
+      "name": "AddressAutocomplete",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/AddressAutocomplete.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "autocomplete tokens, fieldset/legend, manual fallback",
+      "performance": "Zero deps"
+    },
+    {
+      "id": "ec-smart-defaults",
+      "name": "SmartDefaults",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/SmartDefaults.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Editable prefilled inputs with source note and reset",
+      "performance": "Zero deps"
+    },
+    {
+      "id": "ec-recently-viewed",
+      "name": "RecentlyViewed",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/RecentlyViewed.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic list, ~32% Closure peek on next card",
+      "performance": "Native CSS scroll-snap, lazy images"
+    },
+    {
+      "id": "ec-size-advisor",
+      "name": "SizeAdvisor",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/SizeAdvisor.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Private on-device storage only, size chart fallback",
+      "performance": "Local math, zero network calls"
+    },
+    {
+      "id": "ec-premium-product-page",
+      "name": "PremiumProductPage",
+      "category": "ecommerce",
+      "codePath": "components/ecommerce/PremiumProductPage.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Restrained anti-pattern bans, swatches, specs below",
+      "performance": "Zero deps"
+    }
   ]
 }
