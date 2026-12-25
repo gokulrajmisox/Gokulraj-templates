@@ -9,6 +9,7 @@
     "search": "node scripts/search-registry.mjs",
     "search:arsenal": "node scripts/search-registry.mjs --arsenal",
     "search:vault": "node scripts/search-registry.mjs --vault",
+    "fetch:resource": "node scripts/fetch-resource.mjs",
     "validate": "node scripts/validate-library.mjs",
     "build:registry": "node scripts/scan-collection.mjs && node scripts/validate-library.mjs",
     "vault:build": "node scripts/build-catalog/index.mjs --run-all",
