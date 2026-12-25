@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "meshoptimizer": "^1.3.0"
+  },
+  "name": "gokulraj-3d-asset-tools",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "download": "node download-assets/index.mjs",
+    "optimize": "node optimize-assets/index.mjs",
+    "validate": "node validate-assets/index.mjs",
+    "previews": "node generate-previews/index.mjs",
+    "all": "node download-assets/index.mjs && node validate-assets/index.mjs && node optimize-assets/index.mjs && node generate-previews/index.mjs"
+  }
+}

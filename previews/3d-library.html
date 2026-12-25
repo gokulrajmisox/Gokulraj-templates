@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — Production 3D GLB Asset Library &amp; QC Dashboard</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #141413;
+      --muted: #5c5850;
+      --line: rgba(20, 20, 19, 0.12);
+      --accent: #c84b31;
+      --ok: #256a45;
+      --warn: #9a6311;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+    header, main { max-width: 1320px; margin: 0 auto; padding: 1.75rem 1.5rem; }
+    header { border-bottom: 1px solid var(--line); }
+    .eyebrow { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+    h1 { margin: 0.25rem 0 0.45rem; font-size: clamp(1.7rem, 3.5vw, 2.7rem); letter-spacing: -0.03em; }
+    .sub { margin: 0; color: var(--muted); max-width: 72ch; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.85rem; margin-bottom: 1.5rem; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; }
+    .stat strong { display: block; font-size: 1.55rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 0.72rem; color: var(--muted); font-family: var(--mono); }
+    .cat-bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.6rem; margin-bottom: 1.75rem; }
+    .cat-bar { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.8rem; cursor: pointer; }
+    .cat-bar:hover { border-color: var(--ink); }
+    .cat-bar__fill { height: 4px; background: var(--accent); border-radius: 99px; margin-top: 0.35rem; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
+    input, select, button { font-family: inherit; }
+    input[type="search"], select { padding: 0.58rem 0.8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #ece9e1; }
+    .card__body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.66rem; padding: 0.18rem 0.48rem; border-radius: 999px; background: #ece9e1; color: var(--ink); }
+    .badge--ok { background: rgba(37,106,69,0.12); color: var(--ok); }
+    .badge--warn { background: rgba(154,99,17,0.14); color: var(--warn); }
+    .btn { padding: 0.42rem 0.72rem; border-radius: 7px; border: 1px solid var(--line); background: #f6f4ef; color: var(--ink); font-size: 0.76rem; cursor: pointer; }
+    .btn--dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,19,0.72); display: grid; place-items: center; padding: 1rem; z-index: 100; }
+    .modal-bg[hidden] { display: none; }
+    .modal { background: var(--surface); border-radius: 16px; padding: 1.25rem; width: min(860px, 100%); max-height: 92vh; overflow-y: auto; }
+    #viewer-canvas { width: 100%; height: 420px; background: #ece9e1; border-radius: 10px; border: 1px solid var(--line); display: block; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.6rem; margin-top: 0.85rem; font-size: 0.82rem; font-family: var(--mono); }
+    .meta-box { background: #f6f4ef; border-radius: 8px; padding: 0.55rem 0.7rem; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "meshoptimizer": "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Gokulraj Templates · Production 3D GLB Library</div>
+    <h1>Local 3D Asset Browser &amp; Quality Control Dashboard</h1>
+    <p class="sub">Real downloaded, validated (<code>gltf-validator</code>), deduplicated (SHA-256 + geometry fingerprint), and optimized (<code>@gltf-transform</code> + <code>meshoptimizer</code>) GLB library with live Three.js inspection.</p>
+  </header>
+  <main>
+    <div class="stats" id="qc-stats"></div>
+    <div class="cat-bars" id="cat-bars"></div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search model name, author, tags..." />
+      <select id="cat"><option value="all">All categories</option></select>
+      <select id="max-tris">
+        <option value="0">Any triangle count</option>
+        <option value="5000">≤ 5,000 tris</option>
+        <option value="20000">≤ 20,000 tris</option>
+        <option value="50000">≤ 50,000 tris</option>
+      </select>
+      <select id="max-mb">
+        <option value="0">Any file size</option>
+        <option value="0.5">≤ 500 KB</option>
+        <option value="1">≤ 1 MB</option>
+        <option value="2">≤ 2 MB</option>
+      </select>
+      <select id="opt-status">
+        <option value="all">Any status</option>
+        <option value="optimized">Optimized only</option>
+        <option value="already-optimal">Already optimal</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.84rem;"><input id="anim" type="checkbox" /> Animated only</label>
+    </div>
+
+    <p id="count" style="color:var(--muted);font-size:0.84rem;"></p>
+    <div class="grid" id="grid"></div>
+    <div style="text-align:center;margin-top:1.5rem;">
+      <button class="btn btn--dark" id="more" hidden>Load more assets</button>
+    </div>
+  </main>
+
+  <div class="modal-bg" id="modal-bg" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+        <h2 id="modal-title" style="margin:0;font-size:1.2rem;"></h2>
+        <button class="btn" id="close-modal" type="button">Close ✕</button>
+      </div>
+      <canvas id="viewer-canvas"></canvas>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;" id="modal-actions"></div>
+      <div class="meta-grid" id="modal-meta"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { MeshoptDecoder } from "meshoptimizer";
+
+    let assets = [], filtered = [], page = 1;
+    let renderer, scene, camera, controls, mixer, currentRoot, animId;
+    const clock = new THREE.Clock();
+
+    function fmtSize(b) {
+      if (!b) return "—";
+      return b >= 1048576 ? (b / 1048576).toFixed(2) + " MB" : Math.round(b / 1024) + " KB";
+    }
+
+    async function load() {
+      const [assetsData, catsData, optData] = await Promise.all([
+        fetch("../catalog/assets.json").then(r => r.json()),
+        fetch("../catalog/categories.json").then(r => r.json()),
+        fetch("../catalog/optimization-report.json").then(r => r.json()),
+      ]);
+      assets = assetsData.assets || [];
+
+      document.getElementById("qc-stats").innerHTML = [
+        [assetsData.totalAssets.toLocaleString(), "Unique Assets"],
+        [assetsData.validatedClean.toLocaleString(), "Validated Clean"],
+        [optData.standardOptimizedCount.toLocaleString(), "Standard Optimized"],
+        [optData.liteOptimizedCount.toLocaleString(), "Lite Profile"],
+        [optData.ultraOptimizedCount.toLocaleString(), "Ultra Profile"],
+        [assetsData.awaitingReview.toLocaleString(), "Awaiting Review"],
+        [assetsData.duplicatesRemoved.toLocaleString(), "Duplicates Removed"],
+        [`${optData.savedPercent}%`, `Saved (${optData.savedMB} MB)`],
+      ].map(([v, l]) => `<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
+
+      const maxCat = Math.max(1, ...catsData.map(c => c.count));
+      document.getElementById("cat-bars").innerHTML = catsData.map(c =>
+        `<div class="cat-bar" data-cat="${c.id}"><strong>${c.id}</strong> · ${c.count} (${c.totalMB} MB)<div class="cat-bar__fill" style="width:${Math.round((c.count/maxCat)*100)}%"></div></div>`
+      ).join("");
+      document.querySelectorAll(".cat-bar").forEach(el => {
+        el.addEventListener("click", () => { document.getElementById("cat").value = el.dataset.cat; applyFilter(); });
+      });
+      document.getElementById("cat").innerHTML += catsData.map(c => `<option value="${c.id}">${c.id} (${c.count})</option>`).join("");
+      applyFilter();
+    }
+
+    function applyFilter() {
+      const q = document.getElementById("q").value.toLowerCase().trim();
+      const cat = document.getElementById("cat").value;
+      const maxTris = Number(document.getElementById("max-tris").value);
+      const maxMb = Number(document.getElementById("max-mb").value);
+      const optStatus = document.getElementById("opt-status").value;
+      const anim = document.getElementById("anim").checked;
+
+      filtered = assets.filter(a => {
+        if (cat !== "all" && a.category !== cat) return false;
+        if (optStatus !== "all" && a.optimizationStatus !== optStatus) return false;
+        if (anim && !a.animationAvailable) return false;
+        if (maxTris > 0 && a.polygonCount > maxTris) return false;
+        if (maxMb > 0 && a.fileSizeBytes > maxMb * 1048576) return false;
+        if (q && !`${a.modelName} ${a.category} ${a.originalAuthor} ${(a.tags || []).join(" ")}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      page = 1;
+      render();
+    }
+
+    function render() {
+      const slice = filtered.slice(0, page * 24);
+      document.getElementById("count").textContent = `Showing ${slice.length} of ${filtered.length} matching production GLB assets`;
+      document.getElementById("grid").innerHTML = slice.map(a => {
+        const img = a.previewImage.startsWith("http") ? a.previewImage : "../" + a.previewImage;
+        const badgeCls = a.optimizationStatus === "optimized" ? "badge--ok" : "badge--warn";
+        return `<article class="card">
+          <img src="${img}" alt="${a.modelName}" loading="lazy" decoding="async" onerror="this.src='../assets/3d/thumbnails/placeholders/${a.sourceCategory || 'products'}.svg'" />
+          <div class="card__body">
+            <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+              <span class="badge">${a.category}</span>
+              <span class="badge ${badgeCls}">${a.optimizationStatus}</span>
+              ${a.animationAvailable ? '<span class="badge">animated</span>' : ''}
+            </div>
+            <strong style="font-size:0.94rem;">${a.modelName}</strong>
+            <span style="font-size:0.75rem;color:var(--muted);font-family:var(--mono);">${a.polygonCount.toLocaleString()} tris · ${fmtSize(a.fileSizeBytes)} · ${a.license}</span>
+            <button class="btn btn--dark" style="margin-top:auto;" data-inspect="${a.assetId}">Inspect 3D</button>
+          </div>
+        </article>`;
+      }).join("");
+      document.querySelectorAll("[data-inspect]").forEach(btn => {
+        btn.addEventListener("click", () => openViewer(assets.find(x => x.assetId === btn.dataset.inspect)));
+      });
+      const more = document.getElementById("more");
+      more.hidden = slice.length >= filtered.length;
+    }
+
+    function ensureRenderer() {
+      if (renderer) return;
+      const canvas = document.getElementById("viewer-canvas");
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(canvas.clientWidth || 780, 420, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color("#ece9e1");
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const key = new THREE.DirectionalLight(0xffffff, 1.4);
+      key.position.set(4, 6, 4);
+      scene.add(key);
+      camera = new THREE.PerspectiveCamera(38, (canvas.clientWidth || 780) / 420, 0.01, 200);
+      controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      const loop = () => {
+        animId = requestAnimationFrame(loop);
+        if (mixer) mixer.update(clock.getDelta());
+        controls.update();
+        renderer.render(scene, camera);
+      };
+      loop();
+    }
+
+    async function loadModelPath(relPath) {
+      await MeshoptDecoder.ready;
+      const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      if (currentRoot) {
+        scene.remove(currentRoot);
+        currentRoot = null;
+      }
+      mixer = null;
+      const gltf = await loader.loadAsync("../" + relPath);
+      currentRoot = gltf.scene;
+      scene.add(currentRoot);
+      const box = new THREE.Box3().setFromObject(currentRoot);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      currentRoot.position.sub(center);
+      const maxDim = Math.max(size.x, size.y, size.z, 0.1);
+      camera.position.set(maxDim * 1.4, maxDim * 0.9, maxDim * 1.6);
+      camera.lookAt(0, 0, 0);
+      controls.target.set(0, 0, 0);
+      controls.update();
+      if (gltf.animations && gltf.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(currentRoot);
+        mixer.clipAction(gltf.animations[0]).play();
+      }
+    }
+
+    async function openViewer(asset) {
+      if (!asset) return;
+      document.getElementById("modal-bg").hidden = false;
+      document.getElementById("modal-title").textContent = asset.modelName;
+      const r3f = `<GLBViewer url="/${asset.localGlbPath}" title="${asset.modelName}" attribution="${asset.attributionRequirements}" />`;
+      document.getElementById("modal-actions").innerHTML = [
+        asset.profiles?.lite ? `<button class="btn" data-prof="${asset.profiles.lite.path}">Lite (${fmtSize(asset.profiles.lite.sizeBytes)})</button>` : "",
+        `<button class="btn btn--dark" data-prof="${asset.localGlbPath}">Standard (${fmtSize(asset.fileSizeBytes)})</button>`,
+        asset.profiles?.ultra ? `<button class="btn" data-prof="${asset.profiles.ultra.path}">Ultra (${fmtSize(asset.profiles.ultra.sizeBytes)})</button>` : "",
+        `<button class="btn" id="copy-path">Copy local path</button>`,
+        `<button class="btn" id="copy-r3f">Copy R3F snippet</button>`,
+      ].join("");
+      document.getElementById("modal-meta").innerHTML = [
+        ["Triangles", asset.polygonCount.toLocaleString()],
+        ["Materials / Textures", `${asset.materialCount} / ${asset.textureCount}`],
+        ["Animations", asset.animationAvailable ? asset.animations.join(", ") : "None"],
+        ["License", asset.license],
+        ["Author", asset.originalAuthor],
+        ["Mobile", asset.mobileSuitability],
+      ].map(([k, v]) => `<div class="meta-box"><strong>${k}</strong><br/>${v}</div>`).join("");
+      document.getElementById("copy-path").onclick = () => navigator.clipboard?.writeText(asset.localGlbPath);
+      document.getElementById("copy-r3f").onclick = () => navigator.clipboard?.writeText(r3f);
+      document.querySelectorAll("[data-prof]").forEach(b => b.onclick = () => loadModelPath(b.dataset.prof));
+      ensureRenderer();
+      loadModelPath(asset.localGlbPath).catch(() => {});
+    }
+
+    document.getElementById("close-modal").onclick = () => { document.getElementById("modal-bg").hidden = true; };
+    ["q","cat","max-tris","max-mb","opt-status","anim"].forEach(id => {
+      document.getElementById(id).addEventListener("input", applyFilter);
+      document.getElementById(id).addEventListener("change", applyFilter);
+    });
+    document.getElementById("more").addEventListener("click", () => { page++; render(); });
+    load().catch(err => {
+      document.getElementById("count").textContent = "Serve this repository over HTTP (e.g. npx serve .) to load catalog/assets.json and local GLB files.";
+    });
+  </script>
+</body>
+</html>
