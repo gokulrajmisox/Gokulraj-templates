@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — 10 App Tab Bar Patterns Preview</title>
+  <link rel="stylesheet" href="../components/tab-bar/tab-bar.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ef; color: #141413; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    header, .toolbar, main { max-width: 1120px; margin: 0 auto; padding: 1.2rem; }
+    header { border-bottom: 1px solid rgba(20,20,19,.12); }
+    .eyebrow { font-family: ui-monospace, monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #5c5850; margin: 0 0 .2rem; }
+    h1 { margin: 0 0 .35rem; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: -.03em; }
+    .tabs { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .tabs button { min-height: 44px; padding: 0 .85rem; border-radius: 999px; border: 1px solid rgba(20,20,19,.16); background: #fff; font: inherit; font-size: .8rem; font-weight: 560; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: #141413; color: #f6f4ef; border-color: #141413; }
+    .phone { width: min(375px, 100%); height: 540px; margin: 0 auto; border: 1px solid rgba(20,20,19,.2); border-radius: 28px; overflow: hidden; background: var(--gk-tb-bg); display: flex; flex-direction: column; box-shadow: 0 20px 56px rgba(14,14,13,.12); position: relative; }
+    .phone-body { flex: 1; overflow-y: auto; padding: 1rem; }
+    .mock-card { background: #fff; border: 1px solid rgba(20,20,19,.1); border-radius: 14px; padding: 1rem; margin-bottom: .75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Gokulraj Templates · Module 3 · Touch-First App UI</p>
+    <h1>10 App Tab Bar Patterns — Mobile Preview (375px)</h1>
+    <p style="margin:0;color:#5c5850;">Reuses <code>components/tab-bar/tab-bar.css</code>. <a href="index.html" style="color:inherit;">Back to Arsenal Gallery</a></p>
+  </header>
+  <div class="toolbar"><div class="tabs" id="tabs" role="tablist"></div></div>
+  <main><div class="phone" id="phone"></div></main>
+  <script>
+    const ITEMS = [
+      { id: "home", label: "Home", icon: "⌂" },
+      { id: "explore", label: "Explore", icon: "◎" },
+      { id: "saved", label: "Saved", icon: "♡", badge: 3 },
+      { id: "profile", label: "Profile", icon: "○" }
+    ];
+    const PATTERNS = [
+      ["shrink", "1. ShrinkingTabBar"], ["pill", "2. FloatingPillTabBar"], ["grow", "3. GrowingMenuTabBar"],
+      ["swipe", "4. SwipeTabs"], ["animicon", "5. AnimatedIconTabs"], ["search", "6. BottomSearchBar"],
+      ["push", "7. PushDrawer"], ["hold", "8. HoldForShortcuts"], ["collapse", "9. CollapsingTitle"],
+      ["swipeback", "10. SwipeBackAnywhere"]
+    ];
+    const phone = document.getElementById("phone");
+    const filler = () => Array.from({length: 6}, (_, i) => `<div class="mock-card"><strong>Item ${i+1}</strong><p style="margin:.25rem 0 0;color:#5c5850;font-size:.86rem;">Scroll or tap to feel the app navigation pattern.</p></div>`).join("");
+
+    function render(id) {
+      document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === id)));
+      if (id === "shrink") {
+        phone.innerHTML = `<div class="phone-body" id="sc">${filler()}</div><nav class="gk-tb-scope gk-tb-shrink" data-compact="false">${ITEMS.map((i,idx)=>`<button class="gk-tb-item" ${idx===0?'aria-current="page"':''}><span>${i.icon}</span><span class="gk-tb-label">${i.label}</span>${i.badge?`<span class="gk-tb-badge">${i.badge}</span>`:''}</button>`).join("")}</nav>`;
+        const sc = phone.querySelector("#sc"), bar = phone.querySelector(".gk-tb-shrink");
+        sc.onscroll = () => bar.dataset.compact = String(sc.scrollTop > 40);
+      } else if (id === "pill") {
+        phone.innerHTML = `<div class="phone-body">${filler()}</div><div class="gk-tb-scope gk-tb-pill-wrap" style="position:absolute;left:0;right:0;"><nav class="gk-tb-pill" role="tablist">${ITEMS.slice(0,3).map((i,idx)=>`<button class="gk-tb-item" role="tab" aria-selected="${idx===0}"><span>${i.icon}</span><span>${i.label}</span></button>`).join("")}</nav></div>`;
+        phone.querySelectorAll(".gk-tb-item").forEach(btn => btn.onclick = () => { phone.querySelectorAll(".gk-tb-item").forEach(x=>x.setAttribute("aria-selected","false")); btn.setAttribute("aria-selected","true"); });
+      } else if (id === "grow") {
+        phone.innerHTML = `<div class="phone-body">${filler()}</div><div class="gk-tb-scope gk-tb-grow-wrap" data-open="false" style="position:absolute;left:0;right:0;bottom:.75rem;"><div class="gk-tb-grow-sheet">${["New Note","Upload Photo","Scan Document"].map(x=>`<button class="gk-tb-item" style="width:100%;flex-direction:row;justify-content:flex-start;">${x}</button>`).join("")}</div><nav class="gk-tb-grow-bar">${ITEMS.slice(0,3).map(i=>`<button class="gk-tb-item">${i.label}</button>`).join("")}<button class="gk-tb-item" id="grow-t">More</button></nav></div>`;
+        const w = phone.querySelector(".gk-tb-grow-wrap"), t = phone.querySelector("#grow-t");
+        t.onclick = () => { const v = w.dataset.open !== "true"; w.dataset.open = String(v); t.textContent = v ? "Close" : "More"; };
+      } else if (id === "swipe") {
+        phone.innerHTML = `<div class="gk-tb-scope" style="display:flex;flex-direction:column;height:100%;"><div class="gk-tb-swipe-bar" role="tablist">${ITEMS.slice(0,3).map((i,idx)=>`<button class="gk-tb-swipe-tab" data-i="${idx}" aria-selected="${idx===0}">${i.label}</button>`).join("")}</div><div class="gk-tb-swipe-viewport" style="flex:1;"><div class="gk-tb-swipe-track">${ITEMS.slice(0,3).map(i=>`<div class="gk-tb-swipe-pane"><div class="mock-card"><strong>${i.label} Panel</strong><p style="color:#5c5850;">Swipe sideways or click tabs above.</p></div></div>`).join("")}</div></div></div>`;
+        const track = phone.querySelector(".gk-tb-swipe-track");
+        const go = (n) => { track.style.transform = `translate3d(-${n*100}%,0,0)`; phone.querySelectorAll(".gk-tb-swipe-tab").forEach((b,k)=>b.setAttribute("aria-selected",String(k===n))); };
+        phone.querySelectorAll(".gk-tb-swipe-tab").forEach(b => b.onclick = () => go(Number(b.dataset.i)));
+      } else if (id === "animicon") {
+        phone.innerHTML = `<div class="phone-body">${filler()}</div><nav class="gk-tb-scope gk-tb-icon-bar">${ITEMS.map((i,idx)=>`<button class="gk-tb-item" ${idx===0?'aria-current="page"':''}><span class="gk-tb-icon-glyph">${i.icon}</span><span>${i.label}</span></button>`).join("")}</nav>`;
+        phone.querySelectorAll(".gk-tb-item").forEach(btn => btn.onclick = () => {
+          phone.querySelectorAll(".gk-tb-item").forEach(x=>{x.dataset.pulse="false"; x.removeAttribute("aria-current");});
+          requestAnimationFrame(()=>{ btn.dataset.pulse="true"; btn.setAttribute("aria-current","page"); });
+        });
+      } else if (id === "search") {
+        phone.innerHTML = `<div class="phone-body">${filler()}</div><form class="gk-tb-scope gk-tb-search-wrap" onsubmit="return false"><div class="gk-tb-search-field"><span>⌕</span><input type="search" placeholder="Search near thumb..." /></div></form>`;
+      } else if (id === "push") {
+        phone.innerHTML = `<div class="gk-tb-scope gk-tb-pd-root" data-open="false" style="height:100%;"><nav class="gk-tb-pd-drawer"><strong>Workspace</strong>${ITEMS.map(i=>`<button>${i.label}</button>`).join("")}</nav><div class="gk-tb-pd-screen" style="display:flex;flex-direction:column;height:100%;"><div style="padding:.4rem .6rem;border-bottom:1px solid var(--gk-tb-border);"><button class="gk-tb-item" id="pd-t">Menu</button></div><div class="phone-body">${filler()}</div></div></div>`;
+        const r = phone.querySelector(".gk-tb-pd-root"), t = phone.querySelector("#pd-t");
+        t.onclick = () => { const v = r.dataset.open !== "true"; r.dataset.open = String(v); t.textContent = v ? "Close" : "Menu"; };
+      } else if (id === "hold") {
+        phone.innerHTML = `<div class="phone-body"><div class="mock-card"><strong>Long-press (420ms) or right-click any tab below.</strong></div></div><nav class="gk-tb-scope gk-tb-hold-bar">${ITEMS.map(i=>`<button class="gk-tb-item" data-l="${i.label}"><span>${i.icon}</span><span>${i.label}</span></button>`).join("")}</nav>`;
+        const bar = phone.querySelector(".gk-tb-hold-bar");
+        const showPop = (lbl) => {
+          bar.querySelector(".gk-tb-shortcut-pop")?.remove();
+          const pop = document.createElement("div"); pop.className = "gk-tb-shortcut-pop";
+          pop.innerHTML = [`Open ${lbl}`, `Pin ${lbl}`, "Dismiss"].map(x=>`<button>${x}</button>`).join("");
+          pop.querySelectorAll("button").forEach(b => b.onclick = () => pop.remove());
+          bar.appendChild(pop);
+        };
+        bar.querySelectorAll(".gk-tb-item").forEach(btn => {
+          let tm; btn.onpointerdown = () => { tm = setTimeout(()=>showPop(btn.dataset.l), 420); };
+          btn.onpointerup = btn.onpointerleave = () => clearTimeout(tm);
+          btn.oncontextmenu = (e) => { e.preventDefault(); showPop(btn.dataset.l); };
+        });
+      } else if (id === "collapse") {
+        phone.innerHTML = `<div class="phone-body" style="padding:0;" id="ct-sc"><header class="gk-tb-scope gk-tb-ct-header" data-collapsed="false"><h1 class="gk-tb-ct-title">Collections</h1></header><div style="padding:1rem;">${filler()}</div></div>`;
+        const sc = phone.querySelector("#ct-sc"), h = phone.querySelector(".gk-tb-ct-header");
+        sc.onscroll = () => h.dataset.collapsed = String(sc.scrollTop > 40);
+      } else if (id === "swipeback") {
+        phone.innerHTML = `<div class="gk-tb-scope gk-tb-sb-root" style="height:100%;"><span class="gk-tb-sb-indicator">← Back</span><div class="gk-tb-sb-surface" id="sbs" style="height:100%;padding:1rem;"><button class="gk-tb-item" id="sb-b">← Back</button><div class="mock-card" style="margin-top:.75rem;"><strong>Drag right anywhere</strong><p style="color:#5c5850;" id="sb-msg">Swipe right ≥88px to trigger back navigation.</p></div></div></div>`;
+        const s = phone.querySelector("#sbs"), msg = phone.querySelector("#sb-msg");
+        let sx = null;
+        s.onpointerdown = e => { sx = e.clientX; s.dataset.dragging = "true"; };
+        s.onpointermove = e => { if (sx===null) return; const dx = Math.max(0, Math.min(180, e.clientX - sx)); s.style.setProperty("--gk-drag-x", dx + "px"); };
+        s.onpointerup = e => { if (sx!==null && e.clientX - sx >= 88) msg.textContent = "Back triggered!"; sx = null; s.dataset.dragging = "false"; s.style.setProperty("--gk-drag-x", "0px"); };
+        phone.querySelector("#sb-b").onclick = () => msg.textContent = "Back triggered via button!";
+      }
+    }
+
+    const tabs = document.getElementById("tabs");
+    PATTERNS.forEach(([id, label]) => {
+      const b = document.createElement("button"); b.type = "button"; b.role = "tab"; b.dataset.id = id; b.textContent = label;
+      b.onclick = () => render(id); tabs.appendChild(b);
+    });
+    render("shrink");
+  </script>
+</body>
+</html>

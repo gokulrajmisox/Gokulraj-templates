@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E-commerce Conversion Patterns — Gokulraj Templates</title>
+  <link rel="stylesheet" href="../components/ecommerce/ecommerce.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f6f4ef;
+      color: #18191c;
+      line-height: 1.5;
+    }
+    .pv-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 5rem;
+    }
+    .pv-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .pv-top h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .pv-back {
+      color: #2f3b36;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(47,59,54,0.35);
+    }
+    .pv-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+    .pv-tab {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(24,25,28,0.14);
+      background: #fff;
+      color: #18191c;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color 160ms var(--gk-ease-move), color 160ms var(--gk-ease-move);
+    }
+    .pv-tab[aria-selected="true"] {
+      background: #18191c;
+      color: #f6f4ef;
+      border-color: #18191c;
+    }
+    .pv-panel { display: none; }
+    .pv-panel.is-active { display: block; }
+    .pv-card {
+      background: #fff;
+      border: 1px solid rgba(24,25,28,0.12);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+    .pv-note {
+      margin: 0 0 1rem;
+      font-size: 0.9rem;
+      color: #585c66;
+      max-width: 65ch;
+    }
+    .pv-mock-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 480px) {
+      .pv-wrap { padding: 1rem 0.9rem 5.5rem; }
+      .pv-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pv-wrap gk-ec-scope">
+    <div class="pv-top">
+      <div>
+        <h1>E-commerce Conversion Patterns</h1>
+        <p class="pv-note" style="margin:0.25rem 0 0">12 original, themeable storefront patterns built for clarity and perceived value.</p>
+      </div>
+      <a class="pv-back" href="index.html">Back to gallery</a>
+    </div>
+
+    <div class="pv-tabs" role="tablist" aria-label="E-commerce patterns">
+      <button class="pv-tab" role="tab" aria-selected="true" data-tab="pdp">PremiumProductPage</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="sticky">StickyActionBar</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="opb">OnePrimaryButton</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="price">TotalPriceUpfront</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="live">LivePreview</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="search">ForgivingSearch</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="icons">LabeledIcons</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="inline">InlineValidation</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="address">AddressAutocomplete</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="defaults">SmartDefaults</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="recent">RecentlyViewed</button>
+      <button class="pv-tab" role="tab" aria-selected="false" data-tab="size">SizeAdvisor</button>
+    </div>
+
+    <!-- 12. PremiumProductPage -->
+    <section class="pv-panel is-active" id="panel-pdp" role="tabpanel">
+      <article class="gk-ec-pdp">
+        <div class="gk-ec-pdp-main">
+          <div class="gk-ec-pdp-media">
+            <div class="pv-mock-img" id="pdp-visual" style="background:#2f3b36; max-width:340px;">Linen Overshirt</div>
+          </div>
+          <div class="gk-ec-pdp-details">
+            <div>
+              <p class="gk-ec-pdp-brand">ATELIER 09</p>
+              <h2 class="gk-ec-pdp-title">The Everyday Overshirt</h2>
+              <p class="gk-ec-helper" style="margin:0.35rem 0 0">Relaxed cut in washed European linen.</p>
+            </div>
+            <p class="gk-ec-pdp-price" id="pdp-price">₹2,499</p>
+            <div>
+              <span class="gk-ec-label">Color: <span id="pdp-color-name" style="font-weight:400;color:#585c66">Forest</span></span>
+              <div class="gk-ec-swatches" role="group" aria-label="Color options">
+                <button class="gk-ec-swatch" type="button" data-color="#2f3b36" data-name="Forest" aria-label="Forest" aria-pressed="true" style="background:#2f3b36"></button>
+                <button class="gk-ec-swatch" type="button" data-color="#4a3f35" data-name="Walnut" aria-label="Walnut" aria-pressed="false" style="background:#4a3f35"></button>
+                <button class="gk-ec-swatch" type="button" data-color="#262930" data-name="Charcoal" aria-label="Charcoal" aria-pressed="false" style="background:#262930"></button>
+              </div>
+            </div>
+            <div>
+              <span class="gk-ec-label">Size</span>
+              <div class="gk-ec-pdp-sizes" role="group" aria-label="Size options" style="margin-top:0.4rem">
+                <button type="button" class="gk-ec-size-btn" aria-pressed="false">S</button>
+                <button type="button" class="gk-ec-size-btn" aria-pressed="true">M</button>
+                <button type="button" class="gk-ec-size-btn" aria-pressed="false">L</button>
+                <button type="button" class="gk-ec-size-btn" aria-pressed="false">XL</button>
+              </div>
+            </div>
+            <div class="gk-ec-opb">
+              <button type="button" class="gk-ec-btn-primary" id="pdp-add">Add to bag</button>
+              <p class="gk-ec-opb-note">Estimated dispatch within 2 business days.</p>
+            </div>
+            <section class="gk-ec-price-box" aria-label="Order price summary">
+              <ul class="gk-ec-price-rows">
+                <li class="gk-ec-price-row"><span>Subtotal</span><span>₹2,499</span></li>
+                <li class="gk-ec-price-row"><span>Estimated shipping</span><span>Free</span></li>
+              </ul>
+              <div class="gk-ec-price-total"><span>Total</span><span class="gk-ec-nums">₹2,499</span></div>
+              <p class="gk-ec-price-note">Total shown upfront before checkout.</p>
+            </section>
+          </div>
+        </div>
+        <dl class="gk-ec-pdp-specs" style="margin:0">
+          <div class="gk-ec-spec-row"><dt>Fabric</dt><dd>100% European linen</dd></div>
+          <div class="gk-ec-spec-row"><dt>Weight</dt><dd>185 gsm</dd></div>
+          <div class="gk-ec-spec-row"><dt>Origin</dt><dd>Tailored in Bengaluru</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- 1. StickyActionBar -->
+    <section class="pv-panel" id="panel-sticky" role="tabpanel">
+      <div class="pv-card">
+        <p class="pv-note">Price and primary action stay reachable at the bottom of the viewport while scrolling.</p>
+        <div style="height:220px; border-radius:10px; background:#f2f1ed; display:grid; place-items:center; color:#585c66; padding:1rem; text-align:center;">
+          Product story and editorial details sit cleanly above the sticky bar.
+        </div>
+        <div class="gk-ec-sticky" style="position:relative; margin-top:1rem; border-radius:12px; border:1px solid var(--gk-ec-border);">
+          <div class="gk-ec-sticky-info">
+            <span class="gk-ec-sticky-title">The Everyday Overshirt</span>
+            <span class="gk-ec-sticky-price gk-ec-nums">₹2,499 <span class="gk-ec-sticky-note">· Free shipping</span></span>
+          </div>
+          <button type="button" class="gk-ec-btn-primary" id="sticky-cta">Add to bag</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OnePrimaryButton -->
+    <section class="pv-panel" id="panel-opb" role="tabpanel">
+      <div class="pv-card">
+        <p class="pv-note">One dominant action per view. Clicking locks the button while working, then pulses with a drawn checkmark.</p>
+        <div class="gk-ec-opb">
+          <button type="button" class="gk-ec-btn-primary" id="opb-demo">Complete order</button>
+          <a href="#panel-opb" class="gk-ec-btn-secondary">Save for later</a>
+          <p class="gk-ec-opb-note">Free returns within 30 days.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TotalPriceUpfront -->
+    <section class="pv-panel" id="panel-price" role="tabpanel">
+      <div class="pv-card" style="max-width:440px">
+        <p class="pv-note">Every fee, tax, and shipping estimate appears before checkout with right-aligned tabular numerals.</p>
+        <section class="gk-ec-price-box" aria-label="Order price summary">
+          <ul class="gk-ec-price-rows">
+            <li class="gk-ec-price-row"><span>Subtotal</span><span>₹2,499</span></li>
+            <li class="gk-ec-price-row"><span>Estimated shipping</span><span>₹120</span></li>
+            <li class="gk-ec-price-row"><span>Estimated tax</span><span>₹314</span></li>
+            <li class="gk-ec-price-row is-discount"><span>First-order credit</span><span>-₹250</span></li>
+          </ul>
+          <div class="gk-ec-price-total"><span>Total</span><span class="gk-ec-nums">₹2,683</span></div>
+          <p class="gk-ec-price-note">Includes estimated delivery and applicable taxes.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 4. LivePreview -->
+    <section class="pv-panel" id="panel-live" role="tabpanel">
+      <div class="pv-card">
+        <div class="gk-ec-preview">
+          <div class="gk-ec-preview-stage">
+            <div class="gk-ec-preview-garment" id="lp-garment" style="background:#2f3b36">Forest</div>
+            <span class="gk-ec-preview-monogram" id="lp-mono" hidden></span>
+          </div>
+          <div class="gk-ec-pdp-details">
+            <div>
+              <p class="gk-ec-pdp-title" style="font-size:1.35rem">Structured Canvas Tote</p>
+              <p class="gk-ec-pdp-price gk-ec-nums" id="lp-price" style="margin-top:0.25rem">₹1,899</p>
+            </div>
+            <div>
+              <span class="gk-ec-label">Finish: <span id="lp-color-label" style="font-weight:400;color:#585c66">Forest</span></span>
+              <div class="gk-ec-swatches" role="group" aria-label="Choose finish">
+                <button type="button" class="gk-ec-swatch" data-lp-color="#2f3b36" data-lp-name="Forest" data-lp-delta="0" aria-label="Forest" aria-pressed="true" style="background:#2f3b36"></button>
+                <button type="button" class="gk-ec-swatch" data-lp-color="#7c5c45" data-lp-name="Saddle" data-lp-delta="200" aria-label="Saddle" aria-pressed="false" style="background:#7c5c45"></button>
+                <button type="button" class="gk-ec-swatch" data-lp-color="#1f2329" data-lp-name="Ink" data-lp-delta="0" aria-label="Ink" aria-pressed="false" style="background:#1f2329"></button>
+              </div>
+            </div>
+            <div class="gk-ec-field">
+              <label for="lp-mono-input" class="gk-ec-label">Optional monogram</label>
+              <input id="lp-mono-input" type="text" class="gk-ec-input" maxlength="3" placeholder="Up to 3 letters" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ForgivingSearch -->
+    <section class="pv-panel" id="panel-search" role="tabpanel">
+      <div class="pv-card" style="max-width:520px">
+        <p class="pv-note">Try typing a typo like <strong>blazr</strong>, a synonym like <strong>jeans</strong>, or nonsense like <strong>zzzz</strong> — it never dead-ends.</p>
+        <div class="gk-ec-search">
+          <div class="gk-ec-field">
+            <label for="fs-input" class="gk-ec-label">Search store</label>
+            <input id="fs-input" type="search" class="gk-ec-input" placeholder="Search pieces, fabrics, or colors" />
+          </div>
+          <div class="gk-ec-search-panel">
+            <div class="gk-ec-search-didyoumean" id="fs-hint" hidden></div>
+            <ul class="gk-ec-search-list" id="fs-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LabeledIcons -->
+    <section class="pv-panel" id="panel-icons" role="tabpanel">
+      <div class="pv-card">
+        <p class="pv-note">Every commerce icon pairs with a clear text label. Tap Save to see the blur + scale icon crossfade.</p>
+        <div class="gk-ec-labeled-icons" role="group" aria-label="Product actions">
+          <button type="button" class="gk-ec-li-btn" id="li-save" aria-pressed="false">
+            <span class="gk-ec-icon-swap" aria-hidden="true">
+              <span class="is-visible" id="li-heart-off">♡</span>
+              <span class="is-hidden" id="li-heart-on">♥</span>
+            </span>
+            <span>Save</span>
+          </button>
+          <button type="button" class="gk-ec-li-btn">
+            <span aria-hidden="true">↗</span>
+            <span>Share</span>
+          </button>
+          <button type="button" class="gk-ec-li-btn">
+            <span aria-hidden="true">⊞</span>
+            <span>Bag</span>
+            <span class="gk-ec-li-badge">2</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. InlineValidation -->
+    <section class="pv-panel" id="panel-inline" role="tabpanel">
+      <div class="pv-card" style="max-width:440px">
+        <p class="pv-note">Validates on blur. Once an error appears, typing clears it immediately as you fix the input.</p>
+        <form id="iv-form" style="display:flex; flex-direction:column; gap:1rem">
+          <div class="gk-ec-field">
+            <label for="iv-email" class="gk-ec-label">Email address *</label>
+            <input id="iv-email" type="email" class="gk-ec-input" placeholder="you@example.com" />
+            <span class="gk-ec-helper" id="iv-msg">We will send your order confirmation here.</span>
+          </div>
+          <button type="submit" class="gk-ec-btn-primary" style="align-self:flex-start">Continue</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 8. AddressAutocomplete -->
+    <section class="pv-panel" id="panel-address" role="tabpanel">
+      <div class="pv-card" style="max-width:540px">
+        <div class="gk-ec-address">
+          <div class="gk-ec-field">
+            <label for="aa-line1" class="gk-ec-label">Street address</label>
+            <input id="aa-line1" type="text" class="gk-ec-input" placeholder="Type Indiranagar or Koramangala" />
+            <ul class="gk-ec-address-suggestions" id="aa-list"></ul>
+          </div>
+          <button type="button" class="gk-ec-btn-secondary" id="aa-toggle" style="align-self:flex-start">Enter address manually</button>
+          <div class="gk-ec-address-grid" id="aa-grid" hidden>
+            <div class="gk-ec-field"><label for="aa-city" class="gk-ec-label">City</label><input id="aa-city" class="gk-ec-input" /></div>
+            <div class="gk-ec-field"><label for="aa-zip" class="gk-ec-label">Postal code</label><input id="aa-zip" class="gk-ec-input gk-ec-nums" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SmartDefaults -->
+    <section class="pv-panel" id="panel-defaults" role="tabpanel">
+      <div class="pv-card" style="max-width:480px">
+        <section class="gk-ec-defaults">
+          <div class="gk-ec-defaults-head">
+            <h3>Saved delivery preferences</h3>
+            <button type="button" class="gk-ec-btn-secondary" id="sd-reset" hidden style="min-height:36px;padding:0.3rem 0.7rem;font-size:0.8rem">Restore saved defaults</button>
+          </div>
+          <div class="gk-ec-defaults-list">
+            <div class="gk-ec-field">
+              <label for="sd-name" class="gk-ec-label">Recipient name</label>
+              <input id="sd-name" class="gk-ec-input" value="Asha Nair" data-default="Asha Nair" />
+              <span class="gk-ec-helper">Prefilled from your last order</span>
+            </div>
+            <div class="gk-ec-field">
+              <label for="sd-city" class="gk-ec-label">Delivery city</label>
+              <input id="sd-city" class="gk-ec-input" value="Bengaluru" data-default="Bengaluru" />
+              <span class="gk-ec-helper">Prefilled from your saved address</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 10. RecentlyViewed (Closure ~32% peek) -->
+    <section class="pv-panel" id="panel-recent" role="tabpanel">
+      <div class="pv-card">
+        <p class="pv-note">Notice ~32% of the next card peeking on the right edge (Closure law) so horizontal scrolling reads naturally.</p>
+        <div class="gk-ec-rv-head"><h3>Recently viewed</h3></div>
+        <div class="gk-ec-rv-track" role="list">
+          <article class="gk-ec-rv-card" role="listitem"><div class="gk-ec-rv-thumb" style="background:#2f3b36;color:#fff">Blazer</div><span class="gk-ec-rv-title">The Everyday Blazer</span><span class="gk-ec-rv-price">₹2,499</span></article>
+          <article class="gk-ec-rv-card" role="listitem"><div class="gk-ec-rv-thumb" style="background:#4a5568;color:#fff">Denim</div><span class="gk-ec-rv-title">Wide-Leg Denim</span><span class="gk-ec-rv-price">₹1,799</span></article>
+          <article class="gk-ec-rv-card" role="listitem"><div class="gk-ec-rv-thumb" style="background:#6b5b4f;color:#fff">Shirt</div><span class="gk-ec-rv-title">Cloud Nine Shirt</span><span class="gk-ec-rv-price">₹1,299</span></article>
+          <article class="gk-ec-rv-card" role="listitem"><div class="gk-ec-rv-thumb" style="background:#1e2229;color:#fff">Slip</div><span class="gk-ec-rv-title">Midnight Slip Dress</span><span class="gk-ec-rv-price">₹1,899</span></article>
+          <article class="gk-ec-rv-card" role="listitem"><div class="gk-ec-rv-thumb" style="background:#3f4d45;color:#fff">Tee</div><span class="gk-ec-rv-title">Oversized Cotton Tee</span><span class="gk-ec-rv-price">₹799</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. SizeAdvisor -->
+    <section class="pv-panel" id="panel-size" role="tabpanel">
+      <div class="pv-card" style="max-width:560px">
+        <section class="gk-ec-advisor">
+          <div class="gk-ec-advisor-grid">
+            <div class="gk-ec-field"><label for="sa-h" class="gk-ec-label">Height (cm)</label><input id="sa-h" type="number" class="gk-ec-input gk-ec-nums" value="172" min="140" max="215" /></div>
+            <div class="gk-ec-field"><label for="sa-w" class="gk-ec-label">Weight (kg)</label><input id="sa-w" type="number" class="gk-ec-input gk-ec-nums" value="68" min="35" max="140" /></div>
+            <div class="gk-ec-field"><label for="sa-s" class="gk-ec-label">Proportions</label><select id="sa-s" class="gk-ec-select"><option value="straight">Straight</option><option value="balanced" selected>Balanced</option><option value="broad">Broad shoulders</option><option value="curvy">Curvy</option></select></div>
+            <div class="gk-ec-field"><label for="sa-f" class="gk-ec-label">Preferred fit</label><select id="sa-f" class="gk-ec-select"><option value="tailored">Tailored</option><option value="regular" selected>Regular</option><option value="relaxed">Relaxed</option></select></div>
+          </div>
+          <div class="gk-ec-advisor-result" aria-live="polite">
+            <div><span class="gk-ec-helper">Recommended size</span><div class="gk-ec-advisor-size" id="sa-out">M</div></div>
+            <span class="gk-ec-advisor-match" id="sa-match">96% fit match</span>
+          </div>
+          <p class="gk-ec-advisor-privacy">Privacy: your measurements stay on this device only and are never sent to any server.</p>
+          <details>
+            <summary class="gk-ec-label" style="cursor:pointer">View size chart</summary>
+            <div style="overflow-x:auto;margin-top:0.5rem">
+              <table class="gk-ec-size-chart">
+                <thead><tr><th>Size</th><th class="is-num">Height (cm)</th><th class="is-num">Weight (kg)</th><th class="is-num">Chest (cm)</th></tr></thead>
+                <tbody>
+                  <tr><td>S</td><td class="is-num">160–172</td><td class="is-num">52–64</td><td class="is-num">86–92</td></tr>
+                  <tr><td>M</td><td class="is-num">167–180</td><td class="is-num">63–76</td><td class="is-num">92–99</td></tr>
+                  <tr><td>L</td><td class="is-num">174–187</td><td class="is-num">75–89</td><td class="is-num">99–106</td></tr>
+                  <tr><td>XL</td><td class="is-num">180–195</td><td class="is-num">87–105</td><td class="is-num">106–114</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tabs
+    const tabs = document.querySelectorAll('.pv-tab');
+    const panels = document.querySelectorAll('.pv-panel');
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.tab;
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === btn)));
+        panels.forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + key));
+      });
+    });
+
+    // Pulse confirm helper
+    function bindConfirm(id, label, doneLabel) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', () => {
+        if (el.disabled) return;
+        el.disabled = true;
+        el.textContent = 'Working…';
+        setTimeout(() => {
+          el.disabled = false;
+          el.classList.add('is-ok', 'gk-ec-confirmed');
+          el.innerHTML = '<svg class="gk-ec-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>' + doneLabel + '</span>';
+          setTimeout(() => {
+            el.classList.remove('is-ok', 'gk-ec-confirmed');
+            el.textContent = label;
+          }, 1600);
+        }, 380);
+      });
+    }
+    bindConfirm('pdp-add', 'Add to bag', 'Added to bag');
+    bindConfirm('sticky-cta', 'Add to bag', 'Added');
+    bindConfirm('opb-demo', 'Complete order', 'Order confirmed');
+
+    // PDP swatches & sizes
+    document.querySelectorAll('#panel-pdp .gk-ec-swatch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('#panel-pdp .gk-ec-swatch').forEach((s) => s.setAttribute('aria-pressed', 'false'));
+        sw.setAttribute('aria-pressed', 'true');
+        document.getElementById('pdp-visual').style.background = sw.dataset.color;
+        document.getElementById('pdp-color-name').textContent = sw.dataset.name;
+      });
+    });
+    document.querySelectorAll('#panel-pdp .gk-ec-size-btn').forEach((sb) => {
+      sb.addEventListener('click', () => {
+        document.querySelectorAll('#panel-pdp .gk-ec-size-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        sb.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    // LivePreview
+    document.querySelectorAll('[data-lp-color]').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('[data-lp-color]').forEach((s) => s.setAttribute('aria-pressed', 'false'));
+        sw.setAttribute('aria-pressed', 'true');
+        document.getElementById('lp-garment').style.background = sw.dataset.lpColor;
+        document.getElementById('lp-garment').textContent = sw.dataset.lpName;
+        document.getElementById('lp-color-label').textContent = sw.dataset.lpName;
+        const total = 1899 + Number(sw.dataset.lpDelta || 0);
+        document.getElementById('lp-price').textContent = '₹' + total.toLocaleString('en-IN');
+      });
+    });
+    document.getElementById('lp-mono-input').addEventListener('input', (e) => {
+      const val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+      e.target.value = val;
+      const mono = document.getElementById('lp-mono');
+      mono.textContent = val;
+      mono.hidden = !val;
+    });
+
+    // ForgivingSearch
+    const catalog = [
+      { title: 'The Everyday Blazer', cat: 'Outerwear', price: 2499, kw: ['coat', 'jacket'] },
+      { title: 'Wide-Leg Denim', cat: 'Bottoms', price: 1799, kw: ['jeans', 'pants'] },
+      { title: 'Cloud Nine Shirt', cat: 'Shirts', price: 1299, kw: ['button', 'linen'] },
+      { title: 'Midnight Slip Dress', cat: 'Dresses', price: 1899, kw: ['evening', 'party'] },
+      { title: 'Oversized Cotton Tee', cat: 'Essentials', price: 799, kw: ['tshirt', 'tee'] },
+    ];
+    function lev(a, b) {
+      const r = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        let p = i;
+        for (let j = 1; j <= b.length; j++) {
+          const v = a[i - 1] === b[j - 1] ? r[j - 1] : Math.min(r[j - 1], r[j], p) + 1;
+          r[j - 1] = p; p = v;
+        }
+        r[b.length] = p;
+      }
+      return r[b.length];
+    }
+    function renderSearch(qRaw) {
+      const q = qRaw.trim().toLowerCase();
+      const hint = document.getElementById('fs-hint');
+      const list = document.getElementById('fs-list');
+      let matches = catalog;
+      let msg = '';
+      if (q) {
+        const direct = catalog.filter((i) => (i.title + ' ' + i.cat + ' ' + i.kw.join(' ')).toLowerCase().includes(q));
+        if (direct.length) { matches = direct; }
+        else {
+          let best = '', bd = 99;
+          catalog.forEach((i) => i.title.toLowerCase().split(/\s+/).forEach((w) => {
+            if (w.length >= 4) { const d = lev(q, w); if (d < bd) { bd = d; best = w; } }
+          }));
+          if (bd <= 2) {
+            matches = catalog.filter((i) => i.title.toLowerCase().includes(best));
+            msg = 'Did you mean <button type="button" id="fs-fix">' + best + '</button>?';
+          } else {
+            matches = catalog.slice(0, 3);
+            msg = 'No exact match for "' + qRaw + '". Showing popular picks:';
+          }
+        }
+      }
+      hint.innerHTML = msg;
+      hint.hidden = !msg;
+      const fix = document.getElementById('fs-fix');
+      if (fix) fix.addEventListener('click', () => { document.getElementById('fs-input').value = fix.textContent; renderSearch(fix.textContent); });
+      list.innerHTML = matches.map((m) => '<li><button type="button" class="gk-ec-search-item"><span>' + m.title + '<span class="gk-ec-search-meta">' + m.cat + '</span></span><span class="gk-ec-nums">₹' + m.price.toLocaleString('en-IN') + '</span></button></li>').join('');
+    }
+    document.getElementById('fs-input').addEventListener('input', (e) => renderSearch(e.target.value));
+    renderSearch('');
+
+    // LabeledIcons crossfade
+    const saveBtn = document.getElementById('li-save');
+    saveBtn.addEventListener('click', () => {
+      const next = saveBtn.getAttribute('aria-pressed') !== 'true';
+      saveBtn.setAttribute('aria-pressed', String(next));
+      document.getElementById('li-heart-off').className = next ? 'is-hidden' : 'is-visible';
+      document.getElementById('li-heart-on').className = next ? 'is-visible' : 'is-hidden';
+      saveBtn.querySelectorAll('span')[3].textContent = next ? 'Saved' : 'Save';
+    });
+
+    // InlineValidation (blur first, then re-check on type after error)
+    const ivEmail = document.getElementById('iv-email');
+    const ivMsg = document.getElementById('iv-msg');
+    let ivHasErrored = false;
+    function checkEmail() {
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ivEmail.value.trim());
+      if (!ok) {
+        ivHasErrored = true;
+        ivEmail.setAttribute('aria-invalid', 'true');
+        ivMsg.className = 'gk-ec-error';
+        ivMsg.textContent = 'Enter a valid email address (for example name@domain.com).';
+      } else {
+        ivEmail.removeAttribute('aria-invalid');
+        ivMsg.className = 'gk-ec-helper';
+        ivMsg.textContent = 'Looks good.';
+      }
+      return ok;
+    }
+    ivEmail.addEventListener('blur', checkEmail);
+    ivEmail.addEventListener('input', () => { if (ivHasErrored) checkEmail(); });
+    document.getElementById('iv-form').addEventListener('submit', (e) => { e.preventDefault(); checkEmail(); });
+
+    // AddressAutocomplete
+    const addrs = [
+      { line1: '14, 100 Feet Road, Indiranagar', city: 'Bengaluru', zip: '560038' },
+      { line1: '82, 5th Block, Koramangala', city: 'Bengaluru', zip: '560095' },
+    ];
+    const aaList = document.getElementById('aa-list');
+    function renderAddr(q) {
+      const hits = addrs.filter((a) => (a.line1 + ' ' + a.city).toLowerCase().includes(q.toLowerCase()));
+      aaList.innerHTML = hits.map((a, idx) => '<li><button type="button" data-idx="' + idx + '">' + a.line1 + ', ' + a.city + ' ' + a.zip + '</button></li>').join('');
+      aaList.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+        const chosen = hits[Number(b.dataset.idx)];
+        document.getElementById('aa-line1').value = chosen.line1;
+        document.getElementById('aa-city').value = chosen.city;
+        document.getElementById('aa-zip').value = chosen.zip;
+        document.getElementById('aa-grid').hidden = false;
+        aaList.innerHTML = '';
+      }));
+    }
+    document.getElementById('aa-line1').addEventListener('input', (e) => renderAddr(e.target.value));
+    document.getElementById('aa-toggle').addEventListener('click', () => {
+      const grid = document.getElementById('aa-grid');
+      grid.hidden = !grid.hidden;
+    });
+    renderAddr('');
+
+    // SmartDefaults
+    const sdInputs = [document.getElementById('sd-name'), document.getElementById('sd-city')];
+    const sdReset = document.getElementById('sd-reset');
+    sdInputs.forEach((inp) => inp.addEventListener('input', () => {
+      sdReset.hidden = sdInputs.every((i) => i.value === i.dataset.default);
+    }));
+    sdReset.addEventListener('click', () => {
+      sdInputs.forEach((i) => { i.value = i.dataset.default; });
+      sdReset.hidden = true;
+    });
+
+    // SizeAdvisor (local-only)
+    const saChart = [
+      { size: 'XS', h: 158, w: 47 },
+      { size: 'S', h: 166, w: 58 },
+      { size: 'M', h: 173, w: 69 },
+      { size: 'L', h: 180, w: 82 },
+      { size: 'XL', h: 187, w: 96 },
+    ];
+    function updateSize() {
+      const h = Number(document.getElementById('sa-h').value) || 172;
+      const w = Number(document.getElementById('sa-w').value) || 68;
+      const shape = document.getElementById('sa-s').value;
+      const fit = document.getElementById('sa-f').value;
+      const adjW = w + (shape === 'broad' || shape === 'curvy' ? 2.5 : 0) + (fit === 'relaxed' ? 4.5 : fit === 'tailored' ? -3 : 0);
+      let best = saChart[0], bd = 99;
+      saChart.forEach((c) => {
+        const d = (Math.abs(h - c.h) / 14) * 0.35 + (Math.abs(adjW - c.w) / 12) * 0.65;
+        if (d < bd) { bd = d; best = c; }
+      });
+      document.getElementById('sa-out').textContent = best.size;
+      document.getElementById('sa-match').textContent = Math.round(Math.max(68, Math.min(98, 98 - bd * 22))) + '% fit match';
+    }
+    ['sa-h', 'sa-w', 'sa-s', 'sa-f'].forEach((id) => document.getElementById(id).addEventListener('input', updateSize));
+  </script>
+</body>
+</html>

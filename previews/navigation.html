@@ -271,7 +271,8 @@
       { id: "topdrawer", name: "4. TopDrawerNav", desc: "Drawer slides down from the top edge while the page behind darkens with a backdrop." },
       { id: "pageswitcher", name: "5. PageSwitcherNav", desc: "Current page scales down and sibling pages appear beside it as visual preview cards." },
       { id: "expandingbar", name: "6. ExpandingBarNav", desc: "Apple-style sticky bar: scroll inside the stage to watch title + CTA glide via FLIP." },
-      { id: "bottomfloat", name: "7. BottomFloatingNav", desc: "Floating bottom pill bar morphs into the close button while the menu grows upward." }
+      { id: "bottomfloat", name: "7. BottomFloatingNav", desc: "Floating bottom pill bar morphs into the close button while the menu grows upward." },
+      { id: "smartheader", name: "8. SmartHeader", desc: "Default e-commerce header: hides on scroll down, returns immediately (240ms < 500ms) on scroll up." }
     ];
 
     let activePattern = "fullscreen";
@@ -665,6 +666,47 @@
         btn.onclick = () => setOpen(wrap.dataset.open !== "true");
         stage.querySelectorAll(".gk-bfn-link").forEach(a => a.onclick = (e) => { e.preventDefault(); setOpen(false); log("Navigated to " + a.getAttribute("href")); });
         wireMenuA11y(menu, () => wrap.dataset.open === "true", () => setOpen(false), btn);
+      }
+
+      if (id === "smartheader") {
+        stage.innerHTML = `
+          <div class="stage-scroll" id="sh-scroll">
+            <header class="gk-nav-scope gk-sh" data-hidden="false" data-elevated="false">
+              <div class="gk-sh-inner">
+                <a href="#overview" class="gk-nav-logo">Store</a>
+                <nav aria-label="Primary navigation" class="gk-sh-links-wrap"><ul class="gk-sh-links">
+                  ${LINKS.map(l => `<li><a href="${l.href}" class="gk-sh-link">${l.label}</a></li>`).join("")}
+                </ul></nav>
+                <div class="gk-sh-actions">
+                  <a href="#contact" class="gk-nav-btn gk-nav-btn--primary">Bag (2)</a>
+                  <button type="button" class="gk-nav-hamburger gk-sh-mobile-btn" aria-expanded="false" aria-controls="sh-mobile" aria-label="Open menu">
+                    <span class="gk-nav-hamburger__line"></span><span class="gk-nav-hamburger__line"></span>
+                  </button>
+                </div>
+              </div>
+              <div id="sh-mobile" class="gk-sh-mobile-menu" hidden>
+                <ul class="gk-mn-mobile-list">${LINKS.map(l => `<li><a href="${l.href}" class="gk-mn-mobile-link">${l.label}</a></li>`).join("")}</ul>
+              </div>
+            </header>
+            ${demoContent()}
+          </div>`;
+        const sc = stage.querySelector("#sh-scroll");
+        const hdr = stage.querySelector(".gk-sh");
+        const mBtn = stage.querySelector(".gk-sh-mobile-btn");
+        const mobile = stage.querySelector("#sh-mobile");
+        let lastY = 0;
+        sc.addEventListener("scroll", () => {
+          const y = sc.scrollTop;
+          hdr.dataset.elevated = String(y > 12);
+          if (y <= 80 || !mobile.hidden) { hdr.dataset.hidden = "false"; lastY = y; return; }
+          if (Math.abs(y - lastY) < 8) return;
+          const down = y > lastY;
+          hdr.dataset.hidden = String(down);
+          lastY = y;
+          log(down ? "SmartHeader tucked (scroll down)" : "SmartHeader returned <240ms (scroll up)");
+        }, { passive: true });
+        mBtn.onclick = () => { const v = mobile.hidden; mobile.hidden = !v; mBtn.setAttribute("aria-expanded", String(v)); hdr.dataset.hidden = "false"; };
+        wireMenuA11y(mobile, () => !mobile.hidden, () => { mobile.hidden = true; mBtn.setAttribute("aria-expanded", "false"); }, mBtn);
       }
     }
 

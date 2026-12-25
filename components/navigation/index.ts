@@ -19,6 +19,9 @@ export type { ExpandingBarNavProps } from "./ExpandingBarNav";
 export { BottomFloatingNav } from "./BottomFloatingNav";
 export type { BottomFloatingNavProps } from "./BottomFloatingNav";
 
+export { SmartHeader } from "./SmartHeader";
+export type { SmartHeaderProps } from "./SmartHeader";
+
 export type { BaseNavProps, NavCta, NavLink, NavPagePreview } from "./types";
 export {
   useBodyScrollLock,

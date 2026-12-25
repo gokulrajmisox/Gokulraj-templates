@@ -1,0 +1,171 @@
+/**
+ * Gokulraj Templates — 10 Touch-First App Tab Bar Patterns
+ * >=44px tap targets, env(safe-area-inset-*), tactile squash-on-tap,
+ * themeable CSS variables, and prefers-reduced-motion compliance.
+ * Original MIT implementation. Zero runtime dependencies.
+ */
+
+:root {
+  --gk-tb-bg: #f6f4ef;
+  --gk-tb-surface: #ffffff;
+  --gk-tb-muted-bg: #ece9e1;
+  --gk-tb-fg: #141413;
+  --gk-tb-fg-inv: #f6f4ef;
+  --gk-tb-muted: #5c5850;
+  --gk-tb-border: rgba(20, 20, 19, 0.14);
+  --gk-tb-shadow: 0 14px 36px rgba(14, 14, 13, 0.14);
+  /* Module 8D Easing System (per-part, never one global curve) */
+  --gk-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --gk-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --gk-ease-move: cubic-bezier(0.45, 0, 0.55, 1);
+  --gk-ease-linear: linear;
+  --gk-tb-ease: var(--gk-ease-enter);
+}
+
+.gk-tb-scope {
+  font-family: inherit;
+  color: var(--gk-tb-fg);
+  box-sizing: border-box;
+}
+.gk-tb-scope *, .gk-tb-scope *::before, .gk-tb-scope *::after { box-sizing: border-box; }
+.gk-tb-scope button:focus-visible, .gk-tb-scope a:focus-visible, .gk-tb-scope input:focus-visible {
+  outline: 2px solid var(--gk-tb-fg);
+  outline-offset: 2px;
+}
+
+.gk-tb-item {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--gk-tb-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 560;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease, background-color 180ms ease, transform 140ms var(--gk-tb-ease);
+}
+.gk-tb-item:active { transform: scale(0.92); }
+.gk-tb-item[aria-selected="true"], .gk-tb-item[aria-current="page"] { color: var(--gk-tb-fg); }
+.gk-tb-badge {
+  position: absolute; top: 6px; right: 10px;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px; background: var(--gk-tb-fg); color: var(--gk-tb-fg-inv);
+  font-size: 0.62rem; font-weight: 700; display: grid; place-items: center;
+}
+
+/* 1. ShrinkingTabBar */
+.gk-tb-shrink {
+  position: sticky; bottom: 0; width: 100%;
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
+  background: var(--gk-tb-surface); border-top: 1px solid var(--gk-tb-border);
+  transition: padding 260ms var(--gk-tb-ease);
+}
+.gk-tb-shrink[data-compact="true"] { padding: 0.2rem 0.5rem calc(0.2rem + env(safe-area-inset-bottom)); }
+.gk-tb-shrink .gk-tb-label { transition: opacity 200ms ease, transform 220ms var(--gk-tb-ease), max-height 220ms ease; max-height: 18px; overflow: hidden; }
+.gk-tb-shrink[data-compact="true"] .gk-tb-label { opacity: 0; transform: scale(0.8); max-height: 0; }
+
+/* 2. FloatingPillTabBar */
+.gk-tb-pill-wrap {
+  position: sticky; bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex; justify-content: center; padding: 0 0.75rem; pointer-events: none;
+}
+.gk-tb-pill {
+  pointer-events: auto; position: relative;
+  display: flex; align-items: center; gap: 0.25rem;
+  padding: 0.3rem; border-radius: 999px;
+  background: var(--gk-tb-fg); color: var(--gk-tb-fg-inv);
+  box-shadow: var(--gk-tb-shadow); max-width: 100%;
+}
+.gk-tb-pill .gk-tb-item { color: rgba(246, 244, 239, 0.7); border-radius: 999px; min-height: 44px; flex-direction: row; gap: 0.4rem; padding: 0 0.9rem; font-size: 0.8rem; }
+.gk-tb-pill .gk-tb-item[aria-selected="true"] { background: var(--gk-tb-fg-inv); color: var(--gk-tb-fg); }
+
+/* 3. GrowingMenuTabBar */
+.gk-tb-grow-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: min(400px, calc(100% - 1rem)); margin: 0 auto; }
+.gk-tb-grow-sheet {
+  width: 100%; padding: 0.6rem; border-radius: 20px;
+  background: var(--gk-tb-surface); border: 1px solid var(--gk-tb-border); box-shadow: var(--gk-tb-shadow);
+  transform-origin: bottom center; transform: translate3d(0, 12px, 0) scale(0.94); opacity: 0; pointer-events: none; visibility: hidden;
+  transition: transform 300ms var(--gk-tb-ease), opacity 200ms ease, visibility 300ms;
+}
+.gk-tb-grow-wrap[data-open="true"] .gk-tb-grow-sheet { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; visibility: visible; }
+.gk-tb-grow-bar {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 0.3rem 0.5rem; border-radius: 999px; background: var(--gk-tb-fg); color: var(--gk-tb-fg-inv); box-shadow: var(--gk-tb-shadow);
+}
+.gk-tb-grow-bar .gk-tb-item { color: rgba(246, 244, 239, 0.78); }
+
+/* 4. SwipeTabs */
+.gk-tb-swipe-bar { display: flex; border-bottom: 1px solid var(--gk-tb-border); background: var(--gk-tb-surface); overflow-x: auto; }
+.gk-tb-swipe-tab { flex: 1; min-width: 80px; min-height: 46px; border: 0; background: transparent; font: inherit; font-size: 0.86rem; font-weight: 560; color: var(--gk-tb-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: color 180ms ease, border-color 220ms var(--gk-tb-ease); }
+.gk-tb-swipe-tab[aria-selected="true"] { color: var(--gk-tb-fg); border-bottom-color: var(--gk-tb-fg); }
+.gk-tb-swipe-viewport { overflow: hidden; touch-action: pan-y; }
+.gk-tb-swipe-track { display: flex; width: 100%; transition: transform 340ms var(--gk-tb-ease); will-change: transform; }
+.gk-tb-swipe-pane { flex: 0 0 100%; min-width: 100%; padding: 1rem; }
+
+/* 5. AnimatedIconTabs */
+.gk-tb-icon-bar { display: flex; justify-content: space-around; padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); background: var(--gk-tb-surface); border-top: 1px solid var(--gk-tb-border); }
+.gk-tb-icon-glyph { display: inline-flex; transition: transform 280ms var(--gk-tb-ease); }
+.gk-tb-item[data-pulse="true"] .gk-tb-icon-glyph { animation: gk-tb-pop 340ms var(--gk-tb-ease); }
+@keyframes gk-tb-pop { 0% { transform: scale(1); } 40% { transform: scale(0.82) translateY(2px); } 75% { transform: scale(1.16) translateY(-3px); } 100% { transform: scale(1); } }
+
+/* 6. BottomSearchBar */
+.gk-tb-search-wrap { position: sticky; bottom: 0; width: 100%; padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom)); background: var(--gk-tb-surface); border-top: 1px solid var(--gk-tb-border); display: flex; gap: 0.5rem; align-items: center; }
+.gk-tb-search-field { flex: 1; display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem; border-radius: 999px; background: var(--gk-tb-muted-bg); }
+.gk-tb-search-field input { flex: 1; border: 0; background: transparent; font: inherit; font-size: 0.92rem; color: var(--gk-tb-fg); min-width: 0; }
+.gk-tb-search-field input:focus-visible { outline: none; }
+.gk-tb-search-wrap button { min-height: 44px; min-width: 44px; padding: 0 0.8rem; border: 0; border-radius: 999px; background: transparent; color: var(--gk-tb-fg); font: inherit; font-size: 0.84rem; font-weight: 560; cursor: pointer; }
+
+/* 7. PushDrawer */
+.gk-tb-pd-root { position: relative; overflow: hidden; min-height: 360px; background: var(--gk-tb-fg); }
+.gk-tb-pd-drawer { position: absolute; top: 0; left: 0; bottom: 0; width: min(260px, 78%); padding: 1.25rem; color: var(--gk-tb-fg-inv); display: flex; flex-direction: column; gap: 0.35rem; z-index: 1; }
+.gk-tb-pd-drawer a, .gk-tb-pd-drawer button { min-height: 44px; display: flex; align-items: center; padding: 0 0.75rem; border: 0; border-radius: 10px; background: transparent; color: inherit; text-decoration: none; font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+.gk-tb-pd-drawer a:hover, .gk-tb-pd-drawer button:hover { background: rgba(255,255,255,.12); }
+.gk-tb-pd-screen { position: relative; z-index: 2; min-height: 100%; background: var(--gk-tb-bg); transition: transform 360ms var(--gk-tb-ease), border-radius 360ms var(--gk-tb-ease); box-shadow: var(--gk-tb-shadow); }
+.gk-tb-pd-root[data-open="true"] .gk-tb-pd-screen { transform: translate3d(min(248px, 74%), 0, 0) scale(0.92); border-radius: 18px; overflow: hidden; }
+
+/* 8. HoldForShortcuts */
+.gk-tb-hold-bar { position: relative; display: flex; justify-content: space-around; padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom)); background: var(--gk-tb-surface); border-top: 1px solid var(--gk-tb-border); }
+.gk-tb-shortcut-pop { position: absolute; bottom: calc(100% + 0.5rem); left: 50%; transform: translate3d(-50%, 0, 0); min-width: 200px; padding: 0.4rem; border-radius: 14px; background: var(--gk-tb-fg); color: var(--gk-tb-fg-inv); box-shadow: var(--gk-tb-shadow); z-index: 20; }
+.gk-tb-shortcut-pop button { width: 100%; min-height: 44px; padding: 0 0.8rem; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+.gk-tb-shortcut-pop button:hover { background: rgba(255,255,255,.14); }
+
+/* 9. CollapsingTitle */
+.gk-tb-ct-header { position: sticky; top: 0; z-index: 10; background: var(--gk-tb-bg); border-bottom: 1px solid transparent; padding: 1.15rem 1.25rem 0.65rem; transition: padding 220ms var(--gk-tb-ease), background-color 220ms ease, border-color 220ms ease; }
+.gk-tb-ct-header[data-collapsed="true"] { padding: 0.5rem 1.25rem; background: var(--gk-tb-surface); border-bottom-color: var(--gk-tb-border); }
+.gk-tb-ct-title { margin: 0; font-size: clamp(1.65rem, 5vw, 2.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; transform-origin: left center; transition: transform 240ms var(--gk-tb-ease); }
+.gk-tb-ct-header[data-collapsed="true"] .gk-tb-ct-title { transform: scale(0.62); }
+
+/* 10. SwipeBackAnywhere */
+.gk-tb-sb-root { position: relative; touch-action: pan-y; overflow: hidden; min-height: 260px; background: var(--gk-tb-muted-bg); }
+.gk-tb-sb-surface { position: relative; min-height: 100%; background: var(--gk-tb-bg); transform: translate3d(var(--gk-drag-x, 0px), 0, 0); transition: transform 260ms var(--gk-tb-ease); }
+.gk-tb-sb-surface[data-dragging="true"] { transition: none; }
+.gk-tb-sb-indicator { position: absolute; left: 0.75rem; top: 50%; transform: translate3d(0, -50%, 0); font-size: 0.85rem; font-weight: 600; color: var(--gk-tb-muted); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-tb-scope *, .gk-tb-scope *::before, .gk-tb-scope *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .gk-tb-item:active { transform: none !important; }
+}
+
+/* Module 12 Micro-interaction Polish utilities */
+@keyframes gk-m12-pulse { 0% { transform: scale(1); } 45% { transform: scale(1.035); } 100% { transform: scale(1); } }
+.gk-pulse-confirm { animation: gk-m12-pulse 300ms var(--gk-ease-enter); }
+.gk-mask-reveal { clip-path: inset(0 0 100% 0); transition: clip-path 420ms var(--gk-ease-enter); }
+.gk-mask-reveal.is-revealed { clip-path: inset(0 0 0 0); }
+.gk-icon-xfade { transition: opacity 180ms var(--gk-ease-move), transform 180ms var(--gk-ease-move), filter 180ms var(--gk-ease-move); }
+.gk-icon-xfade.is-hidden { opacity: 0; transform: scale(0.75); filter: blur(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .gk-pulse-confirm { animation: none; }
+  .gk-mask-reveal { clip-path: none; transition: none; }
+  .gk-icon-xfade { transition: none; filter: none; }
+}

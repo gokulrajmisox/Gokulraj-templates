@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — 5 Showcase Animations Preview</title>
+  <link rel="stylesheet" href="../components/showcase/showcase.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ef; color: #141413; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    header, .toolbar, main { max-width: 1120px; margin: 0 auto; padding: 1.25rem; }
+    header { border-bottom: 1px solid rgba(20,20,19,.12); }
+    .eyebrow { font-family: ui-monospace, monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #5c5850; margin: 0 0 .2rem; }
+    h1 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.03em; }
+    .tabs { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .tabs button { min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid rgba(20,20,19,.16); background: #fff; font: inherit; font-size: .84rem; font-weight: 560; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: #141413; color: #f6f4ef; border-color: #141413; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Gokulraj Templates · Module 5 · Zero Dependencies</p>
+    <h1>5 Showcase Animations — Live Interactive Preview</h1>
+    <p style="margin:0;color:#5c5850;">Reuses <code>components/showcase/showcase.css</code>. DPR capped at 1.5, off-screen paused. <a href="index.html" style="color:inherit;">Back to Arsenal Gallery</a></p>
+  </header>
+  <div class="toolbar"><div class="tabs" id="tabs" role="tablist"></div></div>
+  <main id="stage" class="gk-sc-scope"></main>
+  <script>
+    const CARDS = ["Atelier 01","Monolith","Glasshouse","Botanica","Kinetic","Solstice"];
+    const COLORS = ["#2e2925","#3e4a44","#564138","#2c3a4c","#493b47","#2b2b28"];
+    const PATTERNS = [
+      ["fcg","1. FloatingCardGallery"], ["ripple","2. UnderwaterRepel"], ["binder","3. PortfolioBinder"],
+      ["wall","4. ProjectWall3D"], ["cluster","5. CardCluster3D"]
+    ];
+    const stage = document.getElementById("stage");
+
+    function render(id) {
+      document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === id)));
+      if (id === "fcg") {
+        stage.innerHTML = `<div class="gk-sc-fcg-viewport"><div class="gk-sc-fcg-stage">${CARDS.map((t,i)=>`<div class="gk-sc-fcg-card" style="background:${COLORS[i]};color:#fff;"><span>${t}</span></div>`).join("")}</div></div>
+          <label class="gk-sc-fcg-controls"><span>Scroll phase</span><input id="fcg-r" type="range" min="0" max="100" value="42" style="flex:1;min-height:44px;"/><span id="fcg-v">42%</span></label>`;
+        const els = [...stage.querySelectorAll(".gk-sc-fcg-card")];
+        const update = (p) => {
+          document.getElementById("fcg-v").textContent = Math.round(p*100) + "%";
+          els.forEach((el,i) => {
+            const seed = i * 2.39996, sx = Math.cos(seed)*260, sy = Math.sin(seed*1.3)*140, sz = -80+(i%3)*40;
+            const ang = (i/els.length)*Math.PI*2 + p*Math.PI*1.1, rx = Math.sin(ang)*220, ry = Math.cos(ang*2)*22, rz = Math.cos(ang)*180;
+            const col = (i%3)-1, row = Math.floor(i/3)-0.5, wx = col*170, wy = row*190;
+            let x,y,z,rotY,rotX=0;
+            if (p < .55) { const e = 1 - Math.pow(1 - p/.55, 3); x=sx+(rx-sx)*e; y=sy+(ry-sy)*e; z=sz+(rz-sz)*e; rotY=(ang*180/Math.PI)*e*.65; }
+            else { const e = 1 - Math.pow(1 - (p-.55)/.45, 3); x=rx+(wx-rx)*e; y=ry+(wy-ry)*e; z=rz*(1-e); rotY=-12*e; rotX=10*e; }
+            el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg)`;
+          });
+        };
+        document.getElementById("fcg-r").oninput = e => update(e.target.value/100);
+        update(0.42);
+      } else if (id === "ripple") {
+        stage.innerHTML = `<div class="gk-sc-ur-wrap" id="ur"><div class="gk-sc-ur-content"><h2 style="margin-top:0;">Move cursor across this surface</h2><p style="color:#5c5850;max-width:52ch;">Concentric Canvas 2D ripples decay smoothly at 60fps with DPR capped at 1.5 and static fallback under reduced motion.</p></div><canvas class="gk-sc-ur-canvas" id="ur-c"></canvas></div>`;
+        const w = document.getElementById("ur"), c = document.getElementById("ur-c"), ctx = c.getContext("2d");
+        const dpr = Math.min(devicePixelRatio || 1, 1.5), r = w.getBoundingClientRect();
+        c.width = r.width*dpr; c.height = r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+        let rips = [], raf = 0;
+        const draw = () => {
+          raf = 0; ctx.clearRect(0,0,r.width,r.height);
+          rips = rips.filter(x => { x.r+=2.6; x.a*=.94; if(x.a<.02) return false; ctx.beginPath(); ctx.arc(x.x,x.y,x.r,0,Math.PI*2); ctx.strokeStyle=`rgba(20,20,19,${x.a*.22})`; ctx.lineWidth=1.6; ctx.stroke(); return true; });
+          if (rips.length) raf = requestAnimationFrame(draw);
+        };
+        w.onpointermove = e => { const b = w.getBoundingClientRect(); rips.push({x:e.clientX-b.left,y:e.clientY-b.top,r:6,a:.9}); if (!raf) raf = requestAnimationFrame(draw); };
+      } else if (id === "binder") {
+        stage.innerHTML = `<div class="gk-sc-pb-wrap"><div class="gk-sc-pb-book" id="pb" data-open="false">
+          <div class="gk-sc-pb-cover"><span style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7;">Case Binder</span><h2 style="margin:0;">Selected Archive</h2><button id="pb-open" style="min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer;align-self:flex-start;">Open Binder →</button></div>
+          <div class="gk-sc-pb-page"><div><small id="pb-num" style="font-family:monospace;color:#5c5850;">Case 01</small><h3 id="pb-title" style="margin:.35rem 0;">${CARDS[0]}</h3><p style="color:#5c5850;margin:0;">Click numbered side tabs to jump between case studies.</p></div><button id="pb-close" style="min-height:44px;padding:0 .9rem;border-radius:999px;border:1px solid rgba(20,20,19,.16);background:#f6f4ef;cursor:pointer;align-self:flex-start;">Close Cover</button></div>
+          <div class="gk-sc-pb-tabs">${CARDS.slice(0,4).map((t,i)=>`<button class="gk-sc-pb-tab" data-i="${i}" aria-selected="${i===0}">0${i+1}</button>`).join("")}</div>
+        </div></div>`;
+        const pb = document.getElementById("pb");
+        document.getElementById("pb-open").onclick = () => pb.dataset.open = "true";
+        document.getElementById("pb-close").onclick = () => pb.dataset.open = "false";
+        stage.querySelectorAll(".gk-sc-pb-tab").forEach(b => b.onclick = () => {
+          const i = Number(b.dataset.i); pb.dataset.open = "true";
+          document.getElementById("pb-num").textContent = "Case 0" + (i+1);
+          document.getElementById("pb-title").textContent = CARDS[i];
+          stage.querySelectorAll(".gk-sc-pb-tab").forEach((x,k)=>x.setAttribute("aria-selected",String(k===i)));
+        });
+      } else if (id === "wall") {
+        stage.innerHTML = `<div class="gk-sc-pw-wrap" id="pw"><div class="gk-sc-pw-plane" id="pwp" style="transform:rotateX(52deg);">${CARDS.map((t,i)=>`<a href="#" class="gk-sc-pw-tile" style="background:${COLORS[i]};"><span>${t}</span></a>`).join("")}</div></div>`;
+        const pw = document.getElementById("pw"), pwp = document.getElementById("pwp");
+        let tx=0,ty=0,cx=0,cy=0,raf=0;
+        const tick = () => { cx+=(tx-cx)*.08; cy+=(ty-cy)*.08; pwp.style.transform=`rotateX(${(52-cy*12).toFixed(2)}deg) rotateZ(${(cx*-6).toFixed(2)}deg) translate3d(${(cx*-42).toFixed(1)}px,${(cy*-28).toFixed(1)}px,0)`; raf = (Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002) ? requestAnimationFrame(tick) : 0; };
+        pw.onpointermove = e => { const r = pw.getBoundingClientRect(); tx=((e.clientX-r.left)/r.width)*2-1; ty=((e.clientY-r.top)/r.height)*2-1; if(!raf) raf=requestAnimationFrame(tick); };
+      } else if (id === "cluster") {
+        stage.innerHTML = `<div class="gk-sc-cc-wrap" id="cc"><div class="gk-sc-cc-cluster" id="ccc">${CARDS.slice(0,5).map((t,i)=>`<div class="gk-sc-cc-card" style="transform:rotateY(${i*72}deg) translateZ(150px);"><small style="font-family:monospace;color:#5c5850;">0${i+1}</small><strong>${t}</strong></div>`).join("")}</div></div>`;
+        const cc = document.getElementById("cc"), ccc = document.getElementById("ccc");
+        let rx=0, ry=0, rot=0;
+        cc.onpointermove = e => { const r = cc.getBoundingClientRect(); rx=((e.clientX-r.left)/r.width)*2-1; ry=((e.clientY-r.top)/r.height)*2-1; };
+        const loop = () => { if (!document.getElementById("ccc")) return; rot+=0.2; ccc.style.transform=`rotateX(${(-6+ry*14).toFixed(2)}deg) rotateY(${(rot+rx*28).toFixed(2)}deg)`; requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+      }
+    }
+
+    const tabs = document.getElementById("tabs");
+    PATTERNS.forEach(([id, label]) => {
+      const b = document.createElement("button"); b.type="button"; b.role="tab"; b.dataset.id=id; b.textContent=label;
+      b.onclick = () => render(id); tabs.appendChild(b);
+    });
+    render("fcg");
+  </script>
+</body>
+</html>
