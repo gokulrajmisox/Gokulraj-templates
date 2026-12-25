@@ -1,0 +1,112 @@
+# Mandatory Rules: Direct Template Use, 3D GLB + Animations, Every-Section Transitions & Hero Composition
+
+These rules exist to stop AI agents from **merely referencing** a template and rebuilding a generic flat page from scratch.
+
+---
+
+## 1. USE THE TEMPLATE DIRECTLY — Do NOT "Refer To It" and Rebuild From Scratch
+
+- **Wrong:** Reading a template name, then writing a brand-new generic HTML/React page with safe rectangular boxes.
+- **Right:** Pick the exact matching template from `registry/templates-index.json`, **open and reuse its actual source files, layout, CSS, motion timelines, and components**, and **swap in the user's real business content, branding, copy, pricing, navigation, and images**.
+- Do NOT rewrite the layout, spacing rhythm, typography hierarchy, or animation choreography from scratch. Only replace the user's business info and adapt colors/media to match their real assets.
+
+---
+
+## 2. Default Every Website to a Real 3D GLB + Its Animations
+
+- **Every website should include a real, domain-relevant `.glb` / `.gltf` 3D model AND its animations** (embedded glTF clips and/or scroll-driven transforms, rotation, camera movement) unless the user explicitly asks for 2D-only or the device is in `prefers-reduced-motion` / WebGL fallback mode.
+- **Pick ONE matching model** from `catalog/assets.json` or `assets/3d/catalog/index.json` using `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra` — never download the whole warehouse, and never leave a selected `.glb` sitting unused in `public/models/`.
+- Drive its motion with GSAP `ScrollTrigger` + `useFrame` / `useAnimations` (reversible forwards & backwards). Always keep a static poster fallback for `prefers-reduced-motion` and non-WebGL devices.
+
+---
+
+## 3. Section Transitions Between EVERY Section
+
+- **No abrupt stacked boxes.** Every transition from one section to the next MUST have an intentional, scroll-linked, reversible transition:
+  1. **Animated Edges** (clip-path curve/diagonal/wave edge morphing on scroll)
+  2. **Fullscreen Takeover** (pinned panel expanding cleanly to cover the viewport, then releasing)
+  3. **Seamless Blend** (continuous palette/lighting/surface cross-fade derived from adjacent sections)
+  4. **Typography Zoom** (display headline scaling/tracking smoothly through the handoff)
+  5. **Expanding Panel** (media or card frame widening from inset to full-bleed on scroll)
+  6. **Push-Back Effect** (outgoing section subtly scaling/darkening back as incoming section glides over)
+  7. **Shared Elements** (persistent image, 3D model, or accent shape morphing seamlessly across sections)
+- Reference implementation patterns: [`frontend-craft-director/references/section-transition-direction.md`](https://github.com/gokulrajmisox/frontend-craft-director/blob/main/references/section-transition-direction.md).
+- Keep normal browser scrolling functional — no scroll hijacking, no broken reverse scroll, and no hidden content trapped behind animations.
+
+---
+
+## 4. MANDATORY Hero Page Composition (5 Non-Negotiable Rules)
+
+Every editorial, brand, product, portfolio, or boutique hero **MUST** implement all five rules:
+
+| # | Mandatory Hero Rule | Implementation Standard |
+|---|---|---|
+| **1** | **Make the photo MUCH bigger** | Hero visual dominates the viewport (`min-height: 90svh–100svh`, full-bleed or commanding 70–100% width canvas) — NEVER a tiny cramped side thumbnail. |
+| **2** | **Make the title BIGGER and heavy serif** | Monumental display headline (`clamp(4rem, 13vw, 13rem)`, heavy serif weight `700–900`, tight tracking `-0.03em` to `-0.04em`, tight leading `0.85–0.95`). |
+| **3** | **Reuse the colour from the photo** | Extract the hero's dominant warm/cool darks, midtones, paper highlights, and petal/product accent directly from the actual hero photograph — NO unrelated generic palette. |
+| **4** | **Tuck the title BEHIND the subject** | 3-layer overlap stack: **Layer 1** full-bleed background plate → **Layer 2** monumental heavy serif title (`z-index: 2`) → **Layer 3** foreground masked/cutout subject (`z-index: 3`, `pointer-events: none`) overlapping the letterforms cleanly. |
+| **5** | **Put a halftone texture of the photo** | Apply a crisp, subtle tonal halftone dot pattern derived from the photograph's luminance/color (CSS `radial-gradient` screen/multiply mask or canvas/SVG halftone pass at restrained opacity) for tactile print-editorial depth without obscuring copy legibility. |
+
+### Reference 3-Layer Hero + Halftone CSS Pattern
+
+```css
+.hero-stage {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--photo-bg); /* sampled from hero photo */
+}
+
+/* Layer 1: Full-bleed hero photograph */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Halftone texture pass derived from photo tone */
+.hero-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--photo-shadow) 1.05px, transparent 1.25px);
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+
+/* Layer 2: Monumental heavy serif title TUCKED BEHIND subject */
+.hero-title {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  font-family: "Playfair Display", "Fraunces", Georgia, serif;
+  font-weight: 800; /* heavy serif */
+  font-size: clamp(4.2rem, 14vw, 13.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--photo-ink); /* sampled from hero photo */
+  text-align: center;
+  user-select: none;
+}
+
+/* Layer 3: Foreground subject cutout overlapping the title */
+.hero-subject {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 4;
+  pointer-events: none;
+  /* Use transparent PNG/WebP subject cutout OR clip-path/mask-image matching the subject silhouette */
+}
+```
+
+> **Note:** On mobile (`< 640px`), scale the title (`clamp(3.25rem, 18vw, 6rem)`) and keep the subject framing centered with zero horizontal overflow and readable contrast for CTAs and nav.

@@ -18,4 +18,13 @@ Use this skill when adapting any template from Gokulraj Templates into a product
   - Provide keyboard navigation and non-WebGL static fallbacks for 3D heroes.
 - **Responsive layout:** Verify desktop, tablet, and mobile viewports before finalizing.
 
-See [`../../references/anti-ai-slop.md`](../../references/anti-ai-slop.md) for detailed rules.
+## Mandatory Direct Template & Hero Rules
+
+- **Use the template directly:** Open the matched template's real layout, CSS, motion, and components and swap in the user's actual business info — do NOT merely refer to it and rebuild a generic flat page.
+- **Hero photo MUCH bigger:** Full-bleed or viewport-dominant visual (`90svh–100svh`), never a cramped side thumbnail.
+- **Hero title BIGGER & heavy serif:** Monumental display scale (`clamp(4rem, 13vw, 13rem)`), heavy serif weight (`700–900`), tight tracking/leading.
+- **Colour from the photo:** Derive background, ink, shadows, and accent tokens directly from the actual hero photograph.
+- **Tuck title BEHIND the subject:** 3-layer stack (background plate → heavy serif headline → foreground masked/cutout subject).
+- **Halftone of the photo:** Add a subtle tonal halftone texture derived from the photograph's luminance/color for editorial print depth.
+
+See [`../../documentation/mandatory-template-hero-3d-rules.md`](../../documentation/mandatory-template-hero-3d-rules.md) and [`../../references/anti-ai-slop.md`](../../references/anti-ai-slop.md) for detailed rules.
