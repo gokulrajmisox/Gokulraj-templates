@@ -1,6 +1,6 @@
 ---
 name: gokulraj-templates
-description: Frontend design intelligence library, Interactive UI Component Arsenal (76 components), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 275 reusable templates (including 20 individually indexed full-page 3D worlds from dioramas-main). Enforces direct template reuse, cinematic scroll-driven 3D storytelling (no OrbitControls/spinning viewers), zero technical leakage (Rule #0D), transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
+description: Frontend design intelligence library, Interactive UI Component Arsenal (124 components across Modules 1–10 & 12), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 275 reusable templates (including 20 individually indexed full-page 3D worlds from dioramas-main). Enforces direct template reuse, cinematic scroll-driven 3D storytelling (no OrbitControls/spinning viewers), zero technical leakage (Rule #0D), transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
 ---
 
 # Gokulraj Templates — Frontend Design, Component Arsenal & 3D Asset Ecosystem
