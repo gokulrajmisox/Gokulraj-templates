@@ -268,7 +268,7 @@ function detectStack(pkgJson, exts, hasShaders, has3DModels) {
     stack.add("Spline");
     threeDLibs.add("spline");
   }
-  if (hasDep(/^cannon|^@react-three\/rapier|^matter-js$/)) {
+  if (hasDep(/^cannon|^@react-three\/rapier|^@dimforge\/rapier|^matter-js$/)) {
     threeDLibs.add("physics");
   }
   if (hasShaders) {

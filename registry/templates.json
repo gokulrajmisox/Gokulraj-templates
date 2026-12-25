@@ -4224,6 +4224,56 @@
     "previewPath": null
   },
   {
+    "id": "dioramas-main",
+    "name": "dioramas-main",
+    "sourceGroup": "01-awwwards-clones",
+    "path": "01-awwwards-clones/dioramas-main",
+    "category": "3d-experiences",
+    "secondaryCategories": [],
+    "reusableType": "3d-showcase",
+    "description": "A framework for cinematic, interactive 3D websites with AI-generated assets (Nano Banana 2 + Meshy 7.1 on fal).",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GSAP",
+      "Lenis"
+    ],
+    "animationLibs": [
+      "gsap",
+      "lenis"
+    ],
+    "threeDLibs": [
+      "three",
+      "postprocessing",
+      "physics",
+      "3d-assets"
+    ],
+    "hasPackageJson": true,
+    "entryFiles": [
+      "index.html"
+    ],
+    "fileCount": 381,
+    "codeFileCount": 167,
+    "sizeBytes": 348740847,
+    "assetCounts": {
+      "images": 83,
+      "gifs": 0,
+      "videos": 0,
+      "models-3d": 91,
+      "textures": 0,
+      "hdr-environments": 0,
+      "fonts": 0,
+      "svgs-icons": 0,
+      "shaders": 0
+    },
+    "assetCount": 174,
+    "license": "MIT",
+    "licenseFile": "01-awwwards-clones/dioramas-main/LICENSE",
+    "licenseStatus": "permissive",
+    "hasPreview": false,
+    "previewPath": null
+  },
+  {
     "id": "drill-webgi-3d",
     "name": "drill-webgi-3d",
     "sourceGroup": "05-hidden-gems",
@@ -6349,6 +6399,7 @@
     "animationLibs": [],
     "threeDLibs": [
       "three",
+      "physics",
       "glsl",
       "3d-assets"
     ],

@@ -1273,6 +1273,21 @@
     "desc": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-"
   },
   {
+    "id": "dioramas-main",
+    "cat": "3d-experiences",
+    "type": "3d-showcase",
+    "stack": [
+      "Vite",
+      "Three.js",
+      "GSAP",
+      "Lenis"
+    ],
+    "assets3d": 91,
+    "lic": "MIT",
+    "path": "01-awwwards-clones/dioramas-main",
+    "desc": "A framework for cinematic, interactive 3D websites with AI-generated assets (Nano Banana 2"
+  },
+  {
     "id": "drill-webgi-3d",
     "cat": "experimental-websites",
     "type": "3d-showcase",

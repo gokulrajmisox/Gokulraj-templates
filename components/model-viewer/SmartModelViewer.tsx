@@ -1,14 +1,20 @@
 "use client";
 
 /**
- * Gokulraj Templates — Single-Instance 3D Model Viewer
+ * Gokulraj Templates — Internal Asset QC / Configurator 3D Model Viewer
+ *
+ * SCOPE WARNING:
+ *   This OrbitControls viewer is STRICTLY for internal catalog QC (`AssetVaultBrowser`)
+ *   or genuine user-requested 3D product configurators. Do NOT use OrbitControls or a
+ *   spinning turntable as the default 3D experience on customer-facing brand/marketing sites —
+ *   use scroll-driven cinematic camera journeys (`ScrollCameraRig`) instead.
  *
  * Uses Three.js + React Three Fiber + @react-three/drei.
  * Enforces frontend-craft-director 3D quality rules:
- *   - ONE WebGL canvas at a time (never mount 1,000 WebGL scenes simultaneously)
+ *   - ONE WebGL canvas at a time (never mount multiple WebGL scenes simultaneously)
  *   - Lazy mounting via ErrorBoundary + Suspense + static poster fallback
  *   - ACESFilmic tone mapping + calibrated PBR studio lighting (zero blown bloom)
- *   - Respects prefers-reduced-motion (disables auto-rotation)
+ *   - Defaults `autoRotate` to false (no pointless spinning) and respects prefers-reduced-motion
  *   - Explicit GPU disposal on unmount
  *
  * Required dependencies:
@@ -84,7 +90,7 @@ export function SmartModelViewer({
   posterUrl,
   title = "3D model preview",
   wireframe = false,
-  autoRotate = true,
+  autoRotate = false,
   height = 380,
   attribution,
   onError,

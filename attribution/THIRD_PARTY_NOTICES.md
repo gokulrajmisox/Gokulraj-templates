@@ -15,6 +15,7 @@ Gokulraj Templates strictly distinguishes between **original MIT code**, **adapt
 | `components/asset-browser/AssetVaultBrowser.tsx` | Original Gokulraj implementation | MIT | Freely reusable and redistributable |
 | `components/image-fallback/engine.ts` | Original Gokulraj implementation | MIT | Freely reusable and redistributable |
 | `components/smart-image/SmartImage.tsx` | Original Gokulraj implementation | MIT | Freely reusable and redistributable |
+| `01-awwwards-clones/dioramas-main/` | Third-party snapshot (Blendi — Twenty Worlds cinematic 3D framework) | MIT | Retain MIT copyright notice (`Copyright (c) 2026 Blendi`) when reusing |
 | `06-saas-modern/react-bits-animated/` | Third-party snapshot (David Haz) | **MIT + Commons Clause v1.0** | Use in apps/websites/products; do **NOT** sell, sublicense, or redistribute components as a standalone bundle or ported pack |
 | `06-saas-modern/animate-ui-motion/` | Third-party snapshot (Elliot Sutton) | **MIT + Commons Clause** | Use in apps/websites/products; do **NOT** sell or redistribute components standalone in original form |
 | `06-saas-modern/magicui-animated/` | Third-party snapshot (Magic UI) | MIT | Retain MIT notice when reusing |

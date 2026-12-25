@@ -1,5 +1,5 @@
 {
-  "validatedAt": "2026-12-25T08:00:12.700Z",
+  "validatedAt": "2026-12-25T14:24:56.392Z",
   "status": "PASS",
   "errorCount": 0,
   "warningCount": 0,
@@ -9,9 +9,9 @@
       "valid": 9
     },
     "paths": {
-      "templatesChecked": 255,
+      "templatesChecked": 256,
       "templatesMissing": 0,
-      "assetsChecked": 690,
+      "assetsChecked": 864,
       "assetsMissing": 0
     },
     "skills": {
@@ -27,7 +27,7 @@
     },
     "markdownLinks": {
       "filesChecked": 17,
-      "linksChecked": 57,
+      "linksChecked": 63,
       "linksBroken": 0
     },
     "envFiles": {

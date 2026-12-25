@@ -8,7 +8,7 @@
  *   - Driven by a single normalized progress scalar [0..1] (forward & reverse reversible)
  *   - Automatic quality tier detection (HIGH | MEDIUM | LOW) capping DPR & post-FX
  *   - Respects prefers-reduced-motion (snaps cleanly to resting waypoint without oscillation)
- *   - 6px pointer-delta click-vs-drag guard helper so orbiting doesn't trigger accidental clicks
+ *   - 6px pointer-delta click-vs-drag guard helper so pointer drags don't trigger accidental clicks
  *   - Zero React state updates inside useFrame
  *
  * Required dependencies:
@@ -65,8 +65,8 @@ export function getDprCap(tier: QualityTier): [number, number] {
 }
 
 /**
- * Click-vs-drag guard (6px threshold) so dragging to orbit a 3D scene
- * never accidentally opens a hotspot or project link.
+ * Click-vs-drag guard (6px threshold) so pointer drags never
+ * accidentally open a 3D hotspot or project link.
  */
 export function createClickGuard(thresholdPx = 6) {
   let startX = 0;

@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-23T17:19:36.664Z",
+  "generatedAt": "2026-12-25T14:22:04.229Z",
   "project": "Gokulraj Templates",
-  "totalTemplates": 255,
-  "totalAssets": 690,
-  "totalScannedFiles": 16988,
-  "totalScannedBytes": 800658771,
+  "totalTemplates": 256,
+  "totalAssets": 864,
+  "totalScannedFiles": 17369,
+  "totalScannedBytes": 1149399618,
   "totalReusableImplementations": 33,
-  "templatesWith3D": 83,
-  "templatesWithAnimation": 131,
-  "templatesMissingPreviews": 255,
-  "duplicateAssetGroups": 53,
-  "wastedDuplicateBytes": 44364215,
+  "templatesWith3D": 84,
+  "templatesWithAnimation": 132,
+  "templatesMissingPreviews": 256,
+  "duplicateAssetGroups": 54,
+  "wastedDuplicateBytes": 50412979,
   "duplicateTemplateNames": 1,
   "assetBreakdown": {
     "images": {
-      "count": 139,
-      "sizeBytes": 3618519
+      "count": 222,
+      "sizeBytes": 25224197
     },
     "gifs": {
       "count": 0,
@@ -26,8 +26,8 @@
       "sizeBytes": 0
     },
     "models-3d": {
-      "count": 287,
-      "sizeBytes": 400263092
+      "count": 378,
+      "sizeBytes": 724528332
     },
     "textures": {
       "count": 4,
@@ -52,7 +52,7 @@
   },
   "licenseBreakdown": {
     "unknown": 165,
-    "MIT": 68,
+    "MIT": 69,
     "ISC": 10,
     "GPL-3.0": 2,
     "UNLICENSED": 1,
@@ -63,7 +63,7 @@
     "custom-see-file": 4
   },
   "licenseStatusBreakdown": {
-    "permissive": 81,
+    "permissive": 82,
     "copyleft": 2,
     "review-required": 7,
     "unverified": 165

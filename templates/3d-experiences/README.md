@@ -1,6 +1,6 @@
 # 3d Experiences
 
-> **26 primary templates** indexed here without duplicating source files.
+> **27 primary templates** indexed here without duplicating source files.
 > Use `npm run search -- --category 3d-experiences` for token-efficient lookup.
 
 | ID | Stack | 3D/HDR | License | Source Path | Description |
@@ -10,6 +10,7 @@
 | `bernie-skateboard-customizer` | Next.js, React, Tailwind CSS, TypeScript | 5 | MIT | [`04-gaming/bernie-skateboard-customizer`](../../04-gaming/bernie-skateboard-customizer) | This repository contains the code and resources for building a 3D Skateboard Cus |
 | `camera-webgi-ektogamat` | TypeScript, WebGI, GSAP | 2 | CC-unspecified | [`02-apple-product/camera-webgi-ektogamat`](../../02-apple-product/camera-webgi-ektogamat) | JavaScript and TypeScript example starter project |
 | `chiara-luzzana-original-sotd` | — | 2 | unknown | [`01-awwwards-clones/chiara-luzzana-original-sotd`](../../01-awwwards-clones/chiara-luzzana-original-sotd) | This repo is under copyright. |
+| `dioramas-main` | Vite, Three.js, GSAP, Lenis | 91 | MIT | [`01-awwwards-clones/dioramas-main`](../../01-awwwards-clones/dioramas-main) | A framework for cinematic, interactive 3D websites with AI-generated assets (Nan |
 | `gaming-website-gsap` | React, Vite, Tailwind CSS, TypeScript | 0 | MIT | [`04-gaming/gaming-website-gsap`](../../04-gaming/gaming-website-gsap) | Modern UI/UX 3D Animated Gaming Website using React and GSAP |
 | `gentlerain-ai-webgl` | HTML/CSS/JS | 0 | unknown | [`01-awwwards-clones/gentlerain-ai-webgl`](../../01-awwwards-clones/gentlerain-ai-webgl) | A front-end UI clone inspired by the Awwwards‑winning website |
 | `glass-3d-landing` | Vite, SolidJS, Tailwind CSS, Three.js | 0 | MIT | [`02-apple-product/glass-3d-landing`](../../02-apple-product/glass-3d-landing) | Stunning 3D dimensional glass landing page with prismatic refraction effects, sc |

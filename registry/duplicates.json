@@ -28,6 +28,16 @@
       ]
     },
     {
+      "sha256": "5a78556305750552",
+      "count": 2,
+      "sizeBytes": 6048764,
+      "category": "models-3d",
+      "files": [
+        "01-awwwards-clones/dioramas-main/public/models/pilot/astrolabe.glb",
+        "01-awwwards-clones/dioramas-main/public/models/reliquary/astrolabe.glb"
+      ]
+    },
+    {
       "sha256": "579ffd3f575bc300",
       "count": 9,
       "sizeBytes": 629720,

@@ -1,6 +1,6 @@
 ---
 name: gokulraj-templates
-description: Frontend design intelligence library, Interactive UI Component Arsenal (69 components), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 255 reusable templates. Enforces direct template reuse, verified-only contextual 3D, zero technical leakage (Rule #0D), transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
+description: Frontend design intelligence library, Interactive UI Component Arsenal (69 components), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 256 reusable templates (including 20 full-page 3D worlds in dioramas-main). Enforces direct template reuse, cinematic scroll-driven 3D storytelling (no OrbitControls/spinning viewers), zero technical leakage (Rule #0D), transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
 ---
 
 # Gokulraj Templates — Frontend Design, Component Arsenal & 3D Asset Ecosystem
@@ -66,14 +66,17 @@ See [`documentation/selective-adoption.md`](documentation/selective-adoption.md)
 
 ---
 
-## RULE #0C (MANDATORY): Contextual 3D, Every-Section Transitions & Hero Composition
+## RULE #0C (MANDATORY): Cinematic 3D Storytelling, Every-Section Transitions & Hero Composition
 
-See full implementation spec & CSS pattern: [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md).
+See full implementation specs: [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md) and [`documentation/3d-web-experience-director.md`](documentation/3d-web-experience-director.md).
 
-1. **Use 3D only when it meaningfully improves the brand experience — never force it:**
-   When a 3D model genuinely elevates the story or product, select ONE **visually verified** domain-relevant `.glb` model (`catalog/assets.json`, `visualAuditStatus: "verified"` — enforced by `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`), render it with **realistic PBR materials, lighting, and natural motion** (embedded clips and/or scroll-driven choreography), and never leave a downloaded `.glb` unused. **Never auto-select an unverified model**, do NOT force 3D into every section, and never display raw wireframes, untextured geometry, bounding boxes, or debug viewers. Always keep a static poster fallback for `prefers-reduced-motion` / non-WebGL devices.
-2. **Section transitions between EVERY section (no abrupt stacked boxes):**
-   Connect every adjacent section using intentional, scroll-linked, reversible transitions (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements) — keeping normal browser scroll intact.
+1. **Cinematic 3D Storytelling — stop treating 3D as a static object viewer:**
+   - **Use 3D only when it communicates something meaningful about the website's subject** — never force 3D into every section, and never default to mouse-controlled 360° model rotation, `OrbitControls` as the main interaction, objects spinning continuously in the center of the screen, random floating shapes, meaningless parallax, unfinished wireframes, or static GLB previews presented as 3D experiences.
+   - **Prioritize director-grade 3D craft:** (1) scroll-driven camera journeys through real environments, (2) cinematic camera dolly, tracking, crane, perspective, and spline-path (`CatmullRomCurve3`) movement, (3) product transformations, exploded views, and progressive assembly, (4) physics-based cloth, fluid, particles, and environmental motion (e.g., Rapier when physically meaningful), (5) procedural WebGL environments with realistic PBR materials, HDR/IBL lighting, shadows, and atmosphere, (6) depth-based scene transitions, (7) scroll-controlled GLSL shader deformation and material transitions, and (8) section-based 3D storytelling with meaningful visual progression.
+   - **Technology & asset discipline:** Prioritize WebGL, Three.js, React Three Fiber, GLSL, GSAP ScrollTrigger, and Lenis. Use procedural geometry and shaders wherever appropriate; fetch optimized external `.glb` assets ONLY when they genuinely improve the result — selecting strictly **visually verified** models (`catalog/assets.json`, `visualAuditStatus: "verified"`, via `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`) or studying full-page references like `01-awwwards-clones/dioramas-main`. Keep **one persistent WebGL scene** where practical, and always provide responsive mobile alternatives and `prefers-reduced-motion` / non-WebGL fallbacks.
+2. **Intentional, reversible scroll behavior & transitions between EVERY section (no abrupt stacked boxes):**
+   - Pin the 3D scene when appropriate while typography and content move around it. Connect scroll progress to camera waypoints, object transformations, lighting, shaders, and environmental effects using smooth interpolation/damping (`damp()` / single master scrubbed GSAP timeline writing to mutable state for zero React re-renders).
+   - Make every animation **reversible when scrolling backwards**, coordinate typography, imagery, and 3D motion, avoid abrupt camera jumps or disconnected animations, and connect adjacent sections with intentional scroll-linked transitions (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements) while keeping native browser scroll functional.
 3. **5 Mandatory Hero Page Rules:**
    - **Make the photo MUCH bigger:** Full-bleed / commanding viewport-dominant hero visual (`90svh–100svh`), never a cramped side box.
    - **Make the title BIGGER and heavy serif:** Monumental display scale (`clamp(4rem, 13vw, 13rem)`), heavy serif weight (`700–900`), tight tracking and leading.
@@ -133,7 +136,7 @@ See full implementation spec & CSS pattern: [`documentation/mandatory-template-h
    node scripts/search-registry.mjs --arsenal --category cursors
    node scripts/search-registry.mjs --arsenal --query "magnetic"
    ```
-3. Search **255 existing templates** (`registry/templates-index.json`):
+3. Search **256 existing templates** (`registry/templates-index.json`), including `01-awwwards-clones/dioramas-main` (20 cinematic scroll-driven 3D worlds):
    ```bash
    node scripts/search-registry.mjs --query "portfolio" --limit 10
    node scripts/search-registry.mjs --stack r3f,gsap --license permissive
@@ -166,7 +169,7 @@ node scripts/search-registry.mjs --vault --animated --limit 10
 ```
 
 - **Intelligent selection:** Match models strictly to the site's industry (`architecture → buildings/interiors`, `automotive → cars/engines`, `technology → electronics/robotics`, `education → educational`, `medical → medical`). Never insert random 3D objects.
-- **Lazy rendering:** Use [`SmartModel`](components/smart-model/SmartModel.tsx) and [`SmartModelViewer`](components/model-viewer/SmartModelViewer.tsx) — max ONE active WebGL context inside [`AssetVaultBrowser`](components/asset-browser/AssetVaultBrowser.tsx).
+- **Persistent WebGL scene & internal QC scoping:** Keep **one persistent WebGL context** (`ScrollCameraRig` + scroll-driven scene graph) on customer-facing sites — never drop a generic `OrbitControls` / spinning turntable onto a brand page. [`SmartModel`](components/smart-model/SmartModel.tsx) and [`SmartModelViewer`](components/model-viewer/SmartModelViewer.tsx) exist **strictly for internal catalog QC/browsing** inside [`AssetVaultBrowser`](components/asset-browser/AssetVaultBrowser.tsx) or genuine 3D configurators.
 - **Pipeline scripts:** `scripts/ingest-models/`, `scripts/deduplicate-assets/`, `scripts/validate-models/`, `scripts/generate-thumbnails/`, `scripts/optimize-models/`, `scripts/build-catalog/`.
 
 ---

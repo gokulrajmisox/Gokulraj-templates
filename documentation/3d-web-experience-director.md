@@ -3,9 +3,41 @@
 **Canonical skill:** [`../SKILL.md`](../SKILL.md) (Section 30)
 **Companion implementation:** `Gokulraj-templates/components/3d-interactions/ScrollCameraRig.tsx`
 
-> **The Golden Rule:**
+> **The Golden Rule & Final Principle:**
+> Stop treating 3D as a static object viewer. Scrolling should feel like directing a cinematic experience: the camera travels through real environments, lighting and shaders evolve, objects transform, and sections connect through meaningful motion.
 > If removing the 3D makes the website's experience better, the 3D was implemented incorrectly.
-> If the 3D makes the content more understandable, memorable, or engaging without harming usability, it belongs.
+
+---
+
+## 0. Core Requirement: Cinematic 3D Storytelling vs. Prohibited Defaults
+
+### Do NOT Default To:
+- Mouse-controlled 360° model rotation or `OrbitControls` as the main interaction.
+- Objects spinning continuously in the center of the screen (`autoRotate` turntables).
+- Random floating shapes, wireframe primitives, or meaningless parallax.
+- Static GLB previews presented as 3D web experiences (keep `SmartModelViewer` strictly inside internal catalog QC tools or genuine user-requested 3D configurators).
+- Multiple competing WebGL contexts or forcing 3D into every section.
+
+### Prioritize Instead:
+1. **Scroll-driven camera journeys** through real environments.
+2. **Cinematic camera choreography** — dolly, tracking, crane, perspective/FOV shifts, and smooth spline paths (`CatmullRomCurve3`).
+3. **Product transformations** — exploded views, cutaways, and progressive assembly.
+4. **Physics-based motion** — cloth, fluid, environmental particles, and rigid-body simulation (e.g., **Rapier**) when physically meaningful.
+5. **Procedural WebGL environments** with realistic PBR materials, HDR/PMREM lighting, shadows, planar reflections, and atmosphere.
+6. **Depth-based transitions** between distinct scenes and sections.
+7. **Scroll-controlled GLSL shader deformation & material transitions.**
+8. **Section-based 3D storytelling** with meaningful visual progression synchronized to typography and imagery.
+
+### Reference Experiences (Extract Reusable Patterns — Never Blindly Copy)
+
+| Reference | Extracted Architecture & Animation Pattern |
+|---|---|
+| Local: [`01-awwwards-clones/dioramas-main`](../01-awwwards-clones/dioramas-main) (`MIT`) | 20 full-page cinematic 3D worlds (`Three.js` + `postprocessing` + `N8AO` + `Rapier` + `GSAP` + `Lenis`): studio softbox PMREM environments, planar reflections, raymarched volumetric spotlights, GPU-baked fBm textures, `renderer.compile()` pre-warm, occlusion pause. |
+| [`tsogjavklann/awwwards-3d`](https://github.com/tsogjavklann/awwwards-3d) | Frame-rate-independent `damp()` loop (banning raw `scrollY` snapping), `CatmullRomCurve3` walkthroughs, `MeshPhysicalMaterial` transmission/dispersion, mandatory `scene.environment` for metallic PBR, HDR composer pass ordering. |
+| [`decriptcypher/scroll-storytelling`](https://github.com/decriptcypher/scroll-storytelling) | Single scroll progress scrubbing embedded GLB animation clips, exploded anatomical/architectural layers, GSAP CSS `mask-image` reveals, canvas frame sequences, and native `animation-timeline: view()`. |
+| [`Grantmantek/threejs-scroll-scene`](https://github.com/Grantmantek/threejs-scroll-scene) | Deterministic ScrollTrigger Three.js camera path with `prefers-reduced-motion` static fallback and zero `OrbitControls` dependency. |
+| [`IsmoiljonVahobjonov/orbital-portfolio`](https://github.com/IsmoiljonVahobjonov/orbital-portfolio) | Single persistent `<Canvas>` + single pixel-timed master GSAP timeline writing to a mutable bridge object read by R3F `useFrame` (zero React re-renders, deterministic on fast jumps, Lighthouse 100). |
+| [`jawadhaider0024/jawad-portfolio-v2`](https://github.com/jawadhaider0024/jawad-portfolio-v2) | Fixed full-viewport R3F `<Canvas>` behind semantic HTML sections with decoupled data and scroll-reveal coordination *(never copy spinning wireframe primitives)*. |
 
 ---
 
@@ -68,14 +100,14 @@ Never invent 3D interactions purely from imagination. Research real-world implem
 19. Section-based lighting changes
 20. Scroll-controlled animation timelines
 
-**Recommended stack:** GSAP + [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/), [Three.js](https://threejs.org/), [React Three Fiber](https://github.com/pmndrs/react-three-fiber), Drei, Motion (DOM), and [Lenis](https://github.com/darkroomengineering/lenis) only when smooth scrolling genuinely improves feel.
+**Recommended stack:** WebGL, [Three.js](https://threejs.org/), [React Three Fiber](https://github.com/pmndrs/react-three-fiber), GLSL shaders, GSAP + [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/), [Lenis](https://github.com/darkroomengineering/lenis), and **Rapier** (`@dimforge/rapier3d-compat` / `@react-three/rapier`) when physical simulation is genuinely meaningful. Prefer procedural geometry and shaders wherever appropriate; use optimized external `.glb` models only when they genuinely improve the result.
 
 **Non-negotiable scroll rules:**
-- Keep normal browser scrolling functional (no aggressive scroll hijacking).
-- Support forward AND reverse scrolling symmetrically.
-- Keep scroll distances reasonable; release pinned sections naturally.
+- Pin the 3D scene when appropriate while typography and content move around it; release pinned sections naturally and keep normal browser scrolling functional (no aggressive scroll hijacking).
+- Drive camera waypoints, object transformations, lighting, shaders, and atmosphere from a **single master scrubbed GSAP timeline** writing to a plain mutable state object, read and smoothly damped (`damp()`) in the render loop — zero React re-renders and zero 1px scroll snapping.
+- Support forward AND reverse scrolling symmetrically; make state deterministic on fast scroll jumps or anchor navigation.
+- Coordinate typography, imagery, and 3D motion; eliminate abrupt camera jumps and disconnected animations.
 - Never hide essential content behind animation completion; provide direct section nav shortcuts.
-- Never fight the user's scroll input.
 
 ### Camera Choreography Contract
 Every camera move MUST specify: starting position, destination position, `lookAt` target, FOV/focal length, scroll range or duration, easing, composition framing, depth relationship, and storytelling purpose.
@@ -88,8 +120,8 @@ Adapt to the real website content (Rule #0 — never replace real copy):
 
 - **01 Hero:** Establish brand, primary 3D subject, crisp headline + CTA, subtle cursor reaction.
 - **02 Introduction:** Slow camera push-in, core message, lighting/atmosphere setup.
-- **03 Features:** Rotate/reveal key 3D details synchronized with readable HTML copy.
-- **04 Product / Services:** Focused composition, meaningful hover/click/exploded inspection, direct nav links.
+- **03 Features:** Dolly/track/crane camera to reveal key 3D transformations, exploded views, or shader states synchronized with readable HTML copy.
+- **04 Product / Services:** Focused composition, progressive assembly or contextual hotspot inspection, direct nav links (never a generic `OrbitControls` spin box).
 - **05 Portfolio / Showcase:** Interactive 3D gallery or reveal transitions; real standard links preserved.
 - **06 Final CTA:** Stable resting camera composition, reduced motion, unmistakable CTA.
 
@@ -105,9 +137,9 @@ Ban: excessive bloom, random floating particles/primitives, generic glassmorphis
 
 ## 5. Interaction Design & DOM↔3D Synchronization
 
-- **Cursor:** magnetic attraction, contextual labels, object follow, hover camera nudge, drag-to-rotate, hotspots, click feedback (with `< 6px` drag-vs-click guard).
-- **Objects:** hover to inspect, click to expand, drag to rotate, scroll to transform, touch support, and keyboard-accessible HTML alternatives.
-- **DOM sync:** product titles, feature copy, timeline progress, active nav links, and CTAs live in accessible HTML above the canvas — never trap critical text inside WebGL.
+- **Cursor:** magnetic attraction, contextual labels, subtle damped camera/light parallax nudge, hotspots, and click feedback (with `< 6px` pointer-travel guard). Do **NOT** default to `OrbitControls` or 360° drag-to-rotate as the primary interaction unless the site is genuinely a dedicated 3D configurator.
+- **Objects:** scroll-driven camera journeys, progressive assembly/exploded views, shader/material transitions, meaningful physics/cloth/particle reactions, hover/click inspection, touch support, and keyboard-accessible HTML alternatives.
+- **DOM sync:** product titles, feature copy, timeline progress, active nav links, and CTAs live in accessible HTML coordinated with the persistent WebGL canvas — never trap critical text inside WebGL.
 
 ---
 

@@ -12,12 +12,14 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 
 ---
 
-## 2. Use Real 3D Only When Meaningful — Abstracted Into the Experience
+## 2. Cinematic 3D Storytelling — Abstracted Into the Experience (Never Static Viewers)
 
-- **Use 3D only when it meaningfully improves the brand experience — do NOT force 3D into every section.**
-- When a real `.glb` / `.gltf` model earns its place, pick **ONE matching model** from `catalog/assets.json` or `assets/3d/catalog/index.json` using `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra` — never download the whole warehouse, and never leave a selected `.glb` sitting unused in `public/models/`.
-- Render with **realistic PBR materials, textures, lighting, and natural presentation** driven by embedded clips and/or GSAP `ScrollTrigger` + `useFrame` (reversible forwards & backwards). Always keep a static poster fallback for `prefers-reduced-motion` and non-WebGL devices.
-- **Never** expose raw wireframes, untextured geometry, bounding boxes, debug models, technical asset viewers, file formats (`.glb`/`.gltf`), filenames, or `"Drag to orbit"` labels in normal business websites (unless genuinely building a 3D configurator).
+- **Stop treating 3D as a static object viewer.** Do NOT default to mouse-controlled 360° model rotation, `OrbitControls` as the main interaction, objects spinning continuously in the center of the screen, random floating shapes, meaningless parallax, or static GLB previews presented as 3D experiences.
+- **Use 3D only when it communicates something meaningful about the subject — do NOT force 3D into every section.**
+- **Prioritize cinematic 3D craft:** scroll-driven camera journeys (dolly, tracking, crane, perspective/FOV, `CatmullRomCurve3` splines), product transformations/exploded views/progressive assembly, physics-based motion (Rapier for cloth/fluid/particles/rigid bodies when meaningful), procedural WebGL environments with realistic PBR materials & HDR/PMREM lighting, depth-based scene transitions, and scroll-controlled GLSL shader/material transitions.
+- **Technology & asset discipline:** Prioritize WebGL, Three.js, React Three Fiber, GLSL, GSAP ScrollTrigger, and Lenis. Prefer procedural geometry and shaders where appropriate; when an external `.glb` genuinely improves the result, fetch ONLY **visually verified** models (`catalog/assets.json`, `visualAuditStatus: "verified"`) via `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra` (or inspect `01-awwwards-clones/dioramas-main`) and keep **one persistent WebGL scene** where practical.
+- **Scroll & fallback contract:** Connect scroll progress to camera waypoints, transforms, lighting, and shaders via smooth interpolation/damping (reversible forwards & backwards, zero abrupt jumps). Always provide mobile alternatives and static poster fallbacks for `prefers-reduced-motion` and non-WebGL devices.
+- **Never** expose raw wireframes, untextured geometry, bounding boxes, debug models, technical asset viewers, file formats (`.glb`/`.gltf`), filenames, or `"Drag to orbit"` labels in customer-facing websites (unless genuinely building a 3D configurator).
 
 ---
 

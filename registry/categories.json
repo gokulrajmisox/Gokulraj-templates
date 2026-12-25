@@ -248,7 +248,7 @@
     ]
   },
   "3d-experiences": {
-    "count": 26,
+    "count": 27,
     "secondaryCount": 78,
     "templates": [
       "airpods-pro",
@@ -256,6 +256,7 @@
       "bernie-skateboard-customizer",
       "camera-webgi-ektogamat",
       "chiara-luzzana-original-sotd",
+      "dioramas-main",
       "gaming-website-gsap",
       "gentlerain-ai-webgl",
       "glass-3d-landing",
