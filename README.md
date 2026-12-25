@@ -19,6 +19,20 @@ Give your AI agent **255 real Awwwards-level websites, 69 reusable UI Arsenal co
 
 ---
 
+## 3D Asset Vault (`3d-assets-v1.0.0`)
+
+Install pre-optimized GLB archives (`lite`, `standard`, `ultra`) with category folders preserved — without committing multi-GB binaries into Git history:
+
+```bash
+npm run assets:install:lite      # 600 GLBs · 383.65 MB archive
+npm run assets:install:standard  # 1,069 GLBs · 622.25 MB archive
+npm run assets:install:ultra     # 150 GLBs · 99.54 MB archive
+```
+
+See [`documentation/3d-asset-downloads.md`](documentation/3d-asset-downloads.md) for checksums, release status, licensing, and future update instructions, and [`previews/3d-library.html`](previews/3d-library.html) for the local Three.js QC browser.
+
+---
+
 ## Step 0: Paste This Into Any AI Agent (10 Seconds)
 
 Open **Cursor, Claude Code, Antigravity, Windsurf, Codex, or ChatGPT** and paste this **right now**:

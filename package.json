@@ -19,7 +19,10 @@
     "library:download": "node tools/download-assets/index.mjs --target 1260 --max-bytes 2800000 --concurrency 16",
     "library:validate": "node tools/validate-assets/index.mjs",
     "library:optimize": "node tools/optimize-assets/index.mjs --lite-limit 1200 --ultra-limit 150",
-    "library:previews": "node tools/generate-previews/index.mjs"
+    "library:previews": "node tools/generate-previews/index.mjs",
+    "assets:install:lite": "node scripts/install-3d-assets.mjs --profile lite",
+    "assets:install:standard": "node scripts/install-3d-assets.mjs --profile standard",
+    "assets:install:ultra": "node scripts/install-3d-assets.mjs --profile ultra"
   },
   "keywords": [
     "frontend",
