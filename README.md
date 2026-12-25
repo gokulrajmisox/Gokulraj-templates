@@ -13,8 +13,23 @@ Give your AI agent **255 real Awwwards-level websites, 69 reusable UI Arsenal co
 - **Interactive UI Component Arsenal (`components/` — 69 searchable entries):** Unified single-rAF Custom Cursor System (14 modes), Premium Buttons (18 variants), Glass-Free Interactive Cards (18 types), Micro-interactions (13 primitives), `SmartModelViewer`, `SmartModel`, `AssetVaultBrowser`, and `SmartImage`.
 - **10 Verified Component Discovery Sources (`sources/`):** React Bits (`MIT + Commons Clause v1.0`), Craftwork, unstill, 21st.dev, shadcn/ui (`MIT`), Untitled UI, ReUI, Intent UI, Kibo UI, and Animate UI (`MIT + Commons Clause`) — with honest per-source license notices in [`attribution/THIRD_PARTY_NOTICES.md`](attribution/THIRD_PARTY_NOTICES.md).
 - **3,007+ Verified 3D Asset Vault (`assets/3d/catalog/`):** Deduplicated real models across **29/29 categories** (`2,754` CC0-1.0, `100` MIT, `62` CC-BY-4.0, `1` Apache-2.0) sourced from Poly Haven, KhronosGroup/glTF-Sample-Assets, ToxSam Open Source 3D Assets, Mint Free 3D Models, and local Git LFS snapshots. (`32/32` live GLB/GLTF HTTP Range probes passed.)
+- **Production-Ready 3D GLB Library (`1,125` unique processed models — [`documentation/production-3d-glb-library.md`](documentation/production-3d-glb-library.md)):** Downloaded, deduplicated (`111` duplicates removed), validated with `gltf-validator` (`1,123` clean, `0` failed), and optimized with `@gltf-transform` + `meshoptimizer` (`1,069` `standard`, `600` `lite`, `150` `ultra`; saved `272.39 MB` / `28.1%`) with 8 reusable R3F components (`components/3d-library/`) and local Three.js QC browser ([`previews/3d-library.html`](previews/3d-library.html)).
 - **5-Tier Intelligent Image Fallback Engine (`components/image-fallback/`):** Prioritizes user website → repo → supplied resources → official APIs (Openverse, Wikimedia Commons, Unsplash, Pexels, Pixabay) → neutral SVG placeholder.
 - **Interactive Preview Gallery:** Open [`previews/index.html`](previews/index.html) over a local HTTP server to browse components and search all 3,007 3D models lazily.
+
+---
+
+## 3D Asset Vault (`3d-assets-v1.0.0`)
+
+Install pre-optimized GLB archives (`lite`, `standard`, `ultra`) with category folders preserved — without committing multi-GB binaries into Git history:
+
+```bash
+npm run assets:install:lite      # 600 GLBs · 383.65 MB archive
+npm run assets:install:standard  # 1,069 GLBs · 622.25 MB archive
+npm run assets:install:ultra     # 150 GLBs · 99.54 MB archive
+```
+
+See [`documentation/3d-asset-downloads.md`](documentation/3d-asset-downloads.md) for checksums, release status, licensing, and future update instructions, and [`previews/3d-library.html`](previews/3d-library.html) for the local Three.js QC browser.
 
 ---
 

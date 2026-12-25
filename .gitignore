@@ -35,6 +35,9 @@ coverage/
 06-saas-modern/maxime-blog/public/static/search-index.json
 assets/3d/catalog/raw-ingested.json
 assets/3d/catalog/deduplicated.json
+assets/3d/*/*.glb
+assets/3d/optimized/*/*.glb
+tools/node_modules/
 
 # Logs & temp
 *.log

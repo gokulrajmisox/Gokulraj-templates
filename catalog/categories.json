@@ -1,0 +1,122 @@
+[
+  {
+    "id": "animals",
+    "count": 99,
+    "totalBytes": 60252672,
+    "animatedCount": 5,
+    "mobileReadyCount": 98,
+    "totalMB": 57.46
+  },
+  {
+    "id": "nature",
+    "count": 96,
+    "totalBytes": 63948804,
+    "animatedCount": 2,
+    "mobileReadyCount": 96,
+    "totalMB": 60.99
+  },
+  {
+    "id": "space",
+    "count": 94,
+    "totalBytes": 75721176,
+    "animatedCount": 0,
+    "mobileReadyCount": 92,
+    "totalMB": 72.21
+  },
+  {
+    "id": "fantasy",
+    "count": 90,
+    "totalBytes": 37805220,
+    "animatedCount": 0,
+    "mobileReadyCount": 90,
+    "totalMB": 36.05
+  },
+  {
+    "id": "interiors",
+    "count": 88,
+    "totalBytes": 70629040,
+    "animatedCount": 1,
+    "mobileReadyCount": 82,
+    "totalMB": 67.36
+  },
+  {
+    "id": "industrial",
+    "count": 86,
+    "totalBytes": 78108980,
+    "animatedCount": 0,
+    "mobileReadyCount": 70,
+    "totalMB": 74.49
+  },
+  {
+    "id": "props",
+    "count": 85,
+    "totalBytes": 17573060,
+    "animatedCount": 7,
+    "mobileReadyCount": 81,
+    "totalMB": 16.76
+  },
+  {
+    "id": "sci-fi",
+    "count": 80,
+    "totalBytes": 25536656,
+    "animatedCount": 0,
+    "mobileReadyCount": 80,
+    "totalMB": 24.35
+  },
+  {
+    "id": "environment",
+    "count": 76,
+    "totalBytes": 44198316,
+    "animatedCount": 1,
+    "mobileReadyCount": 76,
+    "totalMB": 42.15
+  },
+  {
+    "id": "architecture",
+    "count": 74,
+    "totalBytes": 56872324,
+    "animatedCount": 0,
+    "mobileReadyCount": 66,
+    "totalMB": 54.24
+  },
+  {
+    "id": "vehicles",
+    "count": 70,
+    "totalBytes": 65257200,
+    "animatedCount": 1,
+    "mobileReadyCount": 48,
+    "totalMB": 62.23
+  },
+  {
+    "id": "food",
+    "count": 66,
+    "totalBytes": 49797252,
+    "animatedCount": 0,
+    "mobileReadyCount": 65,
+    "totalMB": 47.49
+  },
+  {
+    "id": "fashion",
+    "count": 56,
+    "totalBytes": 36679676,
+    "animatedCount": 0,
+    "mobileReadyCount": 54,
+    "totalMB": 34.98
+  },
+  {
+    "id": "electronics",
+    "count": 37,
+    "totalBytes": 29142984,
+    "animatedCount": 0,
+    "mobileReadyCount": 36,
+    "totalMB": 27.79
+  },
+  {
+    "id": "characters",
+    "count": 28,
+    "totalBytes": 19638168,
+    "animatedCount": 5,
+    "mobileReadyCount": 21,
+    "totalMB": 18.73
+  }
+]

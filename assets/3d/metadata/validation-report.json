@@ -1,0 +1,534 @@
+{
+  "generatedAt": "2026-12-25T07:14:38.303Z",
+  "inputCount": 1236,
+  "uniqueValidOrReview": 1125,
+  "validatedClean": 1123,
+  "awaitingReviewCount": 2,
+  "duplicateCount": 111,
+  "failedCount": 0,
+  "mobileSuitabilityBreakdown": {
+    "mobile-ready": 1055,
+    "desktop-recommended": 66,
+    "heavy-review": 4
+  },
+  "animatedCount": 22,
+  "skinnedCount": 72,
+  "morphTargetCount": 5,
+  "duplicates": [
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-033",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-ca-world-ca-world-023",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-027",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-068",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-028",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-005",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-035",
+      "duplicateOf": "os3d-pm-lunar-year-lunar-year-036",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-069",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-trash-polka-trash-polka-027",
+      "duplicateOf": "os3d-pm-trash-polka-trash-polka-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-054",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-004",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-019",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-070",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-trash-polka-trash-polka-016",
+      "duplicateOf": "os3d-pm-trash-polka-trash-polka-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-020",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-071",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-021",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-072",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-006",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-067",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-2-tomb-chaser-2-010",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-006",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-022",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-025",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-023",
+      "duplicateOf": "os3d-pm-chromatic-chaos-chromatic-chaos-021",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-avatar-show-avatar-show-027",
+      "duplicateOf": "os3d-pm-avatar-show-avatar-show-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-020",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-006",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-024",
+      "duplicateOf": "os3d-pm-chromatic-chaos-chromatic-chaos-021",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-021",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-006",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-024",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-013",
+      "duplicateOf": "os3d-pm-abm-abm-012",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-avatar-garden-avatar-garden-050",
+      "duplicateOf": "os3d-pm-avatar-garden-avatar-garden-048",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-014",
+      "duplicateOf": "os3d-pm-abm-abm-012",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-avatar-garden-avatar-garden-049",
+      "duplicateOf": "os3d-pm-avatar-garden-avatar-garden-048",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-crystal-crossroads-crystal-crossroads-010",
+      "duplicateOf": "os3d-pm-crystal-crossroads-crystal-crossroads-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-036",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-015",
+      "duplicateOf": "os3d-pm-abm-abm-012",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-037",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-crystal-crossroads-crystal-crossroads-009",
+      "duplicateOf": "os3d-pm-crystal-crossroads-crystal-crossroads-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-037",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-016",
+      "duplicateOf": "os3d-pm-abm-abm-012",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-christmas-christmas-021",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-024",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-047",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-trash-polka-trash-polka-008",
+      "duplicateOf": "os3d-pm-towers-towers-064",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-030",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-041",
+      "duplicateOf": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-039",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-towers-towers-066",
+      "duplicateOf": "os3d-pm-towers-towers-067",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-023",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-christmas-christmas-009",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-038",
+      "duplicateOf": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-039",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-029",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-031",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-037",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-lunar-year-lunar-year-028",
+      "duplicateOf": "os3d-pm-lunar-year-lunar-year-027",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-ca-world-ca-world-050",
+      "duplicateOf": "os3d-pm-ca-world-ca-world-049",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-030",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-032",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-033",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-034",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-035",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-036",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-christmas-christmas-028",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-026",
+      "duplicateOf": "os3d-pm-christmas-christmas-005",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-christmas-christmas-029",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-025",
+      "duplicateOf": "os3d-pm-christmas-christmas-005",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-christmas-christmas-033",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "khronos-sheenchair",
+      "duplicateOf": "threejs-sheenchair",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-chromatic-chaos-chromatic-chaos-027",
+      "duplicateOf": "os3d-pm-christmas-christmas-005",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-trash-polka-trash-polka-006",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-ca-world-ca-world-015",
+      "duplicateOf": "os3d-pm-ca-world-ca-world-016",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-abm-abm-049",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-ca-world-ca-world-038",
+      "duplicateOf": "os3d-pm-ca-world-ca-world-037",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-066",
+      "duplicateOf": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-039",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-030",
+      "duplicateOf": "os3d-pm-momuspark-momuspark-033",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-065",
+      "duplicateOf": "os3d-pm-momuspark-momuspark-064",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-063",
+      "duplicateOf": "os3d-pm-momuspark-momuspark-064",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-crystal-crossroads-crystal-crossroads-058",
+      "duplicateOf": "os3d-pm-crystal-crossroads-crystal-crossroads-059",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-christmas-christmas-017",
+      "duplicateOf": "os3d-pm-christmas-christmas-018",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-062",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-crystal-crossroads-crystal-crossroads-023",
+      "duplicateOf": "os3d-pm-crystal-crossroads-crystal-crossroads-024",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-054",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-053",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-055",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-053",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-towers-towers-027",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-ca-world-ca-world-059",
+      "duplicateOf": "os3d-pm-ca-world-ca-world-057",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-xyz-xyz-033",
+      "duplicateOf": "os3d-pm-xyz-xyz-029",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-towers-towers-026",
+      "duplicateOf": "os3d-pm-towers-towers-008",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-xyz-xyz-032",
+      "duplicateOf": "os3d-pm-xyz-xyz-029",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-crystal-crossroads-crystal-crossroads-015",
+      "duplicateOf": "os3d-pm-crystal-crossroads-crystal-crossroads-012",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-towers-towers-014",
+      "duplicateOf": "os3d-pm-chromatic-chaos-chromatic-chaos-021",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-medieval-fair-medieval-fair-002",
+      "duplicateOf": "os3d-pm-medieval-fair-medieval-fair-001",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-ca-world-ca-world-046",
+      "duplicateOf": "os3d-pm-ca-world-ca-world-045",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-017",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-016",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "khronos-animatedmorphcube",
+      "duplicateOf": "os3d-pm-trash-polka-trash-polka-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-crystal-crossroads-crystal-crossroads-020",
+      "duplicateOf": "os3d-pm-crystal-crossroads-crystal-crossroads-018",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-momuspark-momuspark-022",
+      "duplicateOf": "os3d-pm-abm-abm-026",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-medieval-fair-medieval-fair-018",
+      "duplicateOf": "os3d-pm-tomb-chaser-2-tomb-chaser-2-018",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-043",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-044",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-1-tomb-chaser-1-049",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-050",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-2-tomb-chaser-2-019",
+      "duplicateOf": "os3d-pm-tomb-chaser-1-tomb-chaser-1-053",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-2-tomb-chaser-2-045",
+      "duplicateOf": "os3d-pm-tomb-chaser-2-tomb-chaser-2-018",
+      "reason": "geometry-signature"
+    },
+    {
+      "id": "os3d-pm-tomb-chaser-2-tomb-chaser-2-046",
+      "duplicateOf": "os3d-pm-tomb-chaser-2-tomb-chaser-2-018",
+      "reason": "geometry-signature"
+    }
+  ],
+  "awaitingReview": [
+    {
+      "id": "threejs-soldier",
+      "errors": 6,
+      "warnings": 2,
+      "brokenExternalImages": 0
+    },
+    {
+      "id": "threejs-shadowmappablemesh",
+      "errors": 12,
+      "warnings": 0,
+      "brokenExternalImages": 0
+    }
+  ],
+  "failed": []
+}

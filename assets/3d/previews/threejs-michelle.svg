@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Michelle">
+  <rect width="360" height="240" fill="#f3f1ec"/>
+  <rect x="14" y="14" width="332" height="212" rx="12" fill="none" stroke="#d1ccc2"/>
+  <g transform="translate(180 96)" fill="none" stroke="#1f1e1b" stroke-width="1.6" stroke-linejoin="round">
+    <polygon points="0,-38 35,-18 35,20 0,40 -35,20 -35,-18"/>
+    <polyline points="-35,-18 0,2 35,-18"/>
+    <line x1="0" y1="2" x2="0" y2="40"/>
+  </g>
+  <text x="180" y="166" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#141413">Michelle</text>
+  <text x="180" y="186" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#5c5850">CHARACTERS · 28,106 tris · 1757 KB</text>
+  <text x="180" y="204" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#8b4231">OPTIMIZED · MIT</text>
+</svg>

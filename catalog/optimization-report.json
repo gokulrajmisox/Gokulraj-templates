@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-25T07:17:48.357Z",
+  "tool": "@gltf-transform/core + @gltf-transform/functions + meshoptimizer",
+  "totalAssets": 1125,
+  "standardOptimizedCount": 1069,
+  "standardAlreadyOptimalOrFallback": 56,
+  "liteOptimizedCount": 600,
+  "ultraOptimizedCount": 150,
+  "failureCount": 0,
+  "rawTotalMB": 969.68,
+  "standardTotalMB": 697.29,
+  "liteEffectiveMB": 662.35,
+  "savedMB": 272.39,
+  "savedPercent": 28.1,
+  "failures": []
+}
