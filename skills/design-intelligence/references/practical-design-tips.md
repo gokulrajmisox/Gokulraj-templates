@@ -1,0 +1,22 @@
+# 20 Practical Design Tips — Tokens & Checklist
+
+- [ ] **1. Left-align long text** — never center multi-line paragraphs (keeps eye scanline anchored).
+- [ ] **2. Button text ≈ half button height** (e.g., `14–16px` label inside a `32–44px` control, or proportionally balanced for hero CTAs).
+- [ ] **3. Body text stays regular weight (`400`)** — if everything is bold, nothing stands out.
+- [ ] **4. Tint grays slightly cool/blue (or warm to match photo)** — never flat pure neutral `#808080` gray when building branded UI.
+- [ ] **5. Keep `Delete` far from `Save`** — separate destructive actions visually and spatially (e.g., left edge or behind `ActionSheet`/`⋯` menu).
+- [ ] **6. Headline `line-height` tighter than body** (`1.0–1.18` display vs `1.5–1.65` body copy).
+- [ ] **7. Layer small shadows** (`0 1px 2px` + `0 6px 16px` + `0 18px 40px` at low alpha) instead of one giant muddy black blur.
+- [ ] **8. Use sentence case for labels, menus, and buttons** (save uppercase strictly for tiny tracked metadata/table headers).
+- [ ] **9. Tint text on colored backgrounds** — derive darker/lighter shade of the background hue instead of harsh `#000000`.
+- [ ] **10. Align mixed-size text on the baseline** (`align-items: baseline`), especially price + currency or label + metric.
+- [ ] **11. Put labels above inputs** — never rely on placeholder text as the only label.
+- [ ] **12. One hue per color scale** (shift lightness & chroma cleanly along a single tonal ramp).
+- [ ] **13. More horizontal than vertical padding in buttons** (typically `~2:1`, e.g., `padding: 0.7rem 1.4rem`).
+- [ ] **14. Buttons say exactly what they do** (`"Add to bag"`, `"Download receipt"`, `"Save address"` — never `"OK"` or `"Click here"`).
+- [ ] **15. More space above headings than below** (ties each heading visually to the paragraph it introduces).
+- [ ] **16. Mute saturated brand colors in dark mode** so accents stay comfortable against dark surfaces.
+- [ ] **17. Right-align numbers in tables** with `font-variant-numeric: tabular-nums` so digits stack cleanly.
+- [ ] **18. Stacked-text gap ≈ smaller text's height** (e.g., `12px` caption + `12px` gap below heading for balanced optical grouping).
+- [ ] **19. Empty states always get a clear CTA** (next useful action, never a dead "No results" box).
+- [ ] **20. Make landing CTAs bigger than feels normal** — they are the visual payoff of the page.
