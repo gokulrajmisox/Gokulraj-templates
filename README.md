@@ -1,7 +1,7 @@
 # Gokulraj Templates v2.0
 
 **Stop letting AI build you generic, boring websites.**
-Give your AI agent **275 real Awwwards-level websites (including 20 individually indexed full-page 3D worlds from `dioramas-main`), 69 reusable UI Arsenal components, 406 visually verified production GLB 3D models (`343` photoreal PBR + `63` stylized), a 5-tier Intelligent Image Fallback Engine, 223 GLSL shaders, and 151 animated sites** — governed by [`frontend-craft-director`](https://github.com/gokulrajmisox/frontend-craft-director).
+Give your AI agent **275 real Awwwards-level websites (including 20 individually indexed full-page 3D worlds from `dioramas-main`), 76 reusable UI Arsenal components, 406 visually verified production GLB 3D models (`343` photoreal PBR + `63` stylized), a 5-tier Intelligent Image Fallback Engine, 223 GLSL shaders, and 151 animated sites** — governed by [`frontend-craft-director`](https://github.com/gokulrajmisox/frontend-craft-director).
 
 > **Highest-Priority Rules:**
 > - **Rule #0 — Use the template directly & change the design, not the business:** Open the matched template's real code, animations, and 3D setup, and swap in the user's actual content, branding, and images — never rebuild a generic page from scratch.
@@ -12,7 +12,7 @@ Give your AI agent **275 real Awwwards-level websites (including 20 individually
 
 ## What's New in v2.0 (Audited)
 
-- **Interactive UI Component Arsenal (`components/` — 69 searchable entries):** Unified single-rAF Custom Cursor System (14 modes), Premium Buttons (18 variants), Glass-Free Interactive Cards (18 types), Micro-interactions (13 primitives), `SmartModelViewer`, `SmartModel`, `AssetVaultBrowser`, and `SmartImage`.
+- **Interactive UI Component Arsenal (`components/` — 76 searchable entries):** Unified single-rAF Custom Cursor System (14 modes), Premium Buttons (18 variants), Glass-Free Interactive Cards (18 types), Micro-interactions (13 primitives), **Navigation Patterns (7 original zero-dep patterns — [`previews/navigation.html`](previews/navigation.html))**, `SmartModelViewer`, `SmartModel`, `AssetVaultBrowser`, and `SmartImage`.
 - **10 Verified Component Discovery Sources (`sources/`):** React Bits (`MIT + Commons Clause v1.0`), Craftwork, unstill, 21st.dev, shadcn/ui (`MIT`), Untitled UI, ReUI, Intent UI, Kibo UI, and Animate UI (`MIT + Commons Clause`) — with honest per-source license notices in [`attribution/THIRD_PARTY_NOTICES.md`](attribution/THIRD_PARTY_NOTICES.md).
 - **Audited 3D Asset Library (`406` visually verified GLBs — [`documentation/production-3d-glb-library.md`](documentation/production-3d-glb-library.md)):** Rendered in Three.js PBR WebGL and manually inspected (`719` low-poly/wireframe/test/primitive/artifact catalog entries + `111` duplicate GLBs deleted from disk; `406` `standard`, `402` `lite`, `52` `ultra`; saved `177.98 MB` / `35.9%`), **`406` real WebP PBR previews** (`0.65 MB`), 8 reusable R3F components (`components/3d-library/`), and local Three.js QC browser ([`previews/3d-library.html`](previews/3d-library.html)).
 - **Cleaned Remote Vault Index (`assets/3d/catalog/`):** `1,762` entries after removing `1,245` low-poly/wireframe/test items (`402` visually verified, `1,360` explicitly flagged `unverified` so AI agents never auto-select them).
@@ -53,7 +53,7 @@ Before you design or write a single line of frontend code:
 4. Fill only genuinely missing image slots via the 5-tier Image Fallback Engine; never invent filler copy or fake testimonials.
 ```
 
-That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 275 templates, 69 UI components, and 406 visually verified 3D assets on speed dial**.
+That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 275 templates, 76 UI components, and 406 visually verified 3D assets on speed dial**.
 
 ---
 
