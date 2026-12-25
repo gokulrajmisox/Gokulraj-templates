@@ -1,0 +1,370 @@
+/**
+ * Gokulraj Templates — Module 10: DataTable
+ * Five rules baked in:
+ * 1. No vertical grid — thin horizontal row dividers only.
+ * 2. Numbers right-aligned, consistent format, tabular-nums.
+ * 3. Status = pill (color + dot + one word).
+ * 4. Row actions hidden behind one ⋯ menu.
+ * 5. Quiet header — small, gray, uppercase.
+ * Original MIT implementation. Zero runtime dependencies.
+ */
+
+:root {
+  --gk-dt-bg: #ffffff;
+  --gk-dt-surface-alt: #f5f6f8;
+  --gk-dt-fg: #181a1f;
+  --gk-dt-muted: #5c6270;
+  --gk-dt-border: rgba(24, 26, 31, 0.1);
+  --gk-dt-accent: #22303c;
+  --gk-dt-accent-fg: #ffffff;
+  --gk-dt-pos-fg: #1f5c3e;
+  --gk-dt-pos-bg: rgba(31, 92, 62, 0.1);
+  --gk-dt-pos-dot: #22814f;
+  --gk-dt-warn-fg: #7a4b0b;
+  --gk-dt-warn-bg: rgba(180, 114, 15, 0.12);
+  --gk-dt-warn-dot: #b97512;
+  --gk-dt-danger-fg: #8c2326;
+  --gk-dt-danger-bg: rgba(168, 42, 46, 0.1);
+  --gk-dt-danger-dot: #b83236;
+  --gk-dt-info-fg: #214e78;
+  --gk-dt-info-bg: rgba(33, 78, 120, 0.1);
+  --gk-dt-info-dot: #2d6ca4;
+  --gk-dt-neutral-fg: #4a505c;
+  --gk-dt-neutral-bg: rgba(74, 80, 92, 0.1);
+  --gk-dt-neutral-dot: #6b7280;
+
+  --gk-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --gk-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --gk-ease-move: cubic-bezier(0.45, 0, 0.55, 1);
+  --gk-ease-linear: linear;
+}
+
+.gk-dt-scope {
+  font-family: inherit;
+  color: var(--gk-dt-fg);
+  background: var(--gk-dt-bg);
+  border: 1px solid var(--gk-dt-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.gk-dt-scope *,
+.gk-dt-scope *::before,
+.gk-dt-scope *::after {
+  box-sizing: border-box;
+}
+
+.gk-dt-scope :is(button, input):focus-visible {
+  outline: 2px solid var(--gk-dt-accent);
+  outline-offset: 2px;
+}
+
+.gk-dt-scroll {
+  overflow-x: auto;
+  max-height: 540px;
+}
+
+.gk-dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+/* Rule 5: Quiet header — small, gray, uppercase */
+.gk-dt-table thead th {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gk-dt-muted);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--gk-dt-border);
+  background: var(--gk-dt-bg);
+  white-space: nowrap;
+}
+.gk-dt-sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.gk-dt-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  min-height: 28px;
+}
+.gk-dt-sort-btn:hover { color: var(--gk-dt-fg); }
+
+/* Rule 1: No grid — thin horizontal row dividers only */
+.gk-dt-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--gk-dt-border);
+  vertical-align: middle;
+}
+.gk-dt-table tbody tr:last-child td { border-bottom: 0; }
+.gk-dt-table tbody tr {
+  transition: background-color 140ms var(--gk-ease-move);
+}
+.gk-dt-table tbody tr:hover {
+  background: var(--gk-dt-surface-alt);
+}
+.gk-dt-table tbody tr.is-selected {
+  background: rgba(34, 48, 60, 0.05);
+}
+
+/* Rule 2: Numbers right-aligned with tabular-nums */
+.gk-dt-num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gk-dt-check-cell {
+  width: 44px;
+  padding-right: 0.25rem !important;
+}
+.gk-dt-check-cell input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--gk-dt-accent);
+}
+
+/* Rule 3: Status pill (color + dot + one word) */
+.gk-dt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.gk-dt-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.gk-dt-pill.tone-positive { color: var(--gk-dt-pos-fg); background: var(--gk-dt-pos-bg); }
+.gk-dt-pill.tone-positive .gk-dt-pill-dot { background: var(--gk-dt-pos-dot); }
+.gk-dt-pill.tone-warning { color: var(--gk-dt-warn-fg); background: var(--gk-dt-warn-bg); }
+.gk-dt-pill.tone-warning .gk-dt-pill-dot { background: var(--gk-dt-warn-dot); }
+.gk-dt-pill.tone-danger { color: var(--gk-dt-danger-fg); background: var(--gk-dt-danger-bg); }
+.gk-dt-pill.tone-danger .gk-dt-pill-dot { background: var(--gk-dt-danger-dot); }
+.gk-dt-pill.tone-info { color: var(--gk-dt-info-fg); background: var(--gk-dt-info-bg); }
+.gk-dt-pill.tone-info .gk-dt-pill-dot { background: var(--gk-dt-info-dot); }
+.gk-dt-pill.tone-neutral { color: var(--gk-dt-neutral-fg); background: var(--gk-dt-neutral-bg); }
+.gk-dt-pill.tone-neutral .gk-dt-pill-dot { background: var(--gk-dt-neutral-dot); }
+
+/* Rule 4: Row actions tucked behind one ⋯ menu */
+.gk-dt-actions-cell {
+  width: 56px;
+  text-align: right;
+  position: relative;
+}
+.gk-dt-more-btn {
+  position: relative;
+  min-width: 32px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gk-dt-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: background-color 140ms var(--gk-ease-move), color 140ms var(--gk-ease-move);
+}
+/* Module 8C: 44px hit area via pseudo-element */
+.gk-dt-more-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.gk-dt-more-btn:hover {
+  background: rgba(24, 26, 31, 0.08);
+  color: var(--gk-dt-fg);
+}
+.gk-dt-menu {
+  position: absolute;
+  right: 0.75rem;
+  top: calc(100% - 0.35rem);
+  z-index: 20;
+  min-width: 156px;
+  padding: 0.3rem;
+  border-radius: 10px;
+  border: 1px solid var(--gk-dt-border);
+  background: var(--gk-dt-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05), 0 12px 28px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  transform-origin: top right;
+  animation: gk-dt-menu-in 160ms var(--gk-ease-enter);
+}
+@keyframes gk-dt-menu-in {
+  from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.gk-dt-menu button {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--gk-dt-fg);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+.gk-dt-menu button:hover { background: var(--gk-dt-surface-alt); }
+.gk-dt-menu button.is-destructive { color: var(--gk-dt-danger-fg); }
+
+/* Skeleton loading rows (linear permitted for loading shimmer) */
+@keyframes gk-dt-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.gk-dt-skel {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eceef1 25%, #f6f7f9 50%, #eceef1 75%);
+  background-size: 200% 100%;
+  animation: gk-dt-shimmer 1.4s var(--gk-ease-linear) infinite;
+}
+
+/* Empty state with CTA */
+.gk-dt-empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.gk-dt-empty h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.gk-dt-empty p {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  color: var(--gk-dt-muted);
+  max-width: 42ch;
+}
+.gk-dt-btn {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  border: 1px solid var(--gk-dt-border);
+  background: var(--gk-dt-bg);
+  color: var(--gk-dt-fg);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.gk-dt-btn-primary {
+  background: var(--gk-dt-accent);
+  border-color: var(--gk-dt-accent);
+  color: var(--gk-dt-accent-fg);
+}
+
+/* Footer pagination */
+.gk-dt-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--gk-dt-border);
+  font-size: 0.82rem;
+  color: var(--gk-dt-muted);
+  font-variant-numeric: tabular-nums;
+}
+.gk-dt-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gk-dt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Responsive card collapse on mobile */
+@media (max-width: 640px) {
+  .gk-dt-table thead { display: none; }
+  .gk-dt-table,
+  .gk-dt-table tbody,
+  .gk-dt-table tr,
+  .gk-dt-table td {
+    display: block;
+    width: 100%;
+  }
+  .gk-dt-table tbody tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--gk-dt-border);
+    position: relative;
+  }
+  .gk-dt-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    border-bottom: 0;
+    text-align: right;
+  }
+  .gk-dt-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gk-dt-muted);
+    text-align: left;
+  }
+  .gk-dt-check-cell {
+    width: 100%;
+    padding-right: 0 !important;
+  }
+  .gk-dt-actions-cell {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-dt-scope *,
+  .gk-dt-scope *::before,
+  .gk-dt-scope *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

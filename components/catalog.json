@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "updatedAt": "2026-12-25",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 123,
+  "totalEntries": 124,
   "components": [
     {
       "id": "cursor-magnetic",
@@ -1857,6 +1857,21 @@
       ],
       "accessibility": "Restrained anti-pattern bans, swatches, specs below",
       "performance": "Zero deps"
+    },
+    {
+      "id": "dt-data-table",
+      "name": "DataTable",
+      "category": "data-table",
+      "codePath": "components/data-table/DataTable.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-sort, semantic table/caption, role=menu Esc close, mobile card collapse, skeleton/empty states",
+      "performance": "Zero runtime deps, CSS tabular-nums & row-only borders"
     }
   ]
 }
