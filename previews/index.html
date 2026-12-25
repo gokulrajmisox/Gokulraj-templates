@@ -133,31 +133,33 @@
   <header>
     <div class="eyebrow">Gokulraj Templates · Frontend Craft Ecosystem</div>
     <h1>Interactive UI Arsenal &amp; 3D Asset Vault</h1>
-    <p class="sub">Zero-dependency preview gallery backed by real repository metadata: 69 reusable UI components, 10 verified source libraries, 255 templates, and 3,007 deduplicated GLB/GLTF 3D assets across 29 categories. Governed by <code>frontend-craft-director</code>.</p>
+    <p class="sub">Zero-dependency preview gallery backed by real repository metadata: 76 reusable UI components (including <a href="navigation.html" style="color:inherit;text-decoration:underline;">7 live navigation patterns</a>), 10 verified source libraries, and 275 templates. Governed by <code>frontend-craft-director</code>.</p>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="arsenal">Component Arsenal</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="vault">3D Asset Vault (3,007)</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="vault">3D Asset Vault</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="playground">Live Tactile Demos</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="sources">10 Source Libraries</button>
+      <a class="tab" href="navigation.html" style="text-decoration:none;">7 Navigation Patterns ↗</a>
     </div>
   </header>
 
   <main>
     <div class="stats" id="stats-bar">
-      <div class="stat"><strong>255</strong><span>Templates Indexed</span></div>
-      <div class="stat"><strong>69</strong><span>Arsenal Components</span></div>
-      <div class="stat"><strong id="vault-total">3,007</strong><span>3D Vault Models</span></div>
+      <div class="stat"><strong>275</strong><span>Templates Indexed</span></div>
+      <div class="stat"><strong>76</strong><span>Arsenal Components</span></div>
+      <div class="stat"><strong id="vault-total">1,762</strong><span>3D Vault Entries</span></div>
       <div class="stat"><strong>29 / 29</strong><span>3D Categories Filled</span></div>
       <div class="stat"><strong>10</strong><span>Verified UI Sources</span></div>
     </div>
 
     <section id="tab-arsenal">
       <div class="controls">
-        <input id="arsenal-q" type="search" placeholder="Search cursors, buttons, cards, micro..." />
+        <input id="arsenal-q" type="search" placeholder="Search cursors, buttons, cards, navigation, micro..." />
         <select id="arsenal-cat">
           <option value="all">All categories</option>
           <option value="cursors">cursors</option>
           <option value="buttons">buttons</option>
+          <option value="navigation">navigation</option>
           <option value="cards">cards</option>
           <option value="micro-interactions">micro-interactions</option>
           <option value="3d-interactions">3d-interactions</option>

@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — 7 Navigation Patterns Live Preview</title>
+  <link rel="stylesheet" href="../components/navigation/navigation.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: #f6f4ef;
+      color: #141413;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    .page-header {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 1.25rem;
+      border-bottom: 1px solid rgba(20, 20, 19, 0.12);
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5c5850;
+      margin: 0 0 0.25rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .lead {
+      margin: 0;
+      color: #5c5850;
+      max-width: 68ch;
+      font-size: 0.94rem;
+    }
+    .toolbar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tab-btn, .ctrl-btn {
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(20, 20, 19, 0.16);
+      background: #ffffff;
+      color: #141413;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 560;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .tab-btn[aria-selected="true"], .ctrl-btn[aria-pressed="true"] {
+      background: #141413;
+      color: #f6f4ef;
+      border-color: #141413;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .theme-select {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(20, 20, 19, 0.16);
+      background: #ffffff;
+      color: #141413;
+      font: inherit;
+      font-size: 0.84rem;
+    }
+    .stage-shell {
+      max-width: 1240px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.84rem;
+      color: #5c5850;
+    }
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      margin: 0 auto;
+      border: 1px solid rgba(20, 20, 19, 0.18);
+      border-radius: 18px;
+      background: var(--gk-nav-bg);
+      color: var(--gk-nav-fg);
+      overflow: hidden;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 18px 48px rgba(14, 14, 13, 0.08);
+    }
+    .stage-frame[data-mobile="true"] {
+      width: 375px;
+      max-width: 100%;
+    }
+    .stage-frame[data-reduced="true"] *,
+    .stage-frame[data-reduced="true"] *::before,
+    .stage-frame[data-reduced="true"] *::after {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      animation: none !important;
+    }
+    .stage-scroll {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .demo-section {
+      min-height: 360px;
+      padding: 2.5rem 1.75rem;
+      border-bottom: 1px solid var(--gk-nav-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .demo-section h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+    }
+    .demo-section p {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--gk-nav-muted);
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .demo-tile {
+      border: 1px solid var(--gk-nav-border);
+      background: var(--gk-nav-surface);
+      border-radius: 12px;
+      padding: 1rem;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .demo-tile small {
+      color: var(--gk-nav-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+    }
+    /* Scoped overrides so TopDrawerNav stays cleanly inside preview stage */
+    .stage-frame .gk-tdn-backdrop,
+    .stage-frame .gk-tdn-drawer {
+      position: absolute;
+    }
+    /* Theme presets */
+    .stage-frame[data-theme="ink"] {
+      --gk-nav-bg: #141413;
+      --gk-nav-surface: #1e1e1c;
+      --gk-nav-surface-muted: #292926;
+      --gk-nav-fg: #f4f2ec;
+      --gk-nav-fg-inverse: #141413;
+      --gk-nav-muted: #b3afa5;
+      --gk-nav-accent: #f4f2ec;
+      --gk-nav-border: rgba(244, 242, 236, 0.16);
+      --gk-nav-backdrop: rgba(0, 0, 0, 0.62);
+    }
+    .stage-frame[data-theme="stone"] {
+      --gk-nav-bg: #ebe6dd;
+      --gk-nav-surface: #f7f4ee;
+      --gk-nav-surface-muted: #ded7ca;
+      --gk-nav-fg: #2b241d;
+      --gk-nav-fg-inverse: #f7f4ee;
+      --gk-nav-muted: #6e6256;
+      --gk-nav-accent: #5e3d28;
+      --gk-nav-border: rgba(43, 36, 29, 0.16);
+    }
+    .nav-back {
+      color: #141413;
+      font-size: 0.84rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <p class="eyebrow">Gokulraj Templates · Navigation Collection · Zero Dependencies</p>
+    <h1>7 Premium Navigation Patterns — Live Interactive Preview</h1>
+    <p class="lead">Uses the exact shared stylesheet <code>components/navigation/navigation.css</code>. Switch patterns, test keyboard navigation (<code>Tab</code>, <code>Arrow</code> keys, <code>Esc</code>), scroll inside Notch &amp; Expanding Bar demos, toggle <strong>375px mobile</strong>, switch themes, or simulate <strong>reduced motion</strong>. <a class="nav-back" href="index.html">Back to Arsenal Gallery</a></p>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Navigation pattern selector" id="tabs"></div>
+    <div class="controls">
+      <select id="theme" class="theme-select" aria-label="Theme preset">
+        <option value="paper">Theme: Editorial Paper</option>
+        <option value="ink">Theme: Darkroom Ink</option>
+        <option value="stone">Theme: Warm Stone</option>
+      </select>
+      <button id="toggle-mobile" class="ctrl-btn" type="button" aria-pressed="false">375px Mobile</button>
+      <button id="toggle-reduced" class="ctrl-btn" type="button" aria-pressed="false">Reduced Motion</button>
+    </div>
+  </div>
+
+  <main class="stage-shell">
+    <div class="stage-meta">
+      <span id="pattern-desc"></span>
+      <span id="status-log" aria-live="polite">Ready</span>
+    </div>
+    <div class="stage-frame" id="stage" data-theme="paper" data-mobile="false" data-reduced="false"></div>
+  </main>
+
+  <script>
+    const LINKS = [
+      { label: "Overview", href: "#overview", description: "Brand manifesto & intro", badge: "01",
+        children: [
+          { label: "Design System", href: "#overview", description: "Tokens, typography & rhythm" },
+          { label: "Case Index", href: "#work", description: "Selected client projects" }
+        ]
+      },
+      { label: "Work", href: "#work", description: "Selected digital products", badge: "02",
+        children: [
+          { label: "Spatial Commerce", href: "#work", description: "Product storytelling & craft" },
+          { label: "Editorial Publishing", href: "#work", description: "Longform reading experiences" },
+          { label: "Design Engineering", href: "#studio", description: "Accessible component systems" },
+          { label: "Brand Identity", href: "#studio", description: "Art direction & typography" }
+        ]
+      },
+      { label: "Studio", href: "#studio", description: "People, process & craft", badge: "03",
+        children: [
+          { label: "Approach", href: "#studio", description: "How we build without bloat" },
+          { label: "Open Source", href: "#journal", description: "Tools shared with the community" }
+        ]
+      },
+      { label: "Journal", href: "#journal", description: "Notes on motion & UI", badge: "04" },
+      { label: "Contact", href: "#contact", description: "Start a conversation", badge: "05" }
+    ];
+
+    const PATTERNS = [
+      { id: "fullscreen", name: "1. FullScreenNav", desc: "Menu opens from top; page shifts & scales down while links reveal with staggered clip-path + translateY." },
+      { id: "morphing", name: "2. MorphingNav", desc: "Shared-layout floating panel smoothly morphs width, height, and offset to fit each menu item." },
+      { id: "notch", name: "3. ExpandingNotchNav", desc: "Starts as a tiny centered pill; scroll inside the stage to expand with live scrollspy & progress." },
+      { id: "topdrawer", name: "4. TopDrawerNav", desc: "Drawer slides down from the top edge while the page behind darkens with a backdrop." },
+      { id: "pageswitcher", name: "5. PageSwitcherNav", desc: "Current page scales down and sibling pages appear beside it as visual preview cards." },
+      { id: "expandingbar", name: "6. ExpandingBarNav", desc: "Apple-style sticky bar: scroll inside the stage to watch title + CTA glide via FLIP." },
+      { id: "bottomfloat", name: "7. BottomFloatingNav", desc: "Floating bottom pill bar morphs into the close button while the menu grows upward." }
+    ];
+
+    let activePattern = "fullscreen";
+    let activeHref = "#overview";
+    const stage = document.getElementById("stage");
+    const tabsEl = document.getElementById("tabs");
+    const descEl = document.getElementById("pattern-desc");
+    const statusEl = document.getElementById("status-log");
+
+    function log(msg) { statusEl.textContent = msg; }
+
+    function demoContent() {
+      return `
+        <section id="overview" class="demo-section">
+          <p class="eyebrow">01 · Overview</p>
+          <h2>Editorial craft without noise.</h2>
+          <p>Scroll or interact with the navigation pattern to inspect motion choreography, focus rings, Escape handling, and responsive layout.</p>
+          <div class="demo-grid">
+            <div class="demo-tile"><small>Pattern</small><strong>Zero Deps</strong></div>
+            <div class="demo-tile"><small>Motion</small><strong>150–560ms GPU</strong></div>
+            <div class="demo-tile"><small>A11y</small><strong>Focus Trap + Esc</strong></div>
+          </div>
+        </section>
+        <section id="work" class="demo-section">
+          <p class="eyebrow">02 · Work</p>
+          <h2>Selected case studies.</h2>
+          <p>Every navigation pattern preserves host typography and palette using scoped CSS custom properties.</p>
+        </section>
+        <section id="studio" class="demo-section">
+          <p class="eyebrow">03 · Studio</p>
+          <h2>Built for real products.</h2>
+          <p>Minimum 44px touch targets, semantic landmarks, and instant state switches under reduced motion.</p>
+        </section>
+        <section id="journal" class="demo-section">
+          <p class="eyebrow">04 · Journal</p>
+          <h2>Notes on interface physics.</h2>
+          <p>Prefer compositor transforms, opacity, and clip-path over layout thrash or bouncy springs.</p>
+        </section>
+        <section id="contact" class="demo-section">
+          <p class="eyebrow">05 · Contact</p>
+          <h2>Start a conversation.</h2>
+          <p>Try switching themes above or toggling the 375px mobile preview frame.</p>
+        </section>`;
+    }
+
+    function wireMenuA11y(container, isOpenFn, closeFn, triggerEl) {
+      stage.onkeydown = (e) => {
+        if (e.key === "Escape" && isOpenFn()) {
+          e.preventDefault();
+          closeFn();
+          triggerEl?.focus();
+          log("Closed with Escape");
+        }
+      };
+    }
+
+    function renderPattern(id) {
+      activePattern = id;
+      const meta = PATTERNS.find(p => p.id === id);
+      descEl.textContent = meta.desc;
+      document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === id)));
+      stage.onkeydown = null;
+
+      if (id === "fullscreen") {
+        stage.innerHTML = `
+          <div class="gk-nav-scope gk-fsn-root" data-open="false" style="height:100%;">
+            <header class="gk-fsn-header">
+              <a href="#overview" class="gk-nav-logo">Atelier</a>
+              <div class="gk-fsn-actions">
+                <a href="#contact" class="gk-nav-btn gk-nav-btn--primary">Inquire</a>
+                <button type="button" class="gk-nav-hamburger" aria-expanded="false" aria-controls="fsn-p" aria-label="Open navigation menu">
+                  <span class="gk-nav-hamburger__line"></span><span class="gk-nav-hamburger__line"></span>
+                </button>
+              </div>
+            </header>
+            <div id="fsn-p" class="gk-fsn-panel" aria-hidden="true">
+              <nav aria-label="Primary navigation"><ul class="gk-fsn-list">
+                ${LINKS.map((l, i) => `<li class="gk-fsn-item"><a href="${l.href}" class="gk-fsn-link" style="--i:${i}" ${l.href===activeHref?'aria-current="page"':''}><span>${l.label}</span><span class="gk-fsn-desc">${l.description}</span></a></li>`).join("")}
+              </ul></nav>
+            </div>
+            <div class="gk-fsn-page" style="height:calc(100% - 69px);overflow-y:auto;">${demoContent()}</div>
+          </div>`;
+        const root = stage.querySelector(".gk-fsn-root");
+        const btn = stage.querySelector(".gk-nav-hamburger");
+        const panel = stage.querySelector(".gk-fsn-panel");
+        const setOpen = (v) => {
+          root.dataset.open = String(v);
+          btn.setAttribute("aria-expanded", String(v));
+          panel.setAttribute("aria-hidden", String(!v));
+          btn.setAttribute("aria-label", v ? "Close navigation menu" : "Open navigation menu");
+          log(v ? "FullScreenNav open" : "FullScreenNav closed");
+        };
+        btn.onclick = () => setOpen(root.dataset.open !== "true");
+        stage.querySelectorAll(".gk-fsn-link").forEach(a => a.onclick = (e) => { e.preventDefault(); activeHref = a.getAttribute("href"); setOpen(false); log("Navigated to " + activeHref); });
+        wireMenuA11y(panel, () => root.dataset.open === "true", () => setOpen(false), btn);
+      }
+
+      if (id === "morphing") {
+        stage.innerHTML = `
+          <div class="stage-scroll">
+            <nav aria-label="Primary navigation" class="gk-nav-scope gk-mn-nav">
+              <a href="#overview" class="gk-nav-logo">Atelier</a>
+              <ul class="gk-mn-triggers" role="menubar">
+                ${LINKS.map((l, i) => l.children ? `<li><button type="button" class="gk-mn-trigger" data-idx="${i}" aria-expanded="false" aria-controls="mn-panel">${l.label} <span class="gk-mn-chevron"></span></button></li>` : `<li><a href="${l.href}" class="gk-mn-trigger">${l.label}</a></li>`).join("")}
+              </ul>
+              <div class="gk-mn-actions">
+                <a href="#contact" class="gk-nav-btn gk-nav-btn--primary">Inquire</a>
+                <button type="button" class="gk-nav-hamburger gk-mn-mobile-toggle" aria-expanded="false" aria-controls="mn-mobile" aria-label="Open menu">
+                  <span class="gk-nav-hamburger__line"></span><span class="gk-nav-hamburger__line"></span>
+                </button>
+              </div>
+              <div class="gk-mn-stage"><div id="mn-panel" class="gk-mn-panel" data-open="false" style="width:280px;height:120px;"></div></div>
+              <div id="mn-mobile" class="gk-mn-mobile-menu" data-open="false"><ul class="gk-mn-mobile-list">
+                ${LINKS.map(l => `<li><a href="${l.href}" class="gk-mn-mobile-link">${l.label}</a></li>`).join("")}
+              </ul></div>
+            </nav>
+            ${demoContent()}
+          </div>`;
+        const nav = stage.querySelector(".gk-mn-nav");
+        const panel = stage.querySelector("#mn-panel");
+        const mobile = stage.querySelector("#mn-mobile");
+        const mBtn = stage.querySelector(".gk-mn-mobile-toggle");
+        const triggers = Array.from(stage.querySelectorAll(".gk-mn-trigger[data-idx]"));
+        let openIdx = null;
+        const closeAll = () => {
+          openIdx = null;
+          panel.dataset.open = "false";
+          mobile.dataset.open = "false";
+          mBtn.setAttribute("aria-expanded", "false");
+          triggers.forEach(t => t.setAttribute("aria-expanded", "false"));
+        };
+        const openAt = (i) => {
+          const item = LINKS[i];
+          if (!item?.children) return;
+          openIdx = i;
+          panel.innerHTML = `<div class="gk-mn-pane"><ul class="gk-mn-grid" data-cols="${item.children.length >= 3 ? '2' : '1'}">${item.children.map(c => `<li><a href="${c.href}" class="gk-mn-sublink"><strong>${c.label}</strong><span>${c.description}</span></a></li>`).join("")}</ul></div>`;
+          const pane = panel.querySelector(".gk-mn-pane");
+          const trig = triggers.find(t => Number(t.dataset.idx) === i);
+          const nr = nav.getBoundingClientRect();
+          const tr = trig.getBoundingClientRect();
+          const w = Math.ceil(pane.offsetWidth);
+          const h = Math.ceil(pane.offsetHeight);
+          const x = Math.round(Math.max(12, Math.min(nr.width - w - 12, tr.left - nr.left + tr.width/2 - w/2)));
+          panel.style.width = w + "px";
+          panel.style.height = h + "px";
+          panel.style.setProperty("--gk-mn-x", x + "px");
+          panel.dataset.open = "true";
+          triggers.forEach(t => t.setAttribute("aria-expanded", String(Number(t.dataset.idx) === i)));
+          log(`MorphingNav panel → ${item.label} (${w}×${h}px)`);
+        };
+        triggers.forEach(t => {
+          const i = Number(t.dataset.idx);
+          t.onmouseenter = () => openAt(i);
+          t.onclick = () => (openIdx === i ? closeAll() : openAt(i));
+          t.onkeydown = (e) => {
+            if (e.key === "ArrowRight") { const n = triggers[(triggers.indexOf(t)+1)%triggers.length]; n.focus(); openAt(Number(n.dataset.idx)); }
+            if (e.key === "ArrowLeft") { const p = triggers[(triggers.indexOf(t)-1+triggers.length)%triggers.length]; p.focus(); openAt(Number(p.dataset.idx)); }
+          };
+        });
+        nav.onmouseleave = () => { if (openIdx !== null) closeAll(); };
+        mBtn.onclick = () => { const v = mobile.dataset.open !== "true"; mobile.dataset.open = String(v); mBtn.setAttribute("aria-expanded", String(v)); log(v ? "Mobile menu open" : "Mobile menu closed"); };
+        wireMenuA11y(panel, () => openIdx !== null || mobile.dataset.open === "true", closeAll, mBtn);
+      }
+
+      if (id === "notch") {
+        stage.innerHTML = `
+          <div class="stage-scroll" id="notch-scroll">
+            <div class="gk-nav-scope gk-notch-wrap" style="--gk-progress:0;">
+              <nav aria-label="Section navigation" class="gk-notch" data-expanded="false" data-open="false">
+                <a href="#overview" class="gk-notch-brand">Atelier</a>
+                <div class="gk-notch-status"><span id="notch-label">Overview</span><span class="gk-notch-pct" id="notch-pct">0%</span></div>
+                <button type="button" class="gk-notch-toggle" aria-expanded="false" aria-controls="notch-menu" aria-label="Expand navigation menu">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+                <div class="gk-notch-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+              </nav>
+              <div id="notch-menu" class="gk-notch-menu" data-open="false">
+                <ul class="gk-notch-menu-list">
+                  ${LINKS.map(l => `<li><a href="${l.href}" class="gk-notch-menu-link"><span>${l.label}</span><small style="opacity:0.6">${l.badge}</small></a></li>`).join("")}
+                </ul>
+              </div>
+            </div>
+            ${demoContent()}
+          </div>`;
+        const sc = stage.querySelector("#notch-scroll");
+        const wrap = stage.querySelector(".gk-notch-wrap");
+        const notch = stage.querySelector(".gk-notch");
+        const menu = stage.querySelector("#notch-menu");
+        const btn = stage.querySelector(".gk-notch-toggle");
+        const lbl = stage.querySelector("#notch-label");
+        const pct = stage.querySelector("#notch-pct");
+        const prog = stage.querySelector(".gk-notch-progress");
+        const setOpen = (v) => {
+          notch.dataset.open = String(v);
+          menu.dataset.open = String(v);
+          btn.setAttribute("aria-expanded", String(v));
+          log(v ? "Notch menu expanded" : "Notch menu collapsed");
+        };
+        btn.onclick = () => setOpen(menu.dataset.open !== "true");
+        const onScroll = () => {
+          const max = sc.scrollHeight - sc.clientHeight;
+          const p = max > 0 ? Math.min(1, Math.max(0, sc.scrollTop / max)) : 0;
+          wrap.style.setProperty("--gk-progress", p.toFixed(3));
+          pct.textContent = Math.round(p * 100) + "%";
+          prog.setAttribute("aria-valuenow", String(Math.round(p * 100)));
+          notch.dataset.expanded = String(sc.scrollTop > 40);
+          let cur = LINKS[0];
+          const probe = sc.getBoundingClientRect().top + 140;
+          LINKS.forEach(l => { const el = sc.querySelector(l.href); if (el && el.getBoundingClientRect().top <= probe) cur = l; });
+          lbl.textContent = cur.label;
+        };
+        sc.addEventListener("scroll", onScroll, { passive: true });
+        stage.querySelectorAll(".gk-notch-menu-link").forEach(a => a.onclick = (e) => {
+          e.preventDefault(); sc.querySelector(a.getAttribute("href"))?.scrollIntoView({ behavior: "smooth" }); setOpen(false);
+        });
+        wireMenuA11y(menu, () => menu.dataset.open === "true", () => setOpen(false), btn);
+      }
+
+      if (id === "topdrawer") {
+        stage.innerHTML = `
+          <div class="gk-nav-scope" style="height:100%;position:relative;">
+            <header class="gk-tdn-header">
+              <a href="#overview" class="gk-nav-logo">Atelier</a>
+              <div class="gk-fsn-actions">
+                <a href="#contact" class="gk-nav-btn gk-nav-btn--primary">Inquire</a>
+                <button type="button" class="gk-nav-hamburger" aria-expanded="false" aria-controls="tdn-drawer" aria-label="Open navigation drawer">
+                  <span class="gk-nav-hamburger__line"></span><span class="gk-nav-hamburger__line"></span>
+                </button>
+              </div>
+            </header>
+            <div class="gk-tdn-backdrop" data-open="false"></div>
+            <div id="tdn-drawer" class="gk-tdn-drawer" data-open="false" role="dialog" aria-modal="true" aria-label="Primary navigation">
+              <div class="gk-tdn-top"><span class="gk-nav-logo">Atelier</span><button type="button" class="gk-nav-btn" id="tdn-close">Close</button></div>
+              <nav><ul class="gk-tdn-list">
+                ${LINKS.map((l, i) => `<li><a href="${l.href}" class="gk-tdn-link" style="--i:${i}"><strong>${l.label}</strong><span>${l.description}</span></a></li>`).join("")}
+              </ul></nav>
+            </div>
+            <div class="stage-scroll" style="height:calc(100% - 69px);">${demoContent()}</div>
+          </div>`;
+        const drawer = stage.querySelector("#tdn-drawer");
+        const bd = stage.querySelector(".gk-tdn-backdrop");
+        const btn = stage.querySelector(".gk-nav-hamburger");
+        const closeBtn = stage.querySelector("#tdn-close");
+        const setOpen = (v) => {
+          drawer.dataset.open = String(v);
+          bd.dataset.open = String(v);
+          btn.setAttribute("aria-expanded", String(v));
+          log(v ? "TopDrawerNav open" : "TopDrawerNav closed");
+        };
+        btn.onclick = () => setOpen(drawer.dataset.open !== "true");
+        bd.onclick = () => setOpen(false);
+        closeBtn.onclick = () => setOpen(false);
+        stage.querySelectorAll(".gk-tdn-link").forEach(a => a.onclick = (e) => { e.preventDefault(); setOpen(false); log("Selected " + a.textContent.trim()); });
+        wireMenuA11y(drawer, () => drawer.dataset.open === "true", () => setOpen(false), btn);
+      }
+
+      if (id === "pageswitcher") {
+        stage.innerHTML = `
+          <div class="gk-nav-scope gk-psn-root" data-open="false" style="height:100%;">
+            <header class="gk-psn-bar">
+              <span class="gk-nav-logo">Atelier</span>
+              <button type="button" class="gk-nav-btn" id="psn-btn" aria-expanded="false" aria-controls="psn-deck">Pages</button>
+            </header>
+            <div class="gk-psn-stage">
+              <div class="gk-psn-current">${demoContent()}</div>
+              <nav id="psn-deck" class="gk-psn-deck" aria-label="Page switcher">
+                <div class="gk-psn-deck-header"><p class="gk-psn-deck-title">Switch view</p><button type="button" class="gk-nav-btn" id="psn-close">Close</button></div>
+                <div class="gk-psn-track">
+                  ${LINKS.map((l, i) => `
+                    <button type="button" class="gk-psn-card" data-href="${l.href}" ${l.href===activeHref?'aria-current="page"':''}>
+                      <div class="gk-psn-preview" style="background:linear-gradient(135deg, rgba(20,20,19,${0.04 + i*0.03}), rgba(20,20,19,${0.12 + i*0.04}));padding:1rem;flex-direction:column;align-items:flex-start;justify-content:flex-end;">
+                        <small style="font-family:ui-monospace,monospace;font-size:0.68rem;opacity:0.65;">${l.badge}</small>
+                        <strong style="font-size:1.15rem;letter-spacing:-0.02em;">${l.label}</strong>
+                      </div>
+                      <div class="gk-psn-meta"><small>View ${l.badge}</small><strong>${l.label}</strong><span style="font-size:0.78rem;color:var(--gk-nav-muted);">${l.description}</span></div>
+                    </button>`).join("")}
+                </div>
+              </nav>
+            </div>
+          </div>`;
+        const root = stage.querySelector(".gk-psn-root");
+        const btn = stage.querySelector("#psn-btn");
+        const closeBtn = stage.querySelector("#psn-close");
+        const cards = Array.from(stage.querySelectorAll(".gk-psn-card"));
+        const setOpen = (v) => {
+          root.dataset.open = String(v);
+          btn.setAttribute("aria-expanded", String(v));
+          btn.textContent = v ? "Done" : "Pages";
+          log(v ? "PageSwitcherNav deck open" : "PageSwitcherNav closed");
+        };
+        btn.onclick = () => setOpen(root.dataset.open !== "true");
+        closeBtn.onclick = () => setOpen(false);
+        cards.forEach((c, i) => {
+          c.onclick = () => { activeHref = c.dataset.href; cards.forEach(x => x.removeAttribute("aria-current")); c.setAttribute("aria-current", "page"); setOpen(false); log("Switched to " + activeHref); };
+          c.onkeydown = (e) => {
+            if (e.key === "ArrowRight") cards[(i+1)%cards.length].focus();
+            if (e.key === "ArrowLeft") cards[(i-1+cards.length)%cards.length].focus();
+          };
+        });
+        wireMenuA11y(stage.querySelector("#psn-deck"), () => root.dataset.open === "true", () => setOpen(false), btn);
+      }
+
+      if (id === "expandingbar") {
+        stage.innerHTML = `
+          <div class="stage-scroll" id="ebn-scroll">
+            <nav aria-label="Product navigation" class="gk-nav-scope gk-ebn" data-scrolled="false">
+              <div class="gk-ebn-inner">
+                <a href="#overview" class="gk-nav-logo gk-ebn-title" id="ebn-title">Studio Edition</a>
+                <ul class="gk-ebn-links">
+                  ${LINKS.map(l => `<li><a href="${l.href}" class="gk-ebn-link">${l.label}</a></li>`).join("")}
+                </ul>
+                <div class="gk-ebn-right" id="ebn-right">
+                  <a href="#contact" class="gk-nav-btn gk-nav-btn--primary">Reserve</a>
+                  <button type="button" class="gk-nav-hamburger gk-ebn-mobile-btn" aria-expanded="false" aria-controls="ebn-sheet" aria-label="Open menu">
+                    <span class="gk-nav-hamburger__line"></span><span class="gk-nav-hamburger__line"></span>
+                  </button>
+                </div>
+              </div>
+              <div id="ebn-sheet" class="gk-ebn-mobile-sheet" hidden>
+                ${LINKS.map(l => `<a href="${l.href}" class="gk-ebn-link">${l.label}</a>`).join("")}
+              </div>
+            </nav>
+            ${demoContent()}
+          </div>`;
+        const sc = stage.querySelector("#ebn-scroll");
+        const nav = stage.querySelector(".gk-ebn");
+        const title = stage.querySelector("#ebn-title");
+        const right = stage.querySelector("#ebn-right");
+        const mBtn = stage.querySelector(".gk-ebn-mobile-btn");
+        const sheet = stage.querySelector("#ebn-sheet");
+        let lastScrolled = false;
+        const playFlip = (el, first) => {
+          const last = el.getBoundingClientRect();
+          const dx = first.left - last.left, dy = first.top - last.top;
+          const sx = last.width ? first.width / last.width : 1, sy = last.height ? first.height / last.height : 1;
+          if (stage.dataset.reduced === "true") return;
+          el.style.transition = "none"; el.style.transformOrigin = "top left";
+          el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+          void el.offsetWidth;
+          el.style.transition = "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)";
+          el.style.transform = "translate3d(0, 0, 0) scale(1, 1)";
+        };
+        sc.addEventListener("scroll", () => {
+          const next = sc.scrollTop > 60;
+          if (next === lastScrolled) return;
+          const fT = title.getBoundingClientRect(), fR = right.getBoundingClientRect();
+          lastScrolled = next;
+          nav.dataset.scrolled = String(next);
+          playFlip(title, fT); playFlip(right, fR);
+          log(next ? "ExpandingBarNav compact (FLIP glide)" : "ExpandingBarNav spacious");
+        }, { passive: true });
+        mBtn.onclick = () => { const open = sheet.hidden; sheet.hidden = !open; mBtn.setAttribute("aria-expanded", String(open)); };
+        wireMenuA11y(sheet, () => !sheet.hidden, () => { sheet.hidden = true; mBtn.setAttribute("aria-expanded", "false"); }, mBtn);
+      }
+
+      if (id === "bottomfloat") {
+        stage.innerHTML = `
+          <div class="stage-scroll" style="padding-bottom:6rem;">${demoContent()}</div>
+          <div class="gk-nav-scope gk-bfn-wrap" data-open="false" style="position:absolute;">
+            <nav id="bfn-menu" class="gk-bfn-menu" aria-label="Floating navigation" aria-hidden="true">
+              <ul class="gk-bfn-list">
+                ${LINKS.map((l, i) => `<li><a href="${l.href}" class="gk-bfn-link" style="--i:${LINKS.length-1-i}"><span>${l.label}</span><small>${l.description}</small></a></li>`).join("")}
+              </ul>
+            </nav>
+            <div class="gk-bfn-bar">
+              <div class="gk-bfn-bar-content">
+                <span style="font-weight:640;font-size:0.88rem;">Atelier</span>
+                <div style="display:flex;gap:0.15rem;">
+                  <a href="#work" class="gk-bfn-quick-link">Work</a>
+                  <a href="#studio" class="gk-bfn-quick-link">Studio</a>
+                </div>
+              </div>
+              <button type="button" class="gk-bfn-toggle" aria-expanded="false" aria-controls="bfn-menu" aria-label="Open navigation menu">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 6h12M3 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>`;
+        const wrap = stage.querySelector(".gk-bfn-wrap");
+        const menu = stage.querySelector("#bfn-menu");
+        const btn = stage.querySelector(".gk-bfn-toggle");
+        const setOpen = (v) => {
+          wrap.dataset.open = String(v);
+          menu.setAttribute("aria-hidden", String(!v));
+          btn.setAttribute("aria-expanded", String(v));
+          btn.setAttribute("aria-label", v ? "Close navigation menu" : "Open navigation menu");
+          btn.innerHTML = v
+            ? '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 6h12M3 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+          log(v ? "BottomFloatingNav morphed to X" : "BottomFloatingNav collapsed to pill");
+        };
+        btn.onclick = () => setOpen(wrap.dataset.open !== "true");
+        stage.querySelectorAll(".gk-bfn-link").forEach(a => a.onclick = (e) => { e.preventDefault(); setOpen(false); log("Navigated to " + a.getAttribute("href")); });
+        wireMenuA11y(menu, () => wrap.dataset.open === "true", () => setOpen(false), btn);
+      }
+    }
+
+    // Build selector tabs
+    PATTERNS.forEach(p => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab-btn";
+      b.role = "tab";
+      b.dataset.id = p.id;
+      b.textContent = p.name;
+      b.onclick = () => renderPattern(p.id);
+      tabsEl.appendChild(b);
+    });
+
+    document.getElementById("theme").onchange = (e) => { stage.dataset.theme = e.target.value; log("Theme: " + e.target.value); };
+    const mobBtn = document.getElementById("toggle-mobile");
+    mobBtn.onclick = () => {
+      const next = stage.dataset.mobile !== "true";
+      stage.dataset.mobile = String(next);
+      mobBtn.setAttribute("aria-pressed", String(next));
+      log(next ? "375px mobile preview" : "Desktop preview");
+    };
+    const redBtn = document.getElementById("toggle-reduced");
+    redBtn.onclick = () => {
+      const next = stage.dataset.reduced !== "true";
+      stage.dataset.reduced = String(next);
+      redBtn.setAttribute("aria-pressed", String(next));
+      log(next ? "Reduced motion ON" : "Reduced motion OFF");
+    };
+
+    renderPattern("fullscreen");
+  </script>
+</body>
+</html>
