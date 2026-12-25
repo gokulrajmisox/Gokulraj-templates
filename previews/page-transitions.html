@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — 7 Page Transitions Live Preview</title>
+  <link rel="stylesheet" href="../components/page-transitions/page-transitions.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ef; color: #141413; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    header, .toolbar, .shell { max-width: 1180px; margin: 0 auto; padding: 1.25rem; }
+    header { border-bottom: 1px solid rgba(20,20,19,.12); padding-top: 1.75rem; }
+    .eyebrow { font-family: ui-monospace, monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #5c5850; margin: 0 0 .25rem; }
+    h1 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.03em; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; align-items: center; }
+    .tabs { display: flex; flex-wrap: wrap; gap: .35rem; }
+    button { min-height: 44px; padding: 0 .9rem; border-radius: 9999px; border: 1px solid rgba(20,20,19,.16); background: #fff; color: #141413; font: inherit; font-size: .84rem; font-weight: 560; cursor: pointer; }
+    button[aria-selected="true"], .go-btn { background: #141413; color: #f6f4ef; border-color: #141413; }
+    .stage-wrap { position: relative; height: 480px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(20,20,19,.16); background: #fff; box-shadow: 0 18px 48px rgba(14,14,13,.08); }
+    .gk-pt-scribble-overlay, .gk-pt-sweep-curtain, .gk-pt-logo-cover { position: absolute !important; }
+    .page-card { height: 100%; padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .page-card h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 3.2rem); letter-spacing: -.04em; line-height: 1.02; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Gokulraj Templates · Module 2 · Zero Dependencies</p>
+    <h1>7 Page Transitions — Live Interactive Preview</h1>
+    <p style="margin:0;color:#5c5850;">Reuses <code>components/page-transitions/page-transitions.css</code>. Click rapidly to test interruptibility. <a href="index.html" style="color:inherit;">Back to Arsenal Gallery</a></p>
+  </header>
+  <div class="toolbar">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <button class="go-btn" id="next-btn" type="button">Transition to Next Page →</button>
+  </div>
+  <main class="shell">
+    <div class="stage-wrap" id="stage"></div>
+  </main>
+  <script>
+    const PAGES = [
+      { title: "Autumn Edition", sub: "01 / Collection", bg: "#f6f4ef", fg: "#141413" },
+      { title: "Spatial Studio", sub: "02 / Architecture", bg: "#1c1c1a", fg: "#f4f2ec" },
+      { title: "Tactile Objects", sub: "03 / Products", bg: "#ebe4d8", fg: "#2a2119" }
+    ];
+    const TX = [
+      { id: "bending", cls: "gk-pt-bending", name: "BendingImages", mid: 280, tot: 620 },
+      { id: "scribble", cls: "gk-pt-scribble", name: "ScribbleReveal", mid: 340, tot: 680 },
+      { id: "clip", cls: "gk-pt-clip", name: "ClipReveal", mid: 280, tot: 620 },
+      { id: "sweep", cls: "gk-pt-sweep", name: "FadeSweep", mid: 320, tot: 640 },
+      { id: "stack", cls: "gk-pt-stack", name: "ColorStack", mid: 260, tot: 560 },
+      { id: "diag", cls: "gk-pt-diag", name: "DiagonalClipReveal", mid: 280, tot: 640 },
+      { id: "logo", cls: "gk-pt-logo", name: "LogoCover", mid: 340, tot: 700 }
+    ];
+    let curTx = TX[0], pageIdx = 0, runId = 0, timers = [];
+    const stage = document.getElementById("stage");
+    const tabs = document.getElementById("tabs");
+
+    function card(p) {
+      return `<div class="page-card" style="background:${p.bg};color:${p.fg};">
+        <div><p class="eyebrow" style="color:inherit;opacity:.65;">${p.sub}</p><h2>${p.title}</h2></div>
+        <p style="margin:0;opacity:.72;max-width:44ch;">Pattern: <strong>${curTx.name}</strong> — GPU-accelerated, interruptible, instant under prefers-reduced-motion.</p>
+      </div>`;
+    }
+
+    function renderIdle() {
+      stage.innerHTML = `<div class="gk-pt-stage ${curTx.cls}" data-active="false" data-phase="idle" style="height:100%;"><div class="gk-pt-layer gk-pt-layer--next" style="height:100%;">${card(PAGES[pageIdx])}</div></div>`;
+    }
+
+    function trigger() {
+      timers.forEach(clearTimeout); timers = [];
+      const id = ++runId;
+      const prev = PAGES[pageIdx];
+      pageIdx = (pageIdx + 1) % PAGES.length;
+      const next = PAGES[pageIdx];
+      const overlay = curTx.id === "scribble"
+        ? `<div class="gk-pt-scribble-overlay"><svg viewBox="0 0 1200 800" preserveAspectRatio="none"><path class="gk-pt-scribble-path" d="M-80 120 C 260 -40, 940 60, 1280 180 C 980 280, 180 210, -80 360 C 240 440, 980 340, 1280 510 C 960 610, 220 560, -80 710 C 320 790, 880 700, 1280 760"/></svg></div>`
+        : curTx.id === "sweep" ? `<div class="gk-pt-sweep-curtain"></div>`
+        : curTx.id === "logo" ? `<div class="gk-pt-logo-cover"><span class="gk-pt-logo-mark">ATELIER</span></div>` : "";
+      const swapMid = curTx.id === "scribble" || curTx.id === "sweep" || curTx.id === "logo";
+      stage.innerHTML = `<div class="gk-pt-stage ${curTx.cls}" data-active="true" data-phase="exit" style="height:100%;">
+        ${overlay}
+        ${!swapMid ? `<div class="gk-pt-layer gk-pt-layer--prev" style="height:100%;">${card(prev)}</div>` : ""}
+        <div class="gk-pt-layer gk-pt-layer--next" style="height:100%;">${card(swapMid ? prev : next)}</div>
+      </div>`;
+      const root = stage.firstElementChild;
+      timers.push(setTimeout(() => {
+        if (id !== runId) return;
+        root.dataset.phase = "enter";
+        if (swapMid) root.querySelector(".gk-pt-layer--next").innerHTML = card(next);
+      }, curTx.mid));
+      timers.push(setTimeout(() => {
+        if (id !== runId) return;
+        renderIdle();
+      }, curTx.tot + 20));
+    }
+
+    TX.forEach(t => {
+      const b = document.createElement("button");
+      b.type = "button"; b.role = "tab"; b.textContent = t.name;
+      b.setAttribute("aria-selected", String(t.id === curTx.id));
+      b.onclick = () => {
+        curTx = t;
+        tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+        trigger();
+      };
+      tabs.appendChild(b);
+    });
+    document.getElementById("next-btn").onclick = trigger;
+    renderIdle();
+  </script>
+</body>
+</html>

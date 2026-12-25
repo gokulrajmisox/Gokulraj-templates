@@ -1,0 +1,252 @@
+/**
+ * Gokulraj Templates — 7 Original Page Transition Styles
+ *
+ * Themeable via CSS variables; GPU transforms, opacity, clip-path & SVG stroke.
+ * Instant swap under prefers-reduced-motion: reduce. Zero runtime dependencies.
+ * Origin: Original MIT implementation.
+ */
+
+:root {
+  --gk-pt-bg: #f6f4ef;
+  --gk-pt-cover: #141413;
+  --gk-pt-cover-fg: #f6f4ef;
+  --gk-pt-stroke: #141413;
+  --gk-pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gk-pt-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --gk-pt-z: 950;
+}
+
+.gk-pt-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  background: var(--gk-pt-bg);
+}
+
+.gk-pt-layer {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  background: var(--gk-pt-bg);
+  will-change: transform, opacity, clip-path;
+}
+
+.gk-pt-layer--prev {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gk-pt-layer--next {
+  position: relative;
+  z-index: 2;
+}
+
+/* 1. BendingImages — next page slides up from underneath with subtle tilt/skew settle */
+.gk-pt-bending[data-active="true"] .gk-pt-layer--prev {
+  animation: gk-pt-bend-out 560ms var(--gk-pt-ease) forwards;
+}
+.gk-pt-bending[data-active="true"] .gk-pt-layer--next {
+  animation: gk-pt-bend-in 620ms var(--gk-pt-ease) forwards;
+  transform-origin: center bottom;
+}
+@keyframes gk-pt-bend-out {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  to { transform: translate3d(0, -10%, 0) scale(0.95); opacity: 0.45; }
+}
+@keyframes gk-pt-bend-in {
+  from { transform: translate3d(0, 100%, 0) skewY(2.2deg); opacity: 0.92; }
+  to { transform: translate3d(0, 0, 0) skewY(0deg); opacity: 1; }
+}
+
+/* 2. ScribbleReveal — SVG stroke scribbles over screen, then scribbles out revealing next page */
+.gk-pt-scribble-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gk-pt-z);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gk-pt-scribble-overlay svg {
+  width: 100%;
+  height: 100%;
+}
+.gk-pt-scribble-path {
+  fill: none;
+  stroke: var(--gk-pt-stroke);
+  stroke-width: 150;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 4200;
+  stroke-dashoffset: 4200;
+}
+.gk-pt-scribble[data-phase="exit"] .gk-pt-scribble-path {
+  animation: gk-pt-scribble-draw 340ms var(--gk-pt-ease-in-out) forwards;
+}
+.gk-pt-scribble[data-phase="enter"] .gk-pt-scribble-path {
+  animation: gk-pt-scribble-erase 340ms var(--gk-pt-ease-in-out) forwards;
+}
+@keyframes gk-pt-scribble-draw {
+  from { stroke-dashoffset: 4200; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes gk-pt-scribble-erase {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -4200; }
+}
+
+/* 3. ClipReveal — old page shifts up; new opens from small inset box to full screen */
+.gk-pt-clip[data-active="true"] .gk-pt-layer--prev {
+  animation: gk-pt-clip-out 560ms var(--gk-pt-ease) forwards;
+}
+.gk-pt-clip[data-active="true"] .gk-pt-layer--next {
+  animation: gk-pt-clip-in 620ms var(--gk-pt-ease) forwards;
+}
+@keyframes gk-pt-clip-out {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to { transform: translate3d(0, -14%, 0); opacity: 0.4; }
+}
+@keyframes gk-pt-clip-in {
+  from { clip-path: inset(28% 28% 28% 28% round 20px); transform: scale(0.94); }
+  to { clip-path: inset(0% 0% 0% 0% round 0px); transform: scale(1); }
+}
+
+/* 4. FadeSweep — old fades out, soft dark gradient sweeps across, new fades in */
+.gk-pt-sweep-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gk-pt-z);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(20, 20, 19, 0.72) 45%,
+    rgba(20, 20, 19, 0.88) 55%,
+    transparent 100%
+  );
+  transform: translate3d(-110%, 0, 0);
+}
+.gk-pt-sweep[data-phase="exit"] .gk-pt-sweep-curtain,
+.gk-pt-sweep[data-phase="enter"] .gk-pt-sweep-curtain {
+  animation: gk-pt-sweep-move 640ms var(--gk-pt-ease-in-out) forwards;
+}
+.gk-pt-sweep[data-phase="exit"] .gk-pt-layer--next {
+  opacity: 0;
+}
+.gk-pt-sweep[data-phase="enter"] .gk-pt-layer--next {
+  animation: gk-pt-fade-in 320ms var(--gk-pt-ease) forwards;
+}
+@keyframes gk-pt-sweep-move {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(110%, 0, 0); }
+}
+@keyframes gk-pt-fade-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* 5. ColorStack — old page shrinks/fades down; new page rises from bottom */
+.gk-pt-stack[data-active="true"] .gk-pt-layer--prev {
+  animation: gk-pt-stack-out 560ms var(--gk-pt-ease) forwards;
+  transform-origin: center top;
+}
+.gk-pt-stack[data-active="true"] .gk-pt-layer--next {
+  animation: gk-pt-stack-in 560ms var(--gk-pt-ease) forwards;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.16);
+}
+@keyframes gk-pt-stack-out {
+  from { transform: scale(1) translate3d(0, 0, 0); opacity: 1; border-radius: 0px; }
+  to { transform: scale(0.9) translate3d(0, 36px, 0); opacity: 0.35; border-radius: 24px; }
+}
+@keyframes gk-pt-stack-in {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: translate3d(0, 0, 0); border-radius: 0px; }
+}
+
+/* 6. DiagonalClipReveal — diagonal polygon reveal + blur-to-sharp entrance */
+.gk-pt-diag[data-active="true"] .gk-pt-layer--next {
+  animation: gk-pt-diag-in 640ms var(--gk-pt-ease) forwards;
+}
+@keyframes gk-pt-diag-in {
+  from {
+    clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+    filter: blur(8px);
+    opacity: 0.7;
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+/* 7. LogoCover — cover rises from bottom with animated brand mark, then lifts away */
+.gk-pt-logo-cover {
+  position: fixed;
+  inset: 0;
+  z-index: var(--gk-pt-z);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gk-pt-cover);
+  color: var(--gk-pt-cover-fg);
+  pointer-events: none;
+  transform: translate3d(0, 102%, 0);
+}
+.gk-pt-logo-mark {
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  transform: scale(0.9) translate3d(0, 12px, 0);
+}
+.gk-pt-logo[data-phase="exit"] .gk-pt-logo-cover {
+  animation: gk-pt-cover-up 340ms var(--gk-pt-ease) forwards;
+}
+.gk-pt-logo[data-phase="exit"] .gk-pt-logo-mark {
+  animation: gk-pt-mark-in 300ms var(--gk-pt-ease) 60ms forwards;
+}
+.gk-pt-logo[data-phase="enter"] .gk-pt-logo-cover {
+  animation: gk-pt-cover-away 360ms var(--gk-pt-ease) forwards;
+}
+.gk-pt-logo[data-phase="enter"] .gk-pt-logo-mark {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+@keyframes gk-pt-cover-up {
+  from { transform: translate3d(0, 102%, 0); }
+  to { transform: translate3d(0, 0%, 0); }
+}
+@keyframes gk-pt-cover-away {
+  from { transform: translate3d(0, 0%, 0); }
+  to { transform: translate3d(0, -102%, 0); }
+}
+@keyframes gk-pt-mark-in {
+  from { opacity: 0; transform: scale(0.9) translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+
+/* Reduced motion: instant swap, zero motion overlays */
+@media (prefers-reduced-motion: reduce) {
+  .gk-pt-layer,
+  .gk-pt-scribble-path,
+  .gk-pt-sweep-curtain,
+  .gk-pt-logo-cover,
+  .gk-pt-logo-mark {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .gk-pt-scribble-overlay,
+  .gk-pt-sweep-curtain,
+  .gk-pt-logo-cover {
+    display: none !important;
+  }
+}
