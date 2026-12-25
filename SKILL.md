@@ -66,12 +66,12 @@ See [`documentation/selective-adoption.md`](documentation/selective-adoption.md)
 
 ---
 
-## RULE #0C (MANDATORY): 3D GLB + Animations, Every-Section Transitions & Hero Composition
+## RULE #0C (MANDATORY): Contextual 3D, Every-Section Transitions & Hero Composition
 
 See full implementation spec & CSS pattern: [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md).
 
-1. **Every website needs a real 3D GLB + its animations by default:**
-   Select ONE domain-relevant `.glb` model (`scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`), render it live with its embedded animation clips and/or scroll-driven camera/model choreography, and never leave a downloaded `.glb` unused. Provide a static poster fallback for `prefers-reduced-motion` / non-WebGL devices.
+1. **Use 3D only when it meaningfully improves the brand experience — never force it:**
+   When a 3D model genuinely elevates the story or product, select ONE domain-relevant `.glb` model (`scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`), render it with **realistic PBR materials, lighting, and natural motion** (embedded clips and/or scroll-driven choreography), and never leave a downloaded `.glb` unused. **Do NOT force 3D into every section**, and never display raw wireframes, untextured geometry, bounding boxes, or debug viewers. Always keep a static poster fallback for `prefers-reduced-motion` / non-WebGL devices.
 2. **Section transitions between EVERY section (no abrupt stacked boxes):**
    Connect every adjacent section using intentional, scroll-linked, reversible transitions (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements) — keeping normal browser scroll intact.
 3. **5 Mandatory Hero Page Rules:**
@@ -80,6 +80,33 @@ See full implementation spec & CSS pattern: [`documentation/mandatory-template-h
    - **Reuse the colour from the photo:** Derive background, ink, shadows, and accent tokens directly from the actual hero photograph.
    - **Tuck the title BEHIND the subject:** 3-layer stack — background photo → monumental heavy serif title → foreground masked/cutout subject overlapping the letters (`pointer-events: none`).
    - **Put a halftone texture of the photo:** Subtle print-editorial tonal halftone screen/dot pass derived from the photograph's luminance/color.
+
+---
+
+## RULE #0D (MANDATORY): Zero Technical Leakage & Context-Aware Presentation
+
+**Golden principle: Technology should power the experience, never accidentally become the experience.**
+
+1. **Never expose internal implementation details in customer-facing UI.** Strictly prohibit displaying:
+   - File formats & filenames (`GLB`, `GLTF`, `FBX`, `mint-black-tuxedo-jacket.glb`).
+   - Webhooks, API endpoints, internal service names, asset IDs, file paths, and component names.
+   - Debug info, developer controls, rendering stats, or library/framework names (`Three.js`, `React Three Fiber`, etc.).
+   - Technical labels like `"Drag to orbit"` unless the website is genuinely a 3D configurator.
+   Keep technical details strictly inside source code, developer docs, or internal tooling.
+2. **Abstract 3D into the finished brand experience:**
+   Present the subject naturally with realistic materials, textures, and lighting — never raw wireframes, untextured geometry, bounding boxes, or technical asset viewers.
+
+| WRONG (Technical Leakage) | RIGHT (Customer-Facing Experience) |
+|---|---|
+| `Black Tuxedo Jacket (GLB)` | `The Black Tuxedo` |
+| `Sculpted Sunglasses (GLB)` | `Sculpted Sunglasses` |
+| `Drag to Orbit` | `Discover the collection` |
+| `Model: mint-black-tuxedo-jacket.glb` | `Explore the look` |
+
+3. **Context-aware industry presentation:**
+   Match presentation to the actual business — Fashion: editorial photography & realistic clothing/fabric; Furniture: interior environments & realistic materials; Architecture: convincing architectural visualization; Automotive: cinematic vehicle presentation; Flowers: natural floral photography & botanical compositions; Technology: product-focused technical visuals only where appropriate. Never reuse one generic 3D viewer for every industry.
+4. **Preserve existing websites when fixing leakage:**
+   Do NOT redesign an existing website just to apply these rules — remove technical labels, debug visuals, and exposed implementation details while preserving existing content, identity, layout, and assets.
 
 ---
 

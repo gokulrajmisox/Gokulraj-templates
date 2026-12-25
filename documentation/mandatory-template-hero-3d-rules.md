@@ -1,4 +1,4 @@
-# Mandatory Rules: Direct Template Use, 3D GLB + Animations, Every-Section Transitions & Hero Composition
+# Mandatory Rules: Direct Template Use, Contextual 3D, Every-Section Transitions, Hero Composition & Zero Technical Leakage
 
 These rules exist to stop AI agents from **merely referencing** a template and rebuilding a generic flat page from scratch.
 
@@ -12,11 +12,12 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 
 ---
 
-## 2. Default Every Website to a Real 3D GLB + Its Animations
+## 2. Use Real 3D Only When Meaningful — Abstracted Into the Experience
 
-- **Every website should include a real, domain-relevant `.glb` / `.gltf` 3D model AND its animations** (embedded glTF clips and/or scroll-driven transforms, rotation, camera movement) unless the user explicitly asks for 2D-only or the device is in `prefers-reduced-motion` / WebGL fallback mode.
-- **Pick ONE matching model** from `catalog/assets.json` or `assets/3d/catalog/index.json` using `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra` — never download the whole warehouse, and never leave a selected `.glb` sitting unused in `public/models/`.
-- Drive its motion with GSAP `ScrollTrigger` + `useFrame` / `useAnimations` (reversible forwards & backwards). Always keep a static poster fallback for `prefers-reduced-motion` and non-WebGL devices.
+- **Use 3D only when it meaningfully improves the brand experience — do NOT force 3D into every section.**
+- When a real `.glb` / `.gltf` model earns its place, pick **ONE matching model** from `catalog/assets.json` or `assets/3d/catalog/index.json` using `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra` — never download the whole warehouse, and never leave a selected `.glb` sitting unused in `public/models/`.
+- Render with **realistic PBR materials, textures, lighting, and natural presentation** driven by embedded clips and/or GSAP `ScrollTrigger` + `useFrame` (reversible forwards & backwards). Always keep a static poster fallback for `prefers-reduced-motion` and non-WebGL devices.
+- **Never** expose raw wireframes, untextured geometry, bounding boxes, debug models, technical asset viewers, file formats (`.glb`/`.gltf`), filenames, or `"Drag to orbit"` labels in normal business websites (unless genuinely building a 3D configurator).
 
 ---
 
@@ -110,3 +111,31 @@ Every editorial, brand, product, portfolio, or boutique hero **MUST** implement 
 ```
 
 > **Note:** On mobile (`< 640px`), scale the title (`clamp(3.25rem, 18vw, 6rem)`) and keep the subject framing centered with zero horizontal overflow and readable contrast for CTAs and nav.
+
+---
+
+## 5. Zero Technical Leakage & Context-Aware Presentation (Rule #0D)
+
+*Golden principle: **Technology should power the experience, never accidentally become the experience.***
+
+- **Zero technical leakage in customer-facing UI:** Never show `GLB`/`GLTF`/`FBX`, model filenames, webhooks, API endpoints, internal service names, asset IDs, file paths, component names, debug stats, library names, or `"Drag to orbit"` labels (unless building a genuine 3D configurator).
+- **Abstract 3D into the experience:** No raw wireframes, untextured geometry, bounding boxes, debug models, or technical asset viewers on ordinary business websites.
+- **Preserve existing websites:** When fixing technical leakage or debug visuals on an existing site, keep its content, brand identity, layout, and assets intact unless a redesign is explicitly requested.
+
+| WRONG (Technical Leakage) | RIGHT (Customer-Facing Experience) |
+|---|---|
+| `Black Tuxedo Jacket (GLB)` | `The Black Tuxedo` |
+| `Sculpted Sunglasses (GLB)` | `Sculpted Sunglasses` |
+| `Drag to Orbit` | `Discover the collection` |
+| `Model: mint-black-tuxedo-jacket.glb` | `Explore the look` |
+
+**Context-aware presentation by industry:**
+- **Fashion:** Editorial photography, realistic clothing and fabric.
+- **Furniture:** Interior environments and realistic materials.
+- **Architecture:** Convincing architectural visualization.
+- **Automotive:** Cinematic vehicle presentation.
+- **Flowers:** Natural floral photography and botanical compositions.
+- **Technology:** Product-focused technical visuals where appropriate.
+
+See **Rule #0D** in [`../SKILL.md`](../SKILL.md) for the authoritative standard.
+
