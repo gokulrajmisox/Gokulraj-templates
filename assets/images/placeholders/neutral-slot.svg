@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Neutral visual placeholder">
+  <rect width="800" height="500" fill="#ece9e1"/>
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="#cbc6ba" stroke-width="1.5"/>
+  <g fill="none" stroke="#7d7970" stroke-width="2" stroke-linejoin="round" transform="translate(400 226)">
+    <rect x="-46" y="-32" width="92" height="64" rx="6"/>
+    <circle cx="-18" cy="-8" r="7"/>
+    <polyline points="-40,26 -14,2 8,22 24,8 40,26"/>
+  </g>
+  <text x="400" y="302" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#4f4d47">Original image slot — replace with project asset</text>
+</svg>

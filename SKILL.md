@@ -1,90 +1,144 @@
 ---
 name: gokulraj-templates
-description: Token-efficient frontend design intelligence library and agent skill for discovering, evaluating, reusing, and adapting 255 real frontend templates, 690 assets (287 3D models, 37 HDRs, 223 GLSL shaders, 4 textures, 139 icons), and 33 reusable component/shader libraries. Use before designing or coding any landing page, portfolio, SaaS site, e-commerce showcase, editorial site, 3D experience, or interactive scroll story.
+description: Frontend design intelligence library, Interactive UI Component Arsenal (68 components across cursors, buttons, cards, micro-interactions, and 3D/image utilities), 3,007+ verified GLB/GLTF 3D Asset Vault across 29 categories, 5-tier Intelligent Image Fallback Engine, and 255 reusable frontend templates. Enforces Content Preservation + Template Transformation as its highest-priority rule. Governed by frontend-craft-director.
 ---
 
-# Gokulraj Templates — Frontend Design Intelligence Skill
+# Gokulraj Templates — Frontend Design, Component Arsenal & 3D Asset Ecosystem
 
-Always query this library's **JSON registry** before generating new UI, 3D scenes, shaders, or motion code from scratch.
+Always query this library's **JSON registries** before writing new UI, cursors, buttons, cards, shaders, or 3D scenes from scratch.
 
-## Mandatory Token-Efficient Workflow
+**Governing design & engineering standard:** [frontend-craft-director](https://github.com/gokulrajmisox/frontend-craft-director)
 
-```
-REQUEST → SEARCH REGISTRY → SELECT TEMPLATE → INSPECT RELEVANT FILES → REUSE ASSETS → ADAPT → VALIDATE
-```
+---
 
-**NEVER** load the entire template collection or dump whole folders into conversation context.
+## RULE #0 (HIGHEST PRIORITY): Content Preservation + Template Transformation
 
-1. Start with `registry/stats.json` or `npm run search -- ...` (returns compact matches).
-2. Read `registry/templates-index.json` only when browsing a broad category.
-3. Inspect a single template's metadata with `npm run search -- --info <id>`.
-4. Open only the specific `entryFiles` (2–4 files) you need to adapt.
-5. Check license status before reusing or redistributing third-party code or assets.
+**CHANGE THE DESIGN, NOT THE BUSINESS.**
 
-## The 10 Core Rules
+Whenever someone requests a website redesign from a URL, repository, or existing frontend:
 
-1. **Inspect before designing:** Always search `registry/` before proposing layouts, animations, or 3D scenes.
-2. **Search the registry first:** Use `node scripts/search-registry.mjs` with `--query`, `--category`, `--stack`, `--assets`, or `--license`.
-3. **Match templates to product requirements:** Pick the closest architectural, visual, and stack match (React, Next.js, Vite, Astro, Vue, Svelte, SolidJS, HTML/CSS/JS).
-4. **Reuse existing assets:** Check `registry/assets.json` for `.glb`, `.gltf`, `.hdr`, `.exr`, `.tif`, `.glsl`, `.fbx`, `.obj`, `.blend`, and `.ico` files before generating or downloading replacements.
-5. **Reuse existing motion code:** Inspect existing GSAP, ScrollTrigger, Lenis, Locomotive Scroll, Framer Motion, and Barba.js implementations (`131` templates use animation libraries).
-6. **Adapt instead of regenerating:** Refactor and rebrand existing templates cleanly rather than rewriting layout and scroll mechanics from scratch.
-7. **Preserve attribution & licensing:** Check each template's `license` and `licenseStatus` (`permissive`, `copyleft`, `review-required`, `unverified`). Preserve `LICENSE` files and credit original authors.
-8. **Avoid unnecessary dependencies:** Reuse dependencies already present in the selected template's `package.json`.
-9. **Reuse component libraries:** Pull UI primitives and effects from indexed libraries in `registry/components.json` (`33` reusable libraries & shader demos).
-10. **Build new only when unsuitable:** Write fresh code only after verifying no suitable template, component, shader, or 3D asset exists in the registry.
+1. **Existing website content is the source of truth.** Inspect it completely and extract brand name, logo, headlines, descriptions, about copy, products/services, pricing, genuine testimonials, team members, portfolio projects, contact info, navigation destinations, and existing images/videos/assets.
+2. **Create a content-to-template mapping BEFORE editing:**
 
-## Quick Discovery Commands
+| Original Website | Template Destination |
+|---|---|
+| Brand name & logo | Header / footer identity |
+| Original hero headline | Template hero headline |
+| Original hero image | Template hero visual |
+| Original about content | Template about section |
+| Original products / services | Template showcase |
+| Genuine testimonials | Template testimonial section |
+| Original CTA & contact details | Template CTA / contact |
+
+3. **Reuse priority order:** Existing Gokulraj template → Existing UI Arsenal component → Verified open-source component → Custom code only when necessary.
+4. **Image replacement intelligence:** Match original images to slots by purpose (`hero → hero`, `team → team`, `product → product`, `portfolio → portfolio`). Only run the Intelligent Image Fallback Engine when a slot is missing or broken.
+5. **Strict prohibitions:**
+   - NEVER invent company info, fake testimonials, stats, pricing, or team members.
+   - NEVER replace real content with Lorem Ipsum or filler text.
+   - NEVER replace user images randomly with stock or AI-generated images.
+   - NEVER drop important website sections or functionality just to make a template fit.
+   - NEVER alter brand identity or the meaning of headlines.
+
+---
+
+## The 10 Mandatory Ecosystem Rules
+
+1. Existing user website content is the source of truth.
+2. Gokulraj Templates supplies the design system, layout, interactions, and components.
+3. Preserve original text, images, brand identity, and functionality.
+4. Replace template demo content with the user's actual website content.
+5. Search the **3,007-model 3D Asset Vault** (`assets/3d/catalog/index.json`) before creating new 3D models.
+6. Use the **5-tier Intelligent Image Fallback Engine** (`components/image-fallback/engine.ts`) with approved APIs when original images are missing.
+7. Never invent business information, customer metrics, or testimonials.
+8. Verify every component and asset license individually (never assume an entire repo shares one license).
+9. Optimize every external image and 3D model (`scripts/optimize-models/`, lazy loading, locked aspect ratios).
+10. Never load unused assets — never spawn multiple idle WebGL canvases.
+
+---
+
+## Intelligent Component Selection Workflow
+
+1. Inspect the existing project, design language, tech stack, and interaction opportunities.
+2. Search the **UI Component Arsenal** (`components/catalog.json`):
+   ```bash
+   node scripts/search-registry.mjs --arsenal --category cursors
+   node scripts/search-registry.mjs --arsenal --query "magnetic"
+   ```
+3. Search **255 existing templates** (`registry/templates-index.json`):
+   ```bash
+   node scripts/search-registry.mjs --query "portfolio" --limit 10
+   node scripts/search-registry.mjs --stack r3f,gsap --license permissive
+   node scripts/search-registry.mjs --info <template-id>
+   ```
+4. Compare alternatives from the **10 verified component discovery sources** in [`sources/README.md`](sources/README.md):
+   - React Bits (`reactbits.dev` — **MIT + Commons Clause v1.0**; local snapshot in `06-saas-modern/react-bits-animated/`)
+   - Craftwork (`craftwork.design` — verify per item)
+   - unstill (`unstill.dev` — verify per item)
+   - 21st.dev (`21st.dev` — verify per component)
+   - shadcn/ui (`ui.shadcn.com` — MIT)
+   - Untitled UI (`untitledui.com` — mixed MIT/Commercial; verify)
+   - ReUI (`reui.io` — verify per component)
+   - Intent UI (`intentui.com` — MIT; verify latest)
+   - Kibo UI (`kibo-ui.com` — MIT; verify latest)
+   - Animate UI (`animate-ui.com` — **MIT + Commons Clause**; local snapshot in `06-saas-modern/animate-ui-motion/`)
+5. Choose the **smallest useful dependency set**. Customize typography, colors, textures, spacing, and motion to match the real business.
+6. Test desktop, mobile, keyboard navigation, and `prefers-reduced-motion`.
+
+---
+
+## 3,007+ Verified 3D Asset Vault
+
+Search the compact vault index (`assets/3d/catalog/index.json` — 29/29 categories populated, 2,754 CC0-1.0, 100 MIT, 62 CC-BY-4.0, 1 Apache-2.0):
 
 ```bash
-# Search templates by keyword
-node scripts/search-registry.mjs --query "portfolio" --limit 10
-
-# Filter by category
-node scripts/search-registry.mjs --category 3d-experiences --limit 10
-
-# Filter by tech stack
-node scripts/search-registry.mjs --stack r3f,gsap --limit 10
-
-# Filter by permissive license only
-node scripts/search-registry.mjs --license permissive --limit 15
-
-# Search 3D models, HDR environments, textures, or shaders
-node scripts/search-registry.mjs --assets models-3d --query "drone"
-node scripts/search-registry.mjs --assets hdr-environments --limit 10
-node scripts/search-registry.mjs --assets shaders --query "water"
-
-# Inspect a single template + its linked assets
-node scripts/search-registry.mjs --info bernie-skateboard-customizer
+node scripts/search-registry.mjs --vault --category automotive --license CC0-1.0 --limit 10
+node scripts/search-registry.mjs --vault --query "chair" --limit 10
+node scripts/search-registry.mjs --vault --animated --limit 10
 ```
 
-## Loading Assets From Correct Paths
+- **Intelligent selection:** Match models strictly to the site's industry (`architecture → buildings/interiors`, `automotive → cars/engines`, `technology → electronics/robotics`, `education → educational`, `medical → medical`). Never insert random 3D objects.
+- **Lazy rendering:** Use [`SmartModel`](components/smart-model/SmartModel.tsx) and [`SmartModelViewer`](components/model-viewer/SmartModelViewer.tsx) — max ONE active WebGL context inside [`AssetVaultBrowser`](components/asset-browser/AssetVaultBrowser.tsx).
+- **Pipeline scripts:** `scripts/ingest-models/`, `scripts/deduplicate-assets/`, `scripts/validate-models/`, `scripts/generate-thumbnails/`, `scripts/optimize-models/`, `scripts/build-catalog/`.
 
-Every asset record in `registry/assets.json` has a repository-relative `path`, `templateId`, `category`, `sizeBytes`, `sha256`, and `licenseStatus`.
+---
 
-- Copy only the specific asset needed into your target project's `public/` directory (e.g., `public/models/` or `public/environments/`).
-- Preserve any companion `.bin` or texture files when copying `.gltf` models.
-- For large `.glb` / `.hdr` assets, prefer compressed versions (e.g., `drone_compressed_final.glb` instead of `drone.glb`) when available.
-- Note on current repository snapshot: **2D raster images (`.png`/`.jpg`/`.webp`), videos (`.mp4`/`.webm`), GIFs, fonts, and SVGs are not bundled** in this snapshot — do not assume they exist locally. Verify paths against `registry/assets.json`.
+## 5-Tier Intelligent Image Fallback Engine
 
-## Anti-AI-Slop Design Rules (Mandatory)
+Priority order enforced by [`components/image-fallback/engine.ts`](components/image-fallback/engine.ts) and [`components/smart-image/SmartImage.tsx`](components/smart-image/SmartImage.tsx):
 
-Read [`references/anti-ai-slop.md`](references/anti-ai-slop.md) for the complete checklist. Never introduce:
+1. Existing image from the user's website.
+2. Existing image from the user's repository / assets folder.
+3. Relevant image from user-supplied resources.
+4. Context-aware search via official APIs (Openverse, Wikimedia Commons, Unsplash with required attribution + download tracking, Pexels, Pixabay). Never scrape or bypass limits.
+5. Neutral SVG placeholder (`assets/images/placeholders/neutral-slot.svg`) only if no licensed image is available.
 
-- Generic AI-generated purple/blue gradients or neon glows without brand justification.
-- Random floating 3D shapes or decorative WebGL without functional or narrative purpose.
-- Meaningless glassmorphism stacked everywhere.
-- Generic identical dashboard cards for editorial/marketing pages.
-- Unnecessary or jittery animations with no clear motion hierarchy.
-- Fake interactions, dead buttons, or placeholder links.
+Verify image source availability: `node scripts/verify-image-sources/index.mjs`.
 
-Prioritize: strong typography, intentional composition, editorial layouts, realistic PBR lighting/textures, contextual 3D (Three.js / R3F / Drei), meaningful scroll choreography (GSAP / ScrollTrigger / Lenis / Framer Motion), accessibility (`prefers-reduced-motion`, WCAG AA contrast), and responsive layouts.
+---
 
-## Sub-Skills & References
+## Anti-AI-Slop Design Standards
 
-- [`skills/token-efficient-discovery/SKILL.md`](skills/token-efficient-discovery/SKILL.md) — Minimal-context search workflow
-- [`skills/frontend-design-intelligence/SKILL.md`](skills/frontend-design-intelligence/SKILL.md) — Layout, typography, and anti-AI-slop rules
-- [`skills/threejs-asset-reuse/SKILL.md`](skills/threejs-asset-reuse/SKILL.md) — Reusing GLB/GLTF, HDR, textures, and GLSL shaders
-- [`skills/motion-choreography/SKILL.md`](skills/motion-choreography/SKILL.md) — Reusing GSAP, ScrollTrigger, Lenis, and Framer Motion patterns
-- [`references/licensing-policy.md`](references/licensing-policy.md) — Attribution & redistribution rules
-- [`examples/`](examples/) — Worked examples of reusing existing GLB models, R3F scroll scenes, and WebGL shaders
+Read [`references/anti-ai-slop.md`](references/anti-ai-slop.md) and govern every decision with `frontend-craft-director`:
+
+- No generic blue/purple gradients without brand justification.
+- No unnecessary glassmorphism stacked everywhere.
+- No random floating 3D shapes or decorative interactions without purpose.
+- No generic dashboard card grids on editorial pages.
+- No default button styling or dead controls.
+- No replacing real content with filler text.
+- Zero unnecessary dependencies.
+
+---
+
+## Documentation, Gallery & Attribution
+
+- Interactive Preview Gallery: [`previews/index.html`](previews/index.html)
+- Component Arsenal Guide: [`documentation/component-arsenal.md`](documentation/component-arsenal.md)
+- 3D Asset Catalogue Guide: [`documentation/3d-asset-catalogue.md`](documentation/3d-asset-catalogue.md)
+- Asset Licensing Policy: [`documentation/asset-licensing.md`](documentation/asset-licensing.md)
+- Image Fallback System: [`documentation/image-fallback-system.md`](documentation/image-fallback-system.md)
+- Asset Ingestion Guide: [`documentation/asset-ingestion-guide.md`](documentation/asset-ingestion-guide.md)
+- 3D Web Experience & Interaction Director: [`documentation/3d-web-experience-director.md`](documentation/3d-web-experience-director.md) & [`ScrollCameraRig`](components/3d-interactions/ScrollCameraRig.tsx)
+- Third-Party Notices & Origin Matrix: [`attribution/THIRD_PARTY_NOTICES.md`](attribution/THIRD_PARTY_NOTICES.md)
+- Worked Redesign Example: [`examples/redesign-with-content-preservation.md`](examples/redesign-with-content-preservation.md)
+- Sub-skills: [`skills/token-efficient-discovery/SKILL.md`](skills/token-efficient-discovery/SKILL.md), [`skills/frontend-design-intelligence/SKILL.md`](skills/frontend-design-intelligence/SKILL.md), [`skills/threejs-asset-reuse/SKILL.md`](skills/threejs-asset-reuse/SKILL.md), [`skills/motion-choreography/SKILL.md`](skills/motion-choreography/SKILL.md)

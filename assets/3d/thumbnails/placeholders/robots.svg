@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Robots 3D model preview placeholder">
+  <rect width="320" height="240" fill="#f3f2ef"/>
+  <rect x="16" y="16" width="288" height="208" rx="10" fill="none" stroke="#d4d0c8" stroke-width="1"/>
+  <g transform="translate(160 106)" fill="none" stroke="#4f4d47" stroke-width="1.5" stroke-linejoin="round">
+    <polygon points="0,-38 34,-18 34,20 0,40 -34,20 -34,-18"/>
+    <polyline points="-34,-18 0,2 34,-18"/>
+    <line x1="0" y1="2" x2="0" y2="40"/>
+  </g>
+  <text x="160" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2c2b27">Robots</text>
+  <text x="160" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6f6c64">GLB / GLTF PREVIEW</text>
+</svg>

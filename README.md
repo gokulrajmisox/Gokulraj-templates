@@ -1,7 +1,20 @@
-# Gokulraj Templates
+# Gokulraj Templates v2.0
 
 **Stop letting AI build you generic, boring websites.**
-Give your AI agent **255 real Awwwards-level websites, 287 3D models, 223 GLSL shaders, and 131 animated sites** — and watch it stop guessing and start shipping.
+Give your AI agent **255 real Awwwards-level websites, 69 reusable UI Arsenal components, 3,007 verified GLB/GLTF 3D models across 29 categories, a 5-tier Intelligent Image Fallback Engine, 223 GLSL shaders, and 131 animated sites** — governed by [`frontend-craft-director`](https://github.com/gokulrajmisox/frontend-craft-director).
+
+> **Highest-Priority Rule (Rule #0): Change the design, not the business.**
+> Every redesign preserves the user's real brand identity, headlines, descriptions, products, services, genuine testimonials, navigation, and existing photography inside Gokulraj's templates and components.
+
+---
+
+## What's New in v2.0
+
+- **Interactive UI Component Arsenal (`components/` — 69 searchable entries):** Unified single-rAF Custom Cursor System (14 modes), Premium Buttons (18 variants), Glass-Free Interactive Cards (18 types), Micro-interactions (13 primitives), `SmartModelViewer`, `SmartModel`, `AssetVaultBrowser`, and `SmartImage`.
+- **10 Verified Component Discovery Sources (`sources/`):** React Bits (`MIT + Commons Clause v1.0`), Craftwork, unstill, 21st.dev, shadcn/ui (`MIT`), Untitled UI, ReUI, Intent UI, Kibo UI, and Animate UI (`MIT + Commons Clause`) — with honest per-source license notices in [`attribution/THIRD_PARTY_NOTICES.md`](attribution/THIRD_PARTY_NOTICES.md).
+- **3,007+ Verified 3D Asset Vault (`assets/3d/catalog/`):** Deduplicated real models across **29/29 categories** (`2,754` CC0-1.0, `100` MIT, `62` CC-BY-4.0, `1` Apache-2.0) sourced from Poly Haven, KhronosGroup/glTF-Sample-Assets, ToxSam Open Source 3D Assets, Mint Free 3D Models, and local Git LFS snapshots. (`32/32` live GLB/GLTF HTTP Range probes passed.)
+- **5-Tier Intelligent Image Fallback Engine (`components/image-fallback/`):** Prioritizes user website → repo → supplied resources → official APIs (Openverse, Wikimedia Commons, Unsplash, Pexels, Pixabay) → neutral SVG placeholder.
+- **Interactive Preview Gallery:** Open [`previews/index.html`](previews/index.html) over a local HTTP server to browse components and search all 3,007 3D models lazily.
 
 ---
 
@@ -10,16 +23,16 @@ Give your AI agent **255 real Awwwards-level websites, 287 3D models, 223 GLSL s
 Open **Cursor, Claude Code, Antigravity, Windsurf, Codex, or ChatGPT** and paste this **right now**:
 
 ```text
-Clone https://github.com/gokulrajmisox/Gokulraj-templates (with `git lfs pull`), read `SKILL.md` first, and treat it as your mandatory design library.
+Clone https://github.com/gokulrajmisox/Gokulraj-templates, read `SKILL.md` first, and treat it as your mandatory design library (governed by https://github.com/gokulrajmisox/frontend-craft-director).
 
 Before you design or write a single line of frontend code:
-1. Search `scripts/search-registry.mjs` for the closest matching template, 3D model, HDR map, shader, or animation.
-2. Reuse real existing code and assets — NEVER regenerate generic AI layouts, fake floating 3D shapes, purple slop gradients, or dead buttons.
-3. Keep token usage tiny by reading only the registry results and the 2–4 entry files you actually need.
-4. Adapt the design to my brand, keep it accessible and responsive, and tell me which template/assets you reused.
+1. Preserve my real website content, brand identity, assets, and functionality (Rule #0: Change the design, not the business).
+2. Search `scripts/search-registry.mjs` (`--query`, `--arsenal`, `--vault`) for matching templates, UI components, and 3D models.
+3. Reuse verified open-source components and assets — check licenses individually and keep attribution.
+4. Fill only genuinely missing image slots via the 5-tier Image Fallback Engine; never invent filler copy or fake testimonials.
 ```
 
-That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 255 real references on speed dial**.
+That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 255 templates, 69 UI components, and 3,007 3D assets on speed dial**.
 
 ---
 

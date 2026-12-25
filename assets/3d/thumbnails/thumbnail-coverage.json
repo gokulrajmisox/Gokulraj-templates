@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-24T19:21:27.791Z",
+  "totalModels": 3007,
+  "withRemoteThumbnail": 2810,
+  "usingCategoryPlaceholderSvg": 197,
+  "coveragePercent": 93.4,
+  "categoryPlaceholderSvgsGenerated": 29,
+  "bySource": {
+    "gokulraj-templates-local": {
+      "total": 197,
+      "withThumbnail": 0
+    },
+    "khronos-gltf-samples": {
+      "total": 157,
+      "withThumbnail": 157
+    },
+    "mint-free-3d-models": {
+      "total": 1140,
+      "withThumbnail": 1140
+    },
+    "open-source-3d-assets": {
+      "total": 991,
+      "withThumbnail": 991
+    },
+    "polyhaven": {
+      "total": 522,
+      "withThumbnail": 522
+    }
+  }
+}

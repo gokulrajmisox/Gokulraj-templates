@@ -1,14 +1,21 @@
 {
   "name": "gokulraj-templates",
-  "version": "1.0.0",
-  "description": "An open-source frontend design intelligence library and agent skills collection for reusable templates, 3D assets, animations and token-efficient AI-assisted development.",
+  "version": "2.0.0",
+  "description": "An open-source frontend design intelligence library, Interactive UI Component Arsenal, 3,007+ 3D Asset Vault, Image Fallback Engine, and agent skills collection for reusable templates and token-efficient AI-assisted development.",
   "type": "module",
   "private": false,
   "scripts": {
     "scan": "node scripts/scan-collection.mjs",
     "search": "node scripts/search-registry.mjs",
+    "search:arsenal": "node scripts/search-registry.mjs --arsenal",
+    "search:vault": "node scripts/search-registry.mjs --vault",
     "validate": "node scripts/validate-library.mjs",
-    "build:registry": "node scripts/scan-collection.mjs && node scripts/validate-library.mjs"
+    "build:registry": "node scripts/scan-collection.mjs && node scripts/validate-library.mjs",
+    "vault:build": "node scripts/build-catalog/index.mjs --run-all",
+    "vault:thumbnails": "node scripts/generate-thumbnails/index.mjs",
+    "vault:validate": "node scripts/validate-models/index.mjs --sample 32 --min 1000",
+    "vault:optimize": "node scripts/optimize-models/index.mjs --check",
+    "images:verify": "node scripts/verify-image-sources/index.mjs"
   },
   "keywords": [
     "frontend",

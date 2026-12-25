@@ -1,0 +1,338 @@
+/**
+ * Gokulraj Templates — Premium Button Collection Styles
+ *
+ * Tactile, accessible, editorial button styling — zero default AI purple/blue gradients.
+ * Uses CSS custom properties derived from the host brand palette.
+ * Respects prefers-reduced-motion: reduce and enforces visible :focus-visible rings.
+ *
+ * Origin: Original MIT implementation
+ */
+
+.gk-btn {
+  --gk-bg: #141413;
+  --gk-fg: #f7f5f0;
+  --gk-border: #141413;
+  --gk-accent: #c84b31;
+  --gk-surface: #ece9e1;
+  --gk-px: 1.25rem;
+  --gk-py: 0.72rem;
+  --gk-radius: 9999px;
+  --gk-mx: 0px;
+  --gk-my: 0px;
+  --gk-px-rel: 50%;
+  --gk-py-rel: 50%;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: var(--gk-py) var(--gk-px);
+  border-radius: var(--gk-radius);
+  border: 1px solid var(--gk-border);
+  background: var(--gk-bg);
+  color: var(--gk-fg);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  transform: translate3d(var(--gk-mx), var(--gk-my), 0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.gk-btn:focus-visible {
+  outline: 2px solid var(--gk-accent);
+  outline-offset: 3px;
+}
+
+.gk-btn:active:not(:disabled) {
+  transform: translate3d(var(--gk-mx), var(--gk-my), 0) scale(0.97);
+}
+
+.gk-btn:disabled,
+.gk-btn[aria-busy="true"] {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+/* Ghost / secondary variant base */
+.gk-btn--outline {
+  --gk-bg: transparent;
+  --gk-fg: #141413;
+  --gk-border: rgba(20, 20, 19, 0.24);
+}
+
+.gk-btn--outline:hover:not(:disabled) {
+  --gk-bg: rgba(20, 20, 19, 0.05);
+  --gk-border: #141413;
+}
+
+/* 1. Liquid button */
+.gk-btn--liquid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gk-accent);
+  border-radius: 45% 45% 0 0;
+  transform: translateY(105%) scaleX(1.3);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 420ms ease;
+  z-index: 0;
+}
+.gk-btn--liquid > * {
+  position: relative;
+  z-index: 1;
+}
+.gk-btn--liquid:hover:not(:disabled)::before {
+  transform: translateY(0) scaleX(1.05);
+  border-radius: 0;
+}
+
+/* 2. Gooey button (SVG filter wrapper) */
+.gk-btn--gooey {
+  border-radius: 9999px;
+}
+.gk-btn--gooey .gk-gooey-blob {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gk-accent);
+  transform: scale(0);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+.gk-btn--gooey:hover:not(:disabled) .gk-gooey-blob {
+  transform: scale(6.5);
+}
+.gk-btn--gooey > span:not(.gk-gooey-blob) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. Animated border & 4. Gradient-border buttons */
+.gk-btn--animated-border,
+.gk-btn--gradient-border {
+  background: var(--gk-bg);
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  overflow: visible;
+}
+.gk-btn--animated-border::before,
+.gk-btn--gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--gk-angle, 0deg), var(--gk-accent), transparent 35%, var(--gk-fg) 65%, transparent 85%, var(--gk-accent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 240ms ease;
+}
+.gk-btn--gradient-border::before {
+  background: linear-gradient(120deg, var(--gk-accent), #d9a05b, var(--gk-fg));
+  opacity: 0.9;
+}
+.gk-btn--animated-border:hover:not(:disabled)::before {
+  opacity: 1;
+  animation: gk-spin-border 2.4s linear infinite;
+}
+
+@property --gk-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes gk-spin-border {
+  to {
+    --gk-angle: 360deg;
+  }
+}
+
+/* 5. Text-swap button */
+.gk-btn--text-swap .gk-swap-window {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+.gk-btn--text-swap .gk-swap-a,
+.gk-btn--text-swap .gk-swap-b {
+  display: block;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-btn--text-swap .gk-swap-b {
+  position: absolute;
+  inset: 0;
+  transform: translateY(115%);
+}
+.gk-btn--text-swap:hover:not(:disabled) .gk-swap-a {
+  transform: translateY(-115%);
+}
+.gk-btn--text-swap:hover:not(:disabled) .gk-swap-b {
+  transform: translateY(0);
+}
+
+/* 6. Arrow-reveal button */
+.gk-btn--arrow-reveal .gk-arrow {
+  display: inline-flex;
+  width: 0;
+  opacity: 0;
+  transform: translateX(-6px);
+  overflow: hidden;
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-btn--arrow-reveal:hover:not(:disabled) .gk-arrow,
+.gk-btn--arrow-reveal:focus-visible .gk-arrow {
+  width: 1.05rem;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 7. Circular button */
+.gk-btn--circular {
+  width: 3.1rem;
+  height: 3.1rem;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+/* 8. Morphing button */
+.gk-btn--morphing {
+  border-radius: 10px;
+}
+.gk-btn--morphing:hover:not(:disabled) {
+  border-radius: 9999px;
+  padding-inline: 1.55rem;
+}
+
+/* 9. 3D tactile button */
+.gk-btn--tactile {
+  border-radius: 10px;
+  box-shadow: 0 4px 0 0 #0a0a09;
+  transform: translateY(0);
+}
+.gk-btn--tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 #0a0a09;
+}
+.gk-btn--tactile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 #0a0a09;
+}
+
+/* 10. Elastic hover button */
+.gk-btn--elastic {
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease;
+}
+.gk-btn--elastic:hover:not(:disabled) {
+  transform: scale(1.05, 0.96);
+}
+
+/* 11. Cursor-following spotlight button */
+.gk-btn--cursor-follow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90px circle at var(--gk-px-rel) var(--gk-py-rel), rgba(255, 255, 255, 0.24), transparent 70%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+.gk-btn--cursor-follow:hover:not(:disabled)::after {
+  opacity: 1;
+}
+
+/* 12. Split button */
+.gk-split-btn {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid #141413;
+}
+.gk-split-btn .gk-btn {
+  border: none;
+  border-radius: 0;
+}
+.gk-split-btn .gk-split-trigger {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding-inline: 0.7rem;
+}
+
+/* Loading spinner */
+.gk-spinner {
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: gk-spin 700ms linear infinite;
+}
+@keyframes gk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Particle burst */
+.gk-burst-dot {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--gk-accent, #c84b31);
+  pointer-events: none;
+  z-index: 10000;
+  animation: gk-burst 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes gk-burst {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--bx), var(--by), 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* SVG animated underline/path */
+.gk-btn--svg-animated .gk-svg-stroke {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-btn--svg-animated:hover:not(:disabled) .gk-svg-stroke {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-btn,
+  .gk-btn::before,
+  .gk-btn::after,
+  .gk-btn--liquid::before,
+  .gk-btn--arrow-reveal .gk-arrow,
+  .gk-btn--text-swap .gk-swap-a,
+  .gk-btn--text-swap .gk-swap-b {
+    transition: none !important;
+    animation: none !important;
+  }
+  .gk-burst-dot {
+    display: none;
+  }
+}

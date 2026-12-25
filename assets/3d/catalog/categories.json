@@ -1,0 +1,176 @@
+[
+  {
+    "id": "architecture",
+    "label": "Architecture",
+    "count": 88,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/architecture.svg"
+  },
+  {
+    "id": "buildings",
+    "label": "Buildings",
+    "count": 35,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/buildings.svg"
+  },
+  {
+    "id": "furniture",
+    "label": "Furniture",
+    "count": 149,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/furniture.svg"
+  },
+  {
+    "id": "interior-design",
+    "label": "Interior Design",
+    "count": 82,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/interior-design.svg"
+  },
+  {
+    "id": "nature",
+    "label": "Nature",
+    "count": 212,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/nature.svg"
+  },
+  {
+    "id": "trees-and-plants",
+    "label": "Trees And Plants",
+    "count": 229,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/trees-and-plants.svg"
+  },
+  {
+    "id": "animals",
+    "label": "Animals",
+    "count": 110,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/animals.svg"
+  },
+  {
+    "id": "characters",
+    "label": "Characters",
+    "count": 51,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/characters.svg"
+  },
+  {
+    "id": "robots",
+    "label": "Robots",
+    "count": 15,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/robots.svg"
+  },
+  {
+    "id": "vehicles",
+    "label": "Vehicles",
+    "count": 42,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/vehicles.svg"
+  },
+  {
+    "id": "automotive",
+    "label": "Automotive",
+    "count": 59,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/automotive.svg"
+  },
+  {
+    "id": "electronics",
+    "label": "Electronics",
+    "count": 69,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/electronics.svg"
+  },
+  {
+    "id": "industrial",
+    "label": "Industrial",
+    "count": 127,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/industrial.svg"
+  },
+  {
+    "id": "technology",
+    "label": "Technology",
+    "count": 57,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/technology.svg"
+  },
+  {
+    "id": "food",
+    "label": "Food",
+    "count": 96,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/food.svg"
+  },
+  {
+    "id": "products",
+    "label": "Products",
+    "count": 627,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/products.svg"
+  },
+  {
+    "id": "sci-fi",
+    "label": "Sci Fi",
+    "count": 232,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/sci-fi.svg"
+  },
+  {
+    "id": "space",
+    "label": "Space",
+    "count": 121,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/space.svg"
+  },
+  {
+    "id": "fantasy",
+    "label": "Fantasy",
+    "count": 111,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/fantasy.svg"
+  },
+  {
+    "id": "medieval",
+    "label": "Medieval",
+    "count": 69,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/medieval.svg"
+  },
+  {
+    "id": "weapons-and-props",
+    "label": "Weapons And Props",
+    "count": 78,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/weapons-and-props.svg"
+  },
+  {
+    "id": "abstract-geometry",
+    "label": "Abstract Geometry",
+    "count": 96,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/abstract-geometry.svg"
+  },
+  {
+    "id": "sculptures",
+    "label": "Sculptures",
+    "count": 14,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/sculptures.svg"
+  },
+  {
+    "id": "environments",
+    "label": "Environments",
+    "count": 47,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/environments.svg"
+  },
+  {
+    "id": "gaming",
+    "label": "Gaming",
+    "count": 20,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/gaming.svg"
+  },
+  {
+    "id": "animated-objects",
+    "label": "Animated Objects",
+    "count": 10,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/animated-objects.svg"
+  },
+  {
+    "id": "educational",
+    "label": "Educational",
+    "count": 43,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/educational.svg"
+  },
+  {
+    "id": "medical",
+    "label": "Medical",
+    "count": 46,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/medical.svg"
+  },
+  {
+    "id": "engineering",
+    "label": "Engineering",
+    "count": 72,
+    "placeholderSvg": "assets/3d/thumbnails/placeholders/engineering.svg"
+  }
+]

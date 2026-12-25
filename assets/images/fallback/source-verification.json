@@ -1,0 +1,37 @@
+{
+  "verifiedAt": "2026-12-24T19:23:33.766Z",
+  "sources": [
+    {
+      "name": "Openverse API (no key)",
+      "url": "https://api.openverse.org/v1/images/?q=minimal+architecture&page_size=2&license_type=commercial",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Wikimedia Commons API (no key)",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srsearch=architecture&srlimit=1",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Unsplash (requires UNSPLASH_ACCESS_KEY)",
+      "url": "https://unsplash.com/developers",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Pexels (requires PEXELS_API_KEY)",
+      "url": "https://www.pexels.com/api/",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "name": "Pixabay (requires PIXABAY_API_KEY)",
+      "url": "https://pixabay.com/api/docs/",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "allOk": false,
+  "note": "Unsplash/Pexels/Pixabay require official API keys supplied at runtime via environment variables; never hardcode keys or scrape HTML."
+}
