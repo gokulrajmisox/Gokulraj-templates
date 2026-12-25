@@ -1,0 +1,5766 @@
+{
+  "generatedAt": "2026-12-25T08:50:00.000Z",
+  "totalRejected": 719,
+  "breakdown": {
+    "toxsam-low-poly-or-kit-fragment": 515,
+    "khronos-test-fixture-or-logo-prop": 27,
+    "threejs-untextured-or-broken": 8,
+    "visual-reject-primitive-or-artifact": 47,
+    "visual-reject-stylized-simple-or-dup": 17,
+    "mint-low-poly-primitive": 105
+  },
+  "rejected": [
+    {
+      "assetId": "os3d-pm-christmas-christmas-005",
+      "modelName": "Fence",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 6,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-053",
+      "modelName": "Sign 07 Exit",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 10,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-028",
+      "modelName": "Tank",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "vehicles",
+      "polygonCount": 1682,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-051",
+      "modelName": "Palette01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 232,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-042",
+      "modelName": "LoveDeath Bird Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 242,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-026",
+      "modelName": "HoloBush01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 2,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-044",
+      "modelName": "LoveDeath Cage Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 276,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-014",
+      "modelName": "NoelCap",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fashion",
+      "polygonCount": 128,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-002",
+      "modelName": "BlockChain Bridge Fragment Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 26,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-011",
+      "modelName": "Dune Sand",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-052",
+      "modelName": "UpperLights02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 6,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-005",
+      "modelName": "InteriorFloor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 12,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-011",
+      "modelName": "Lights01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 18,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-cesiummilktruck",
+      "modelName": "Cesium Milk Truck",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "vehicles",
+      "polygonCount": 2856,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-041",
+      "modelName": "LogoPolygonal01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "threejs-horse",
+      "modelName": "Horse",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "animals",
+      "polygonCount": 984,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-029",
+      "modelName": "HoloPot01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-003",
+      "modelName": "Aero Ground Hexagon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 156,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-004",
+      "modelName": "Crystal Base",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 352,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-036",
+      "modelName": "PortalFade02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 72,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-026",
+      "modelName": "Structure02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 12,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-002",
+      "modelName": "CandyCane",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 128,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-001",
+      "modelName": "Candle",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 50,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "threejs-robotexpressive",
+      "modelName": "Robot Expressive",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "characters",
+      "polygonCount": 3237,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "threejs-flamingo",
+      "modelName": "Flamingo",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "animals",
+      "polygonCount": 542,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-005",
+      "modelName": "Computer Screen",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 168,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-051",
+      "modelName": "VIPBridge01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 3180,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-018",
+      "modelName": "Mesh Mug",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "food",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-021",
+      "modelName": "Pants",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fashion",
+      "polygonCount": 604,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-015",
+      "modelName": "Colony Egg Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 109,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-023",
+      "modelName": "SockXmas",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 128,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-normaltangentmirrortest",
+      "modelName": "Normal-Tangent Mirror Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "vehicles",
+      "polygonCount": 5240,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "threejs-parrot",
+      "modelName": "Parrot",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "animals",
+      "polygonCount": 626,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-007",
+      "modelName": "007 Starplant Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 620,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-055",
+      "modelName": "LoveDeath Step Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-butter-stick",
+      "modelName": "Butter Stick",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19040,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-023",
+      "modelName": "Colony Ring Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fashion",
+      "polygonCount": 160,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-012",
+      "modelName": "Lights02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 58,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-normaltangenttest",
+      "modelName": "Normal-Tangent Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "vehicles",
+      "polygonCount": 7774,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "threejs-xbot",
+      "modelName": "Xbot",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "characters",
+      "polygonCount": 49112,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "threejs-stork",
+      "modelName": "Stork",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "animals",
+      "polygonCount": 542,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-051",
+      "modelName": "051 Cacturnion Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 722,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-064",
+      "modelName": "MemeFactory ExitSign Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 20,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-ceramic-toothbrush-holder-cup",
+      "modelName": "Ceramic Toothbrush Holder",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 18576,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "khronos-clearcoatcarpaint",
+      "modelName": "Clear Coat Car Paint",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "fashion",
+      "polygonCount": 3072,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-011",
+      "modelName": "Decoration02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 14,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-006",
+      "modelName": "FireTorch03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 4,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-017",
+      "modelName": "Light06",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 12,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-020",
+      "modelName": "PresentSackXmas02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 192,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-023",
+      "modelName": "023 Titanoboo Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 716,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-046",
+      "modelName": "046 Mushroomy Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 838,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-external-hard-drive",
+      "modelName": "External Hard Drive",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "electronics",
+      "polygonCount": 19224,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-063",
+      "modelName": "MemeFactory Bridge Fragment Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 20,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cartoon-meat-drumstick",
+      "modelName": "Cartoon Meat Drumstick",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 18562,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-008",
+      "modelName": "BlockChain Step Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 12,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-055",
+      "modelName": "055 Searlygon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 510,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-011",
+      "modelName": "Lateral02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 32,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-019",
+      "modelName": "PresentSackXmas01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 192,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-026",
+      "modelName": "Seat",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 300,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-005",
+      "modelName": "Brush01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 400,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-060",
+      "modelName": "060 Polypug Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 742,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-013",
+      "modelName": "MiniTree",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 24,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-054",
+      "modelName": "LoveDeath Shovel Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 40,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-020",
+      "modelName": "020 Octozilla Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 747,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-010",
+      "modelName": "Lateral01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 20,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-022",
+      "modelName": "SnowBall",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 204,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-036",
+      "modelName": "Stage Structure Skylight",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 34,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-050",
+      "modelName": "LoveDeath MineWheel Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "vehicles",
+      "polygonCount": 322,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-106",
+      "modelName": "Sunflare01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 120,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-010",
+      "modelName": "010 Rhombolion Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 838,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-024",
+      "modelName": "Star",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 24,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-056",
+      "modelName": "LoveDeath Steps Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 120,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-021",
+      "modelName": "Frame Program Retro 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 60,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-045",
+      "modelName": "045 Mermalygon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 726,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-024",
+      "modelName": "MOMUS Logo Top",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 72,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-014",
+      "modelName": "Light03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 32,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-015",
+      "modelName": "PosterRoller",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 336,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-026",
+      "modelName": "Tank",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "vehicles",
+      "polygonCount": 1658,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-100",
+      "modelName": "Star01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 120,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-025",
+      "modelName": "025 Snakis Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 894,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-062",
+      "modelName": "MemeFactory Bridge Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 92,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-011",
+      "modelName": "Aero Station YellowRing Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fashion",
+      "polygonCount": 476,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-008",
+      "modelName": "Aero Station Mini Platform Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 128,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-056",
+      "modelName": "056 Anteategon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 780,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-029",
+      "modelName": "Terrain",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 12,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-025",
+      "modelName": "Structure01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 52,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-089",
+      "modelName": "Tower Pot Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 280,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-008",
+      "modelName": "InteriorDoor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 142,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-cesiumman",
+      "modelName": "Cesium Man",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "characters",
+      "polygonCount": 4672,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-057",
+      "modelName": "057 Horsely Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 822,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-053",
+      "modelName": "LoveDeath RailWay Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 106,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-009",
+      "modelName": "Aero Station PinkRing Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fashion",
+      "polygonCount": 492,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-002",
+      "modelName": "Aero Door 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 316,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-044",
+      "modelName": "044 Orclygon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 798,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-068",
+      "modelName": "Shell01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 76,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-013",
+      "modelName": "Light02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 38,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-060",
+      "modelName": "Stool 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 108,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-048",
+      "modelName": "PaintEasel01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 1652,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-024",
+      "modelName": "024 Circlox Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 794,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "threejs-flower",
+      "modelName": "Flower",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "nature",
+      "polygonCount": 80,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-049",
+      "modelName": "LoveDeath MineCart Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 242,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-fluffy-marshmallow",
+      "modelName": "Fluffy Marshmallow",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19910,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-010",
+      "modelName": "Aero Station Ring Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fashion",
+      "polygonCount": 824,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-006",
+      "modelName": "Aero Lampost 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 486,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-021",
+      "modelName": "021 Rhomgon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 914,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-030",
+      "modelName": "LunarYearTile",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 28,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-012",
+      "modelName": "GodBastet Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1222,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-015",
+      "modelName": "Light04",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-012",
+      "modelName": "FloorPanel01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 142,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-006",
+      "modelName": "Fireplace",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 354,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-047",
+      "modelName": "SciFi Drone",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 682,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-047",
+      "modelName": "047 Peacolion Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 876,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-031",
+      "modelName": "HoloTree01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 922,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-053",
+      "modelName": "VIP Domes Outline",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 2446,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-004",
+      "modelName": "Aero Ground Hexagons 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 683,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-007",
+      "modelName": "Crystal Small 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 314,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-009",
+      "modelName": "ColumnBase",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 120,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-011",
+      "modelName": "GodAnubis Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1468,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-012",
+      "modelName": "Light01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 68,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-003",
+      "modelName": "Bench 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 136,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-049",
+      "modelName": "049 Turtlelion Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 946,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-014",
+      "modelName": "Flower 01 a",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 178,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-light-switch",
+      "modelName": "Light Switch",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "electronics",
+      "polygonCount": 19566,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-045",
+      "modelName": "LoveDeath Disc Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 288,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-005",
+      "modelName": "Aero Ground Hexagons 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 1092,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-008",
+      "modelName": "Crystal Small 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 284,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-043",
+      "modelName": "RoomFloor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 92,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-013",
+      "modelName": "GodRa Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1650,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-024",
+      "modelName": "Screen",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 106,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-004",
+      "modelName": "Bench 03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 154,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-car-porch",
+      "modelName": "Car Porch",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19088,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-014",
+      "modelName": "014 Penturtlen Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 830,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-015",
+      "modelName": "Flower 01 b",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 222,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-e-reader",
+      "modelName": "E-Reader",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "electronics",
+      "polygonCount": 19258,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-057",
+      "modelName": "LoveDeath Structure Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 468,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-white-porcelain-dinner-plate",
+      "modelName": "White Porcelain Dinner Plate",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 18774,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-027",
+      "modelName": "Mist02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-040",
+      "modelName": "Rock01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 30,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-001",
+      "modelName": "AvatarBust 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 510,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-005",
+      "modelName": "Bin 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 284,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-022",
+      "modelName": "Robot",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 2578,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-011",
+      "modelName": "011 Rectashark Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 840,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-018",
+      "modelName": "Flower 03 a",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 388,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-010",
+      "modelName": "Jar",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 152,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-026",
+      "modelName": "Mist01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 160,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-041",
+      "modelName": "Rock02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 90,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-034",
+      "modelName": "MomusLogo01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 48,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-human-lips-model",
+      "modelName": "Human Lips Model",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "characters",
+      "polygonCount": 19894,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-017",
+      "modelName": "017 Sauris Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 992,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-019",
+      "modelName": "Flower 03 b",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 624,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-039",
+      "modelName": "Sticker 06",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 8,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-067",
+      "modelName": "MemeFactory RedButton Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 108,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cartoon-banana",
+      "modelName": "Cartoon Banana",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19450,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-026",
+      "modelName": "Pattern Cylinder",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 452,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-021",
+      "modelName": "Colony Planet 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 312,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-040",
+      "modelName": "PlatformHolder01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 64,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-007",
+      "modelName": "Frame",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 24,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-pair-of-human-feet",
+      "modelName": "Pair of Human Feet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "characters",
+      "polygonCount": 18870,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-026",
+      "modelName": "026 Tribird Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 1012,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-025",
+      "modelName": "Pattern Cube",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 438,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-022",
+      "modelName": "Colony Planet Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 476,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-010",
+      "modelName": "GhostArmature",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 4172,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-003",
+      "modelName": "InfoPanel",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 28,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-039",
+      "modelName": "PlatformBarrier01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 24,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cartoon-character-head",
+      "modelName": "Cartoon Character Head",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "characters",
+      "polygonCount": 19788,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-058",
+      "modelName": "058 Symbbit Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 928,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-065",
+      "modelName": "MemeFactory Fragment Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 70,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-013",
+      "modelName": "Coin PolygonalMind",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-039",
+      "modelName": "RobeWreath",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 34,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-036",
+      "modelName": "Rock 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 350,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-007",
+      "modelName": "InteriorWall",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 28,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-054",
+      "modelName": "VipBarrier01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 1904,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-051",
+      "modelName": "Shelf 05 a",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 100,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-018",
+      "modelName": "018 Mewphinx Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 1180,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-040",
+      "modelName": "Sticker 07",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 8,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-plain-cardboard-box",
+      "modelName": "Plain Cardboard Box",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 19612,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-030",
+      "modelName": "PictureFrame Vertical",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 198,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-027",
+      "modelName": "Lamp03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 221,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-038",
+      "modelName": "Rock 04 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 472,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-004",
+      "modelName": "InteriorDoor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 114,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-052",
+      "modelName": "VIPWall01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 2246,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-049",
+      "modelName": "Shelf 03 a",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 108,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-car-dealership",
+      "modelName": "Low Poly Car Dealership",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 18816,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-034",
+      "modelName": "034 Cobrangle Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 1132,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-017",
+      "modelName": "Flower 02 b Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 512,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-035",
+      "modelName": "Sticker 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 9,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-029",
+      "modelName": "PictureFrame Regular",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 196,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-051",
+      "modelName": "Str Ruins 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 284,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-001",
+      "modelName": "Door",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 196,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-038",
+      "modelName": "Wreath04",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 16,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-003",
+      "modelName": "003 Hexabear Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 1428,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-016",
+      "modelName": "Flower 02 a Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 624,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-034",
+      "modelName": "Sticker 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 10,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-toilet-plunger",
+      "modelName": "Toilet Plunger",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19450,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-028",
+      "modelName": "PictureFrame 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 196,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-025",
+      "modelName": "Lamp01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 194,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-024",
+      "modelName": "Head logo 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 2702,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-020",
+      "modelName": "Pencil",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 104,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-036",
+      "modelName": "Wreath02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 32,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-010",
+      "modelName": "Column 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 224,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-048",
+      "modelName": "048 Frogaxon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 1414,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-025",
+      "modelName": "Pot Plant",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 352,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-036",
+      "modelName": "Sticker 03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 12,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-034",
+      "modelName": "Platform Stairs 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 636,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-026",
+      "modelName": "Lamp02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 197,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-038",
+      "modelName": "TempleEmbelisher03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 46,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-002",
+      "modelName": "002 Squaresquid Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 486,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-032",
+      "modelName": "WoodColumn",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 28,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-052",
+      "modelName": "Shelf 06 a",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 138,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-vintage-car",
+      "modelName": "Low Poly Vintage Car",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19248,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "khronos-fox",
+      "modelName": "Fox",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "animals",
+      "polygonCount": 576,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-052",
+      "modelName": "LoveDeath Plant Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 32,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-060",
+      "modelName": "MemeFactory BridgeCorner Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 306,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-008",
+      "modelName": "Gem02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 8,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-006",
+      "modelName": "Carpet01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 84,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-036",
+      "modelName": "TempleEmbelisher01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 82,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-031",
+      "modelName": "031 Snailus Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 574,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-004",
+      "modelName": "ExteriorWall",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 36,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-047",
+      "modelName": "Shelf 01 a",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 138,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-toy-car",
+      "modelName": "Low Poly Toy Car",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19298,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-drone",
+      "modelName": "Low Poly Drone",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "characters",
+      "polygonCount": 18874,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-040",
+      "modelName": "Pot 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 98,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-007",
+      "modelName": "Gem01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 24,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-007",
+      "modelName": "Carpet02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 118,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-034",
+      "modelName": "TempleArch01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 220,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-043",
+      "modelName": "043 Firellama Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 564,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-037",
+      "modelName": "Wreath03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 36,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-048",
+      "modelName": "Shelf 02 a",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 160,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-police-car",
+      "modelName": "Low Poly Police Car",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19602,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-030",
+      "modelName": "030 Crabylon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 2232,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-041",
+      "modelName": "Pot 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 192,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-009",
+      "modelName": "Gem03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-046",
+      "modelName": "RoomWall01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 64,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-047",
+      "modelName": "TempleFloor03 Cut",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 224,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-053",
+      "modelName": "053 Penguiton Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 628,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-035",
+      "modelName": "Wreath01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 48,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-032",
+      "modelName": "Light Hall 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 934,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-black-car",
+      "modelName": "Low Poly Black Car",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 18912,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-fpv-drone",
+      "modelName": "Low Poly FPV Drone",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "characters",
+      "polygonCount": 19732,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-036",
+      "modelName": "036 Crabylon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 2252,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-040",
+      "modelName": "XmasTree",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 1732,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-camping-tent",
+      "modelName": "Low Poly Camping Tent",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 19850,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-006",
+      "modelName": "Crystal ClusterSurrounded",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 2950,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-042",
+      "modelName": "RoomDoor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 156,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-046",
+      "modelName": "TempleFloor03 Cut.001",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 224,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-035",
+      "modelName": "PMLogo01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 296,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-burnt-car-wreck",
+      "modelName": "Low Poly Burnt Car Wreck",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19718,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-035",
+      "modelName": "035 Trihound Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 1689,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-027",
+      "modelName": "PalmTree Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 1698,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-camping-lantern",
+      "modelName": "Low Poly Camping Lantern",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 19380,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-005",
+      "modelName": "Beer",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 102,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-014",
+      "modelName": "EntranceStairs",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 136,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-037",
+      "modelName": "TempleEmbelisher02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 634,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-019",
+      "modelName": "019 Boargram Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 624,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-minivan",
+      "modelName": "Low Poly Minivan",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19458,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-006",
+      "modelName": "Butterfly",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 112,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-041",
+      "modelName": "Sakura01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 6316,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-029",
+      "modelName": "Speaker",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 68,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-005",
+      "modelName": "BuildingBase",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 296,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-031",
+      "modelName": "WoodChunks",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 120,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-022",
+      "modelName": "022 Triplicoon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 676,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-boat",
+      "modelName": "Low Poly Boat",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19924,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-006",
+      "modelName": "CAIO Whale 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 4348,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-003",
+      "modelName": "Bush 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 472,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-025",
+      "modelName": "Sausage",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 360,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-010",
+      "modelName": "Cushion",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 18,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-023",
+      "modelName": "Rock",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 96,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-041",
+      "modelName": "041 Beaveriangle Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 678,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-025",
+      "modelName": "StoreCartel",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 26,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-hatchback",
+      "modelName": "Low Poly Hatchback",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19854,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-088",
+      "modelName": "StandCylinder01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "characters",
+      "polygonCount": 72,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-004",
+      "modelName": "Bush 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 696,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-022",
+      "modelName": "Frame Program Retro 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 14,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-005",
+      "modelName": "Crystal Cluster",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 3540,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-038",
+      "modelName": "Poster02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 106,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-039",
+      "modelName": "Rock 05 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 188,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-050",
+      "modelName": "050 Binguilon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 748,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-030",
+      "modelName": "WoodBeam03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 78,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-pickup-truck",
+      "modelName": "Low Poly Pickup Truck",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19900,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-029",
+      "modelName": "Owl",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 1904,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-061",
+      "modelName": "Tree Trunk 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 892,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-008",
+      "modelName": "Column02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 16,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-023",
+      "modelName": "Pretzel",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 736,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-013",
+      "modelName": "Drum",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 152,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-041",
+      "modelName": "Root 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 360,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-009",
+      "modelName": "009 Trirectankey Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 722,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-027",
+      "modelName": "WoodArc",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 52,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-glasshurricanecandleholder",
+      "modelName": "Glass Hurricane Candle Holder",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "interiors",
+      "polygonCount": 4126,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-monster-truck",
+      "modelName": "Low Poly Monster Truck",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19312,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-007",
+      "modelName": "DeerArmature",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 3356,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cartoon-orange",
+      "modelName": "Cartoon Orange",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19336,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "mint-low-poly-warehouse",
+      "modelName": "Low Poly Warehouse",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 18470,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-pizza-box",
+      "modelName": "Pizza Box",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19478,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-011",
+      "modelName": "EntranceDoor02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 120,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-037",
+      "modelName": "Platform Step",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 74,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-037",
+      "modelName": "Poster01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 110,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-040",
+      "modelName": "Root 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 508,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-040",
+      "modelName": "040 Natiangle Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 714,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-012",
+      "modelName": "Column Base 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 42,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-034",
+      "modelName": "PigArmature",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 2000,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-057",
+      "modelName": "Tree 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 882,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-001",
+      "modelName": "BlockChain Bridge Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 64,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-038",
+      "modelName": "Propellant",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-001",
+      "modelName": "ArchBanner",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 112,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-053",
+      "modelName": "Str Ruins 03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-018",
+      "modelName": "Light07",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-011",
+      "modelName": "Column Base 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 188,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-058",
+      "modelName": "Tree 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 928,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-fire-hydrant",
+      "modelName": "Low Poly Fire Hydrant",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 19922,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-003",
+      "modelName": "BlockChain CodeBush Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 56,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-063",
+      "modelName": "Wall CornerBroken",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 124,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-032",
+      "modelName": "OutterLamp",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 578,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-026",
+      "modelName": "Obelisk Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 236,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-039",
+      "modelName": "Wreaths05",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-atv-quad",
+      "modelName": "Low Poly ATV Quad",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19142,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-bear",
+      "modelName": "Low Poly Bear",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19450,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-cactus",
+      "modelName": "Low Poly Cactus",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18874,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-010",
+      "modelName": "EntranceDoor01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 280,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-064",
+      "modelName": "Wall Small 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 148,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-044",
+      "modelName": "RoomRoof",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 92,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-031",
+      "modelName": "PolygonalMindLogo Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 448,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-027",
+      "modelName": "027 Rombophant Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 694,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-080",
+      "modelName": "Spooky Tower Lantern Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 544,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-016",
+      "modelName": "Curtain 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 260,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-black-cat-figurine",
+      "modelName": "Black Cat Figurine",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19206,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-007",
+      "modelName": "Column01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 192,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-061",
+      "modelName": "Wall 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 166,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-033",
+      "modelName": "Panel",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-046",
+      "modelName": "Statue greek 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1982,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-001",
+      "modelName": "001 Triangulon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 774,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-087",
+      "modelName": "Tower Base Base Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-044",
+      "modelName": "Table Futuristic",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 292,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-062",
+      "modelName": "Wall Broken 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 368,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-050",
+      "modelName": "TerrainFloor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 782,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-047",
+      "modelName": "Statue greek 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 2482,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-006",
+      "modelName": "006 Whormbus Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 816,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-088",
+      "modelName": "Tower Base Column Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 336,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-003",
+      "modelName": "Door",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 772,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-026",
+      "modelName": "MountainLion",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "animals",
+      "polygonCount": 2488,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-roast-chicken",
+      "modelName": "Low Poly Roast Chicken",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19638,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-044",
+      "modelName": "Teleporter01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 918,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-032",
+      "modelName": "Platform StairsPlatform",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 408,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-051",
+      "modelName": "TigerLogo",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 645,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-008",
+      "modelName": "008 Vguy Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 794,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-025",
+      "modelName": "HexagonPlatformSmall01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 396,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-037",
+      "modelName": "Links Frames Big CryptoAvatars",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 40,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-toy-train-engine",
+      "modelName": "Low Poly Toy Train Engine",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 18942,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-tree-stump",
+      "modelName": "Low Poly Tree Stump",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19182,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-002",
+      "modelName": "CA Head",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 2702,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-050",
+      "modelName": "SciFi PictureFrame",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 2140,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-001",
+      "modelName": "Arc",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 540,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-047",
+      "modelName": "Signbook",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 630,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-048",
+      "modelName": "TerrainPath01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 122,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-013",
+      "modelName": "013 Octogecko Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 800,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-008",
+      "modelName": "DomeExtra01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 2960,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-teddy-bear",
+      "modelName": "Low Poly Teddy Bear",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19708,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-cartoon-apple",
+      "modelName": "Cartoon Apple",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19040,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-007",
+      "modelName": "Column Vapor 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 260,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-003",
+      "modelName": "Column SmallBroken 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 564,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-003",
+      "modelName": "Bell",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 132,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-052",
+      "modelName": "Str Ruins 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 878,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-019",
+      "modelName": "Light08",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 136,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-021",
+      "modelName": "HexagonLargeVIP04 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 544,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-008",
+      "modelName": "Carpet 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 24,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-bush",
+      "modelName": "Low Poly Bush",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19716,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-cryptoavatars-retro-booth-cryptoavatars-retro-booth-006",
+      "modelName": "Computer Structure",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "electronics",
+      "polygonCount": 989,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-008",
+      "modelName": "Column Vapor 03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 364,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-027",
+      "modelName": "Pattern Solar",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 812,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-029",
+      "modelName": "LampWreath",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 625,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-004",
+      "modelName": "004 Xenguin Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 810,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-023",
+      "modelName": "HexagonPlatformMedium01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 520,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-045",
+      "modelName": "Table Round 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 306,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-horse",
+      "modelName": "Low Poly Horse",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19894,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-cartoon-lemon",
+      "modelName": "Cartoon Lemon",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18618,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-011",
+      "modelName": "Computer Retro",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 264,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-060",
+      "modelName": "Vase Small",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1104,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-blue-neptune-planet",
+      "modelName": "Blue Neptune Planet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19288,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-033",
+      "modelName": "Path 04 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 84,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-016",
+      "modelName": "016 Raptorous Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 904,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-086",
+      "modelName": "Tower Base 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 4540,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cartoon-rubber-duck",
+      "modelName": "Cartoon Rubber Duck",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19116,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "mint-cartoon-tomato",
+      "modelName": "Cartoon Tomato",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19646,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "mint-low-poly-factory-building",
+      "modelName": "Low Poly Factory Building",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 19974,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-051",
+      "modelName": "SciFi PlatformStairs Support",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-056",
+      "modelName": "Stairs",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 916,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-titan-hazy-moon",
+      "modelName": "Titan Hazy Moon",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19384,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-012",
+      "modelName": "012 Heptangle Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 888,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-085",
+      "modelName": "Tower Base 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 4704,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-041",
+      "modelName": "SciFi Antenna",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 328,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-002",
+      "modelName": "Column Regular",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 874,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-064",
+      "modelName": "Water Fall 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 10,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-015",
+      "modelName": "015 Slothocto Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 860,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-038",
+      "modelName": "Platform01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 6762,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-jack-o-lantern",
+      "modelName": "Low Poly Jack-o-Lantern",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19670,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-blank-stand-up-pouch",
+      "modelName": "Blank Stand Up Pouch",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19184,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-glass-watch-glass-dish",
+      "modelName": "Glass Watch Glass Dish",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "fashion",
+      "polygonCount": 20000,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-003",
+      "modelName": "Building Vapor Ramp 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 8,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-022",
+      "modelName": "Path",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 72,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-002",
+      "modelName": "Banner",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 276,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-059",
+      "modelName": "059 Triangaroo Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 948,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-078",
+      "modelName": "Spooky Tower Floating Cabin 03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 586,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-028",
+      "modelName": "Mushroom 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-bowl-of-tomato-soup",
+      "modelName": "Bowl of Tomato Soup",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "food",
+      "polygonCount": 19386,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-044",
+      "modelName": "SciFi Battery Capsule02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 472,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-059",
+      "modelName": "Vase Mid",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1672,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-the-moon",
+      "modelName": "The Moon",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19892,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-018",
+      "modelName": "Present03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 76,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-076",
+      "modelName": "Spooky Tower Floating Cabin 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 654,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-blank-poster-frame",
+      "modelName": "Blank Poster Frame",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 18964,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-027",
+      "modelName": "Mushroom 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "nature",
+      "polygonCount": 172,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-043",
+      "modelName": "SciFi Battery Capsule01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 504,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-venus-planet",
+      "modelName": "Venus Planet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19208,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-031",
+      "modelName": "Path 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-plastic-building-brick",
+      "modelName": "Plastic Building Brick",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19280,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-cartoon-dining-table",
+      "modelName": "Cartoon Dining Table",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19228,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "mint-low-poly-retro-tv",
+      "modelName": "Low Poly Retro TV",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 18820,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-transit-transit-020",
+      "modelName": "Track 01 Tap Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 40,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-035",
+      "modelName": "Platform Stairs 03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1106,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-desert-planet",
+      "modelName": "Desert Planet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19218,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-016",
+      "modelName": "Present01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 78,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-034",
+      "modelName": "WoodPanel01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 520,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-transit-transit-023",
+      "modelName": "Train Track 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 84,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-033",
+      "modelName": "Platform Stairs 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1318,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cartoon-toy-helicopter",
+      "modelName": "Cartoon Toy Helicopter",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19612,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-003",
+      "modelName": "Door Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 832,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-020",
+      "modelName": "LowerPipe",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-022",
+      "modelName": "HexagonPlatformLarge01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 520,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-aircraft-carrier",
+      "modelName": "Low Poly Aircraft Carrier",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 18628,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-garden-mushroom-stool",
+      "modelName": "Low Poly Garden Mushroom Stool",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19194,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-045",
+      "modelName": "SciFi Bridge",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 320,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-022",
+      "modelName": "FlowerPot Small 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1792,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-015",
+      "modelName": "Fence01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 108,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-002",
+      "modelName": "BranchFlowers01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 5000,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-005",
+      "modelName": "005 Pentachick Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 898,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-048",
+      "modelName": "Str Amphitheater 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 504,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-subway-train",
+      "modelName": "Low Poly Subway Train",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 18670,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-lion",
+      "modelName": "Low Poly Lion",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19136,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-hand",
+      "modelName": "Low Poly Hand",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18814,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-018",
+      "modelName": "Floor01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 2,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-024",
+      "modelName": "FlowerPot Small 03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1800,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-008",
+      "modelName": "Column",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-053",
+      "modelName": "Wall01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 2,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-028",
+      "modelName": "028 Hexowl Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 976,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-slime-monster",
+      "modelName": "Low Poly Slime Monster",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19544,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-bed",
+      "modelName": "Low Poly Bed",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19620,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-bullet-train",
+      "modelName": "Low Poly Bullet Train",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19866,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-shark",
+      "modelName": "Low Poly Shark",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 18742,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-nature-pack",
+      "modelName": "Low Poly Nature Pack",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18516,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-blank-white-product-box",
+      "modelName": "Blank White Product Box",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 19828,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-042",
+      "modelName": "SciFi Battery",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 1006,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-011",
+      "modelName": "Door",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 252,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-042",
+      "modelName": "042 Bigsastylon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 810,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cute-cartoon-ghost",
+      "modelName": "Cute Cartoon Ghost",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19480,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "mint-car-carrier-ship",
+      "modelName": "Car Carrier Ship",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19634,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-child-hand-model",
+      "modelName": "Child Hand Model",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19016,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-025",
+      "modelName": "Leaderboard Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 60,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-036",
+      "modelName": "Platform Stairs 04",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1228,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-045",
+      "modelName": "RoomRoofBeam",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 332,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-054",
+      "modelName": "054 Scorpy Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1048,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-horror-house",
+      "modelName": "Low Poly Horror House",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19026,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-015",
+      "modelName": "FloppyDisk Retro",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 256,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-014",
+      "modelName": "Floor Sand Small",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 491,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-024",
+      "modelName": "Leaderboard Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1116,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-038",
+      "modelName": "038 Giraffaxon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1046,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-brachiosaurus",
+      "modelName": "Low Poly Brachiosaurus",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 18704,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-glass-shower-cabin",
+      "modelName": "Glass Shower Cabin",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19554,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-053",
+      "modelName": "SciFi Stairs 16B",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 1006,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-057",
+      "modelName": "Vase Broken",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 2539,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-016",
+      "modelName": "Fence02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 498,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-057",
+      "modelName": "Step 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-029",
+      "modelName": "029 Monkeylon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1209,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-dog",
+      "modelName": "Low Poly Dog",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 18892,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-grass-clump",
+      "modelName": "Low Poly Grass Clump",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19400,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-013",
+      "modelName": "Floor Sand Medium",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 802,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-050",
+      "modelName": "Str Fountain 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 1112,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-039",
+      "modelName": "Roof 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1114,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-frozen-ice-planet",
+      "modelName": "Frozen Ice Planet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 18956,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-044",
+      "modelName": "Rock 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-modern-freestanding-bathtub",
+      "modelName": "Modern Freestanding Bathtub",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 18824,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-low-poly-tree",
+      "modelName": "Low Poly Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19240,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-025",
+      "modelName": "Colony Shell Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 54,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-012",
+      "modelName": "Floor Sand Large",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 972,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-014",
+      "modelName": "InteriorEmbelisher01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-christmas-christmas-010",
+      "modelName": "Lamp01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 262,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-fire-station",
+      "modelName": "Low Poly Fire Station",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19046,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-fishing-boat",
+      "modelName": "Low Poly Fishing Boat",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19724,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-wooden-supply-crate",
+      "modelName": "Low Poly Wooden Supply Crate",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "industrial",
+      "polygonCount": 19454,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-008",
+      "modelName": "End Pipe",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fashion",
+      "polygonCount": 1220,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-012",
+      "modelName": "Colony Alien Sign Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 20,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-017",
+      "modelName": "Floor01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 1504,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-058",
+      "modelName": "Step 01 Corner",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 108,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-002",
+      "modelName": "ExteriorDoor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 925,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-wooden-fence",
+      "modelName": "Low Poly Wooden Fence",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19208,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-cargo-ship",
+      "modelName": "Low Poly Cargo Ship",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 18458,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-frog",
+      "modelName": "Low Poly Frog",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 18494,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-christmas-tree",
+      "modelName": "Low Poly Christmas Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19726,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-001",
+      "modelName": "Balloon Interactible Red",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 256,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-045",
+      "modelName": "Rock 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 80,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-039",
+      "modelName": "039 Mousylon Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1101,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-019",
+      "modelName": "HexagonLargeVIP02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 636,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-cartoon-dinosaur-egg",
+      "modelName": "Cartoon Dinosaur Egg",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19216,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "mint-cartoon-round-oak-tree",
+      "modelName": "Cartoon Round Oak Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19960,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-016",
+      "modelName": "Colony Flower Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 56,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-004",
+      "modelName": "BellStructure",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 240,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-009",
+      "modelName": "Kiosco",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1010,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-snow-block-igloo",
+      "modelName": "Snow Block Igloo",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19064,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-low-poly-shop-building",
+      "modelName": "Low Poly Shop Building",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19816,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-whale",
+      "modelName": "Low Poly Whale",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19056,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-holiday-fir-tree",
+      "modelName": "Low Poly Holiday Fir Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18866,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-018",
+      "modelName": "Colony Monolith 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 82,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-017",
+      "modelName": "Floor Tiles Small",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1092,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-028",
+      "modelName": "PlatformBeams Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 40,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-052",
+      "modelName": "052 Owltron Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1596,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-020",
+      "modelName": "HexagonLargeVIP03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 688,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-020",
+      "modelName": "Colony Mushroom Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 90,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-031",
+      "modelName": "Platform 03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 3120,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-015",
+      "modelName": "InteriorEmbelisher02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 128,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-trash-polka-trash-polka-030",
+      "modelName": "UpperPipe",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 224,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-barn",
+      "modelName": "Low Poly Barn",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19342,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-cat",
+      "modelName": "Low Poly Cat",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19062,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-flower",
+      "modelName": "Low Poly Flower",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19206,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-023",
+      "modelName": "Grass01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 4,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-016",
+      "modelName": "Floor Tiles Medium",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1421,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-propeller-plane",
+      "modelName": "Low Poly Propeller Plane",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19024,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-016",
+      "modelName": "Jar01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 192,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-xyz-xyz-037",
+      "modelName": "037 Octospider Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1956,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-wooden-table",
+      "modelName": "Low Poly Wooden Table",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19084,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-redwood-tree",
+      "modelName": "Low Poly Redwood Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19122,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-006",
+      "modelName": "Ad06 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 90,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-animatedcolorscube",
+      "modelName": "Animated Colors Cube",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 48,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-018",
+      "modelName": "HexagonLargeVIP01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 767,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-passenger-coach",
+      "modelName": "Low Poly Passenger Coach",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 18942,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-giganotosaurus",
+      "modelName": "Low Poly Giganotosaurus",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19354,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-jungle-tree",
+      "modelName": "Low Poly Jungle Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18450,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-024",
+      "modelName": "Colony Rocket Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 726,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-029",
+      "modelName": "Platform Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 168,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-supermarket",
+      "modelName": "Low Poly Supermarket",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19686,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-wooden-chair",
+      "modelName": "Low Poly Wooden Chair",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19416,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-055",
+      "modelName": "SciFi Wall Circle",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 1432,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-lunar-year-lunar-year-012",
+      "modelName": "Dragon",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "space",
+      "polygonCount": 5430,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-002",
+      "modelName": "Column Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 204,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-pharmacy-store-building",
+      "modelName": "Pharmacy Store Building",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 19128,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-low-poly-potted-plant",
+      "modelName": "Low Poly Potted Plant",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19332,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-006",
+      "modelName": "CoffeeMug",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "food",
+      "polygonCount": 240,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-005",
+      "modelName": "CellPhone Retro",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 574,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-040",
+      "modelName": "Roof Hole 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 2692,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-014",
+      "modelName": "CryptoAvatar Logo 2D low",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 316,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-cubevisibility",
+      "modelName": "CubeVisibility",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 36,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-square-acrylic-shower-tray",
+      "modelName": "Square Shower Tray",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19496,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-low-poly-apple-tree",
+      "modelName": "Low Poly Apple Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19246,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-002",
+      "modelName": "Ad02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 152,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-013",
+      "modelName": "Floating Island 4 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1138,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-052",
+      "modelName": "Trap Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 4036,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-interpolationtest",
+      "modelName": "Interpolation Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 14,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-sea-anemone",
+      "modelName": "Sea Anemone",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 18602,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-floating-wall-shelf",
+      "modelName": "Floating Wall Shelf",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 18840,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-low-poly-eagle",
+      "modelName": "Low Poly Eagle",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19914,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-019",
+      "modelName": "Colony Monolith Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 296,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-018",
+      "modelName": "FlowerPot Large 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 7530,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-planet",
+      "modelName": "Low Poly Planet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19138,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-013",
+      "modelName": "CryptoAvatar Logo 2D",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1356,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-lightvisibility",
+      "modelName": "LightVisibility",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 2,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-double-decker-passenger-train-car",
+      "modelName": "Double-Decker Passenger Train Car",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "vehicles",
+      "polygonCount": 19862,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-004",
+      "modelName": "Ad04 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 160,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-hot-air-balloon",
+      "modelName": "Low Poly Hot Air Balloon",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 18646,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-037",
+      "modelName": "Rock 03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 668,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-bedroom",
+      "modelName": "Low Poly Bedroom",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "architecture",
+      "polygonCount": 18908,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-autumn-tree",
+      "modelName": "Low Poly Autumn Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19380,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-005",
+      "modelName": "Ad05 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 165,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-021",
+      "modelName": "FlowerPot Narrow 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 7530,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-spaceship-interior",
+      "modelName": "Low Poly Spaceship Interior",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19892,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "khronos-riggedfigure",
+      "modelName": "Rigged Figure",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 256,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-cartoon-palm-tree",
+      "modelName": "Cartoon Palm Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19742,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-003",
+      "modelName": "Ad03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 288,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-019",
+      "modelName": "FlowerPot Large 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 7530,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-042",
+      "modelName": "TempleFloor02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 100,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-riggedsimple",
+      "modelName": "Rigged Simple",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 188,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-041",
+      "modelName": "Pot 01 Art.001 Vapor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 106,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-019",
+      "modelName": "Lamp",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 733,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-048",
+      "modelName": "TempleFloor04 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 139,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-boxanimated",
+      "modelName": "Box Animated",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 254,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-081",
+      "modelName": "Spooky Tower Rocks Base Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 660,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-oak-tree",
+      "modelName": "Low Poly Oak Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19650,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-046",
+      "modelName": "Pot Vapor 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 106,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-ufo",
+      "modelName": "Low Poly UFO",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19282,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-044",
+      "modelName": "TempleFloor02 Cut",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 186,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-033",
+      "modelName": "InfoPanel02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 1078,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-077",
+      "modelName": "Spooky Tower Floating Cabin 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 1278,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-orange-tabby-cat",
+      "modelName": "Orange Tabby Cat",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19668,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-043",
+      "modelName": "Pot Retro 03",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 113,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-051",
+      "modelName": "Torch Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 116,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-042",
+      "modelName": "SignbookBoard01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 142,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-026",
+      "modelName": "Launch Building Coon Barrier 1",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 328,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-beluga-whale",
+      "modelName": "Beluga Whale",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19018,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-cartoon-pine-tree",
+      "modelName": "Cartoon Pine Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18704,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-047",
+      "modelName": "Pot Vapor 02",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 132,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-003",
+      "modelName": "Barrel",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 446,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-045",
+      "modelName": "TempleFloor03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 230,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-017",
+      "modelName": "Gong01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 499,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-079",
+      "modelName": "Spooky Tower Floating House 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 6618,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-pine-tree",
+      "modelName": "Low Poly Pine Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19686,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-001",
+      "modelName": "Ad01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 576,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-006",
+      "modelName": "BoardCutout",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1250,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-cartoon-airplane",
+      "modelName": "Low Poly Cartoon Airplane",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19650,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-050",
+      "modelName": "TempleFloor04 Cut",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 245,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "threejs-shadowmappablemesh",
+      "modelName": "Shadowmappable Mesh",
+      "originalSource": "Three.js Examples (MIT)",
+      "category": "props",
+      "polygonCount": 3230,
+      "reason": "threejs-untextured-or-broken"
+    },
+    {
+      "assetId": "os3d-pm-avatar-garden-avatar-garden-038",
+      "modelName": "GroundPlatform01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 244,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-duck",
+      "modelName": "Low Poly Duck",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19890,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-cypress-tree",
+      "modelName": "Low Poly Cypress Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19742,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-017",
+      "modelName": "Colony MiniPC Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 682,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-011",
+      "modelName": "Cart",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 3752,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-mercury-planet",
+      "modelName": "Mercury Planet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19246,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-043",
+      "modelName": "SignbookButton01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 920,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-031",
+      "modelName": "ControlPoint Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 32,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-white-top-freezer-refrigerator",
+      "modelName": "White Top Freezer Refrigerator",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19952,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-low-poly-baobab-tree",
+      "modelName": "Low Poly Baobab Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19980,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-061",
+      "modelName": "MemeFactory BridgeSection Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 556,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-034",
+      "modelName": "Table Dinner",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 266,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-039",
+      "modelName": "TempleFloor01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 319,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-011",
+      "modelName": "Lamp Stand",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 160,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-028",
+      "modelName": "Launch Building Coon Exterior Joint1.001",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 140,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-tree-pack",
+      "modelName": "Low Poly Tree Pack",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19682,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-075",
+      "modelName": "Spooky Rock BridgeSection Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 328,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-020",
+      "modelName": "Frame Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 160,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-028",
+      "modelName": "SmallBarrel Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 422,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-035",
+      "modelName": "TempleArch02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 358,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-003",
+      "modelName": "Book",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 44,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-073",
+      "modelName": "Spooky Fence Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "architecture",
+      "polygonCount": 748,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-spruce-tree",
+      "modelName": "Low Poly Spruce Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19702,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-038",
+      "modelName": "Straight Pipe",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 780,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-049",
+      "modelName": "SciFi Machine",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 2198,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-medieval-fair-medieval-fair-004",
+      "modelName": "Barrel Beer Mountain",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 1420,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-fighter-jet",
+      "modelName": "Fighter Jet Low Poly",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19536,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-040",
+      "modelName": "TempleFloor01 Cut.001",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 420,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-001",
+      "modelName": "Altar01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "props",
+      "polygonCount": 964,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-bird",
+      "modelName": "Low Poly Bird",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19804,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-007",
+      "modelName": "Curved Pipe",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 980,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-billiard-rack",
+      "modelName": "Billiard Rack",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "fantasy",
+      "polygonCount": 19448,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-cartoon-toy-jet",
+      "modelName": "Cartoon Toy Jet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19066,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-041",
+      "modelName": "TempleFloor01 Cut",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 420,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-boxvertexcolors",
+      "modelName": "Box Vertex Colors",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 12,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-egyptian-pyramids",
+      "modelName": "Low Poly Egyptian Pyramids",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19320,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-046",
+      "modelName": "LoveDeath Fence Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 60,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-police-officer",
+      "modelName": "Low Poly Police Officer",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "fantasy",
+      "polygonCount": 19062,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-cartoon-planet-earth",
+      "modelName": "Cartoon Planet Earth",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 18684,
+      "reason": "visual-reject-stylized-simple-or-dup"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-002",
+      "modelName": "Brick Step 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 144,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-clearcoatwicker",
+      "modelName": "Clearcoat Wicker",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 3072,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-dead-tree",
+      "modelName": "Low Poly Dead Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19174,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-041",
+      "modelName": "T Pipe",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 1376,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-013",
+      "modelName": "Colony BridgeSection Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 940,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-008",
+      "modelName": "Fence 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 384,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-usdshaderballforgltf",
+      "modelName": "USD Shader Ball for glTF",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 32996,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-cherry-blossom-tree",
+      "modelName": "Low Poly Cherry Blossom Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19452,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-avatar-show-avatar-show-009",
+      "modelName": "Extractor",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 2504,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-2-tomb-chaser-2-047",
+      "modelName": "TempleWallCorner Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 4,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-biplane",
+      "modelName": "Low Poly Biplane",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19368,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-tomb-chaser-1-tomb-chaser-1-001",
+      "modelName": "Coins Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 224,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-xmpmetadataroundedcube",
+      "modelName": "Xmp Metadata Rounded Cube",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 1724,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-banyan-tree",
+      "modelName": "Low Poly Banyan Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 19280,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-068",
+      "modelName": "MemeFactory Terminal Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "industrial",
+      "polygonCount": 686,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-048",
+      "modelName": "SciFi GlassScreen",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 3000,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-europa-ice-moon",
+      "modelName": "Europa Ice Moon",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 18708,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-035",
+      "modelName": "Rock 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 270,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-001",
+      "modelName": "Aero Airship 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 6592,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-seaplane",
+      "modelName": "Low Poly Seaplane",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19376,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-001",
+      "modelName": "Bench 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 452,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-alphablendmodetest",
+      "modelName": "Alpha Blend Mode Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 61,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-cargo-plane",
+      "modelName": "Low Poly Cargo Plane",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 18960,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-023",
+      "modelName": "Log 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1685,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-village-hut",
+      "modelName": "Low Poly Village Hut",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19982,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-chromatic-chaos-chromatic-chaos-006",
+      "modelName": "Column Vapor 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 200,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-rocket",
+      "modelName": "Low Poly Rocket",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19540,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "khronos-anisotropydisctest",
+      "modelName": "Anisotropy Disc Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 2788,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-maple-tree",
+      "modelName": "Low Poly Maple Tree",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18928,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-aero-system-aero-system-012",
+      "modelName": "Floating Island 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 526,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-hula-hoop",
+      "modelName": "Hula Hoop",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "fantasy",
+      "polygonCount": 18864,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-066",
+      "modelName": "Wall 02 Corner",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 4,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-anisotropyrotationtest",
+      "modelName": "Anisotropy Rotation Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 7476,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-054",
+      "modelName": "SciFi Stairs 32",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 2540,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-private-jet",
+      "modelName": "Low Poly Private Jet",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 18730,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-044",
+      "modelName": "Signal 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 1352,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-anisotropystrengthtest",
+      "modelName": "Anisotropy Strength Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 97240,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-004",
+      "modelName": "BlockChain Eth Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 16,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-attenuationtest",
+      "modelName": "Attenuation Test",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 232,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-dog-chew-bone-toy",
+      "modelName": "Dog Chew Bone Toy",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 18634,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-052",
+      "modelName": "SciFi Plug",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 4832,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-folded-paper-airplane",
+      "modelName": "Folded Paper Airplane",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19860,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "mint-low-poly-traffic-cone",
+      "modelName": "Low Poly Traffic Cone",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "environment",
+      "polygonCount": 18998,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-crystal-crossroads-crystal-crossroads-046",
+      "modelName": "SciFi Capsule",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 4111,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-032",
+      "modelName": "Path 03 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 228,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-ca-world-ca-world-042",
+      "modelName": "Railing 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "interiors",
+      "polygonCount": 730,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-transit-transit-018",
+      "modelName": "Tower Station Sign Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 114,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-054",
+      "modelName": "Str Ruins 05 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 210,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-transit-transit-016",
+      "modelName": "Tower Station Fence Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 100,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-lion-cub",
+      "modelName": "Low Poly Lion Cub",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "fantasy",
+      "polygonCount": 19734,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-049",
+      "modelName": "Str Column 04 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 250,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-transit-transit-006",
+      "modelName": "Plant 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 184,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-grey-rock",
+      "modelName": "Low Poly Grey Rock",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "environment",
+      "polygonCount": 18884,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-butterfly",
+      "modelName": "Low Poly Butterfly",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "animals",
+      "polygonCount": 19770,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "mint-low-poly-beach-palm",
+      "modelName": "Low Poly Beach Palm",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "nature",
+      "polygonCount": 18814,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-transit-transit-001",
+      "modelName": "Bench 01",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 152,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-phobos-mars-moon",
+      "modelName": "Phobos Mars Moon",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 18818,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-033",
+      "modelName": "Garden 02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 26,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-carbonfibre",
+      "modelName": "Carbon Fibre Ball",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 3968,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-045",
+      "modelName": "Teleporter02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 2400,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-yellow-highlighter-marker",
+      "modelName": "Highlighter Marker",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "fantasy",
+      "polygonCount": 18620,
+      "reason": "visual-reject-primitive-or-artifact"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-040",
+      "modelName": "Garden 09 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 32,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-comparealphacoverage",
+      "modelName": "Compare Alpha Coverage",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 54,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-police-station",
+      "modelName": "Low Poly Police Station",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 18762,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-transit-transit-011",
+      "modelName": "Tower Ornamental Fence Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 652,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-sparrow",
+      "modelName": "Low Poly Sparrow",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "fantasy",
+      "polygonCount": 18916,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-032",
+      "modelName": "Garden 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "environment",
+      "polygonCount": 38,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "khronos-compareambientocclusion",
+      "modelName": "Compare Ambient Occlusion",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 124862,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "os3d-pm-towers-towers-006",
+      "modelName": "BlockChain Light Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 124,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "mint-low-poly-helicopter",
+      "modelName": "Low Poly Helicopter",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "space",
+      "polygonCount": 19766,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "khronos-compareanisotropy",
+      "modelName": "Compare Anisotropy",
+      "originalSource": "Khronos glTF-Sample-Assets",
+      "category": "props",
+      "polygonCount": 36864,
+      "reason": "khronos-test-fixture-or-logo-prop"
+    },
+    {
+      "assetId": "mint-low-poly-kitchen",
+      "modelName": "Low Poly Kitchen",
+      "originalSource": "Mint Free 3D Models (CC0)",
+      "category": "interiors",
+      "polygonCount": 19782,
+      "reason": "mint-low-poly-primitive"
+    },
+    {
+      "assetId": "os3d-pm-abm-abm-005",
+      "modelName": "Dome02 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "sci-fi",
+      "polygonCount": 3102,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    },
+    {
+      "assetId": "os3d-pm-momuspark-momuspark-010",
+      "modelName": "Floating Island 01 Art",
+      "originalSource": "Open Source 3D Assets (ToxSam)",
+      "category": "fantasy",
+      "polygonCount": 574,
+      "reason": "toxsam-low-poly-or-kit-fragment"
+    }
+  ]
+}

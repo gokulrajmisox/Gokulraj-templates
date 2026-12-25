@@ -1,67 +1,75 @@
-# Production-Ready 3D GLB Asset Library (1,125 Unique Models)
+# Audited Production 3D GLB Asset Library (`406` Visually Verified Models)
 
-This library contains **1,125 genuinely unique, downloaded, validated, deduplicated, and optimized glTF 2.0 binary (`.glb`) models** processed end-to-end with `gltf-validator`, `@gltf-transform`, and `meshoptimizer`.
+> **Golden rule:** *No wireframe junk. No unfinished geometry. No untextured placeholders. Only clean, realistic, production-ready 3D assets.*
 
-> **Git storage note:** Raw and optimized `.glb` binary files (~2.2 GB across originals + 3 optimization profiles) are kept locally on disk and excluded via `.gitignore` so the Git repository stays lightweight. Every catalog entry, validation report, optimization report, preview SVG, R3F component, and reproducible pipeline script is committed to Git so anyone can rebuild the exact local binary vault in minutes.
+Following a full binary PBR audit, `gltf-validator` verification, **real Three.js PBR WebGL rendering (`RoomEnvironment` IBL + `ACESFilmicToneMapping`)**, and manual contact-sheet inspection on **2026-12-25**, the library was aggressively pruned from `1,125` un-audited entries down to **`406` visually verified, production-ready models** (`343` photoreal PBR + `63` high-quality stylized).
 
-## Verified Metrics (`catalog/optimization-report.json` & `assets/3d/metadata/validation-report.json`)
+> **Git storage note:** Raw and optimized `.glb` binaries remain gitignored so Git stays lightweight. All **406 real rendered WebP studio previews** (`assets/3d/previews/*.webp`, **`0.65 MB` total**), complete metadata catalogs, rejection logs, optimization reports, and R3F components are committed to Git.
 
-| Metric | Verified Result |
-|---|---|
-| Raw GLB models downloaded | `1,236` (`24` failed/skipped, `1,011.89 MB` raw) |
-| Duplicates removed (SHA-256 + geometry signature) | `111` |
-| **Unique production assets** | **`1,125`** |
-| Clean validated (`gltf-validator`) | `1,123` (`2` awaiting review, `0` failed) |
-| `standard` profile optimized (`meshopt + quantize + dedup + prune`) | `1,069` (`56` already-optimal/kept source, `0` failures) |
-| `lite` profile optimized (mobile/environmental + `simplify`) | `600` |
-| `ultra` profile optimized (lossless hero fidelity) | `150` |
-| Raw → Standard size | `969.68 MB → 697.29 MB` (**saved `272.39 MB` / `28.1%`**) |
-| Mobile suitability | `1,055` `mobile-ready` · `66` `desktop-recommended` · `4` `heavy-review` |
-| Animated models | `22` (including Three.js MIT rigged characters & creatures) |
-| Licenses | `1,096` `CC0-1.0` · `17` `CC-BY-4.0` · `12` `MIT` (**100% permissive**) |
-| Previews | `1,113` verified remote thumbnails + `12` generated SVG cards |
+## Verified Audit Summary (`catalog/audit-report.json` & `catalog/optimization-report.json`)
+
+| Metric | Audited Result |
+|---|---:|
+| Previous un-audited catalog count | `1,125` |
+| **Retained visually verified assets** | **`406`** (`343` photoreal · `63` stylized) |
+| Rejected from catalog & deleted from disk | `719` |
+| Additional uncataloged duplicate source GLBs deleted | `111` (`830` total source GLBs removed) |
+| Rejected optimized GLBs deleted | `959` (`198` lite · `663` standard · `98` ultra) |
+| Clean `gltf-validator` status | `405` clean · `1` validated-with-notes (`threejs-soldier`)* |
+| `standard` optimized GLBs verified on disk | **`406`** (`496.07 MB → 318.10 MB`, saved **`177.98 MB` / `35.9%`**) |
+| `lite` optimized GLBs verified on disk | **`402`** (`threejs-iridescencelamp` skipped — lampshade seam under `simplify(0.55)`) |
+| `ultra` optimized GLBs verified on disk | **`52`** (lossless hero fidelity) |
+| Real rendered WebP studio previews | **`406`** (`0.65 MB` total; `12` old SVG wireframe placeholders removed) |
+| Animated models retained | `2` (`threejs-michelle`, `threejs-soldier`) |
+| Licenses | `398` `CC0-1.0` · `4` `CC-BY-4.0` · `4` `MIT` (**100% permissive**) |
+| Physics / mass metadata | Truthfully `physicsMetadataProvided: false` (not supplied by source GLBs) |
+
+\* `threejs-soldier` has `0` fatal errors and renders cleanly in Three.js PBR; `gltf-validator` reports runtime-generated tangent space & unused `TEXCOORD` attributes.
+
+### Rejection Breakdown (`catalog/rejected-models.json`)
+
+| Rejection Reason | Count | Evidence |
+|---|---:|---|
+| `toxsam-low-poly-or-kit-fragment` | `515` | 312/515 under 500 tris; top PBR candidates inspected visually showed wireframe whale (`CAIO Whale 01`), exploded floating parts, untextured white head, wireframe tower rings, and flat VR-world kit pieces. |
+| `mint-low-poly-primitive` | `105` | Flat untextured coaches, primitive cone trees, clipping mini-cars, cutaway boxes verified in `mint_sample_02.png`. |
+| `visual-reject-primitive-or-artifact` | `47` | Disembodied body parts, blank white boxes/slabs/cylinders, plain untextured planet spheres, `mercury-planet` circle artifacts, `phobos-mars-moon` malformed shape, near-duplicate figurines. |
+| `khronos-test-fixture-or-logo-prop` | `27` | Unit-test cubes, alpha/anisotropy/normal-tangent charts, plain shader balls, `LightVisibility` haze, untextured stick figures, `glTF`/Cesium logo props. |
+| `visual-reject-stylized-simple-or-dup` | `17` | Simple ovals/ellipsoids, disembodied head-on-peg, plain white ghost sheet, near-duplicates of photoreal equivalents. |
+| `threejs-untextured-or-broken` | `8` | `Flower` (80t primitive), flat vertex-color birds/horse (missing normals/textures), `ShadowmappableMesh` (12 validator errors, debug cube), `RobotExpressive` (no UVs/textures), `Xbot` (untextured mannequin). |
+
+## Optimization Visual Fidelity Check
+
+Rendered **Original vs Standard vs Lite** side-by-side in Three.js PBR SwiftShader (`320×240`, RMSE out of `255`) across 10 representative hero models:
+- **Standard (`meshopt + quantize + dedup + prune`):** **RMSE `0.28–0.69`** — visually indistinguishable from source.
+- **Lite (`simplify(0.55) + meshopt + quantize`):** **RMSE `1.06–3.34`** — clean on `9/10`; minor lampshade seam observed on `threejs-iridescencelamp`, whose `lite` variant was **removed** to protect quality.
 
 ## Category Breakdown (`catalog/categories.json`)
 
-| Category | Models | Standard MB | Animated | Mobile-Ready |
-|---|---:|---:|---:|---:|
-| `animals` | 99 | 57.46 | 5 | 98 |
-| `nature` | 96 | 60.99 | 2 | 96 |
-| `space` | 94 | 72.21 | 0 | 92 |
-| `fantasy` | 90 | 36.05 | 0 | 90 |
-| `interiors` | 88 | 67.36 | 1 | 82 |
-| `industrial` | 86 | 74.49 | 0 | 70 |
-| `props` | 85 | 16.76 | 7 | 81 |
-| `sci-fi` | 80 | 24.35 | 0 | 80 |
-| `environment` | 76 | 42.15 | 1 | 76 |
-| `architecture` | 74 | 54.24 | 0 | 66 |
-| `vehicles` | 70 | 62.23 | 1 | 48 |
-| `food` | 66 | 47.49 | 0 | 65 |
-| `fashion` | 56 | 34.98 | 0 | 54 |
-| `electronics` | 37 | 27.79 | 0 | 36 |
-| `characters` | 28 | 18.73 | 5 | 21 |
+| Category | Total | Photoreal | Stylized | Standard MB | Animated | Mobile-Ready |
+|---|---:|---:|---:|---:|---:|---:|
+| `food` | 53 | 52 | 1 | 37.35 | 0 | 53 |
+| `industrial` | 52 | 50 | 2 | 42.20 | 0 | 44 |
+| `interiors` | 48 | 43 | 5 | 44.37 | 0 | 43 |
+| `fashion` | 47 | 44 | 3 | 29.80 | 0 | 46 |
+| `animals` | 46 | 33 | 13 | 36.60 | 0 | 45 |
+| `vehicles` | 42 | 35 | 7 | 39.32 | 0 | 26 |
+| `nature` | 32 | 16 | 16 | 22.58 | 0 | 32 |
+| `space` | 27 | 22 | 5 | 22.88 | 0 | 26 |
+| `electronics` | 26 | 26 | 0 | 16.87 | 0 | 26 |
+| `fantasy` | 14 | 10 | 4 | 9.46 | 0 | 14 |
+| `characters` | 11 | 6 | 5 | 10.75 | 2 | 6 |
+| `architecture` | 7 | 6 | 1 | 5.42 | 0 | 7 |
+| `environment` | 1 | 0 | 1 | 0.51 | 0 | 1 |
 
-## Reproduce the Entire Pipeline
+## Verified-Only AI Selection
+
+`scripts/fetch-resource.mjs` enforces `visualAuditStatus === "verified"` by default and refuses unverified remote entries from `assets/3d/catalog/` unless `--allow-unverified` is explicitly passed for manual audit:
 
 ```bash
-npm --prefix tools install
-npm run library:download
-npm run library:validate
-npm run library:optimize
-npm run library:previews
+node scripts/fetch-resource.mjs --list --type models --tier photoreal --query "chair" --limit 10
+node scripts/fetch-resource.mjs --model mint-leather-armchair --profile standard --dest ./out/models
 ```
-
-## Reusable React Three Fiber Components (`components/3d-library/`)
-
-- `GLBViewer` — Responsive viewer with `OrbitControls`, `Bounds`, `ErrorBoundary`, poster fallback & reduced-motion pause
-- `ModelLoader` — Cached GLB loader with shadow configuration & optional GPU disposal
-- `ModelShowcase` — Lazy `IntersectionObserver` split section (HTML copy + 3D canvas)
-- `AnimatedModel` — Embedded glTF animation clip playback with `prefers-reduced-motion` guard
-- `ScrollDrivenModel` — Reversible `progress` `[0..1]` scrubbing
-- `InteractiveProductViewer` — Runtime `lite` / `standard` / `ultra` profile switcher
-- `EnvironmentScene` — Calibrated studio IBL, directional key light & soft contact shadows
-- `ModelPreloader` — Selective capped preloader (never preloads all 1,125 models)
 
 ## Local 3D Asset Browser & QC Dashboard
 
-Serve the repository over HTTP (e.g., `npx serve .`) and open [`../previews/3d-library.html`](../previews/3d-library.html) to search, filter by category/triangles/size/profile/animation, inspect materials/animations in real Three.js (`MeshoptDecoder`), view QC metrics, and copy local paths or R3F snippets.
+Serve the repo over HTTP (e.g., `npx serve .`) and open [`../previews/3d-library.html`](../previews/3d-library.html) to browse all `406` visually verified models with real PBR WebP thumbnails, filter by category / `photoreal` vs `stylized` / triangle count / size / animation, inspect live in Three.js, and copy paths or R3F snippets.

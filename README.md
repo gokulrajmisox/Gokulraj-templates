@@ -1,7 +1,7 @@
 # Gokulraj Templates v2.0
 
 **Stop letting AI build you generic, boring websites.**
-Give your AI agent **255 real Awwwards-level websites, 69 reusable UI Arsenal components, 3,007 verified GLB/GLTF 3D models across 29 categories, a 5-tier Intelligent Image Fallback Engine, 223 GLSL shaders, and 131 animated sites** — governed by [`frontend-craft-director`](https://github.com/gokulrajmisox/frontend-craft-director).
+Give your AI agent **255 real Awwwards-level websites, 69 reusable UI Arsenal components, 406 visually verified production GLB 3D models (`343` photoreal PBR + `63` stylized), a 5-tier Intelligent Image Fallback Engine, 223 GLSL shaders, and 131 animated sites** — governed by [`frontend-craft-director`](https://github.com/gokulrajmisox/frontend-craft-director).
 
 > **Highest-Priority Rules:**
 > - **Rule #0 — Use the template directly & change the design, not the business:** Open the matched template's real code, animations, and 3D setup, and swap in the user's actual content, branding, and images — never rebuild a generic page from scratch.
@@ -10,34 +10,32 @@ Give your AI agent **255 real Awwwards-level websites, 69 reusable UI Arsenal co
 
 ---
 
-## What's New in v2.0
+## What's New in v2.0 (Audited)
 
 - **Interactive UI Component Arsenal (`components/` — 69 searchable entries):** Unified single-rAF Custom Cursor System (14 modes), Premium Buttons (18 variants), Glass-Free Interactive Cards (18 types), Micro-interactions (13 primitives), `SmartModelViewer`, `SmartModel`, `AssetVaultBrowser`, and `SmartImage`.
 - **10 Verified Component Discovery Sources (`sources/`):** React Bits (`MIT + Commons Clause v1.0`), Craftwork, unstill, 21st.dev, shadcn/ui (`MIT`), Untitled UI, ReUI, Intent UI, Kibo UI, and Animate UI (`MIT + Commons Clause`) — with honest per-source license notices in [`attribution/THIRD_PARTY_NOTICES.md`](attribution/THIRD_PARTY_NOTICES.md).
-- **3,007+ Verified 3D Asset Vault (`assets/3d/catalog/`):** Deduplicated real models across **29/29 categories** (`2,754` CC0-1.0, `100` MIT, `62` CC-BY-4.0, `1` Apache-2.0) sourced from Poly Haven, KhronosGroup/glTF-Sample-Assets, ToxSam Open Source 3D Assets, Mint Free 3D Models, and local Git LFS snapshots. (`32/32` live GLB/GLTF HTTP Range probes passed.)
-- **Production-Ready 3D GLB Library (`1,125` unique processed models — [`documentation/production-3d-glb-library.md`](documentation/production-3d-glb-library.md)):** Downloaded, deduplicated (`111` duplicates removed), validated with `gltf-validator` (`1,123` clean, `0` failed), and optimized with `@gltf-transform` + `meshoptimizer` (`1,069` `standard`, `600` `lite`, `150` `ultra`; saved `272.39 MB` / `28.1%`) with 8 reusable R3F components (`components/3d-library/`) and local Three.js QC browser ([`previews/3d-library.html`](previews/3d-library.html)).
+- **Audited 3D Asset Library (`406` visually verified GLBs — [`documentation/production-3d-glb-library.md`](documentation/production-3d-glb-library.md)):** Rendered in Three.js PBR WebGL and manually inspected (`719` low-poly/wireframe/test/primitive/artifact catalog entries + `111` duplicate GLBs deleted from disk; `406` `standard`, `402` `lite`, `52` `ultra`; saved `177.98 MB` / `35.9%`), **`406` real WebP PBR previews** (`0.65 MB`), 8 reusable R3F components (`components/3d-library/`), and local Three.js QC browser ([`previews/3d-library.html`](previews/3d-library.html)).
+- **Cleaned Remote Vault Index (`assets/3d/catalog/`):** `1,762` entries after removing `1,245` low-poly/wireframe/test items (`402` visually verified, `1,360` explicitly flagged `unverified` so AI agents never auto-select them).
 - **5-Tier Intelligent Image Fallback Engine (`components/image-fallback/`):** Prioritizes user website → repo → supplied resources → official APIs (Openverse, Wikimedia Commons, Unsplash, Pexels, Pixabay) → neutral SVG placeholder.
-- **Interactive Preview Gallery:** Open [`previews/index.html`](previews/index.html) over a local HTTP server to browse components and search all 3,007 3D models lazily.
+- **Interactive Preview Gallery:** Open [`previews/index.html`](previews/index.html) over a local HTTP server to browse components and inspect all `406` verified 3D models lazily.
 
 ---
 
-## 3D Asset Vault (`3d-assets-v1.0.0`)
+## 3D Asset Vault (`3d-assets-v2.0.0-audited`)
 
-Install pre-optimized GLB archives (`lite`, `standard`, `ultra`) with category folders preserved — without committing multi-GB binaries into Git history:
+Retrieve ONLY the exact verified model you need (zero-bloat selective adoption — unverified models are blocked by default):
 
 ```bash
 # Preferred — selective single-resource retrieval ("supermarket, not a package deal"):
 node scripts/fetch-resource.mjs --component cursor-magnetic --dest ./src/components
-node scripts/fetch-resource.mjs --model threejs-robotexpressive --profile lite --dest ./public/models
+node scripts/fetch-resource.mjs --model mint-leather-armchair --profile standard --dest ./public/models
+node scripts/fetch-resource.mjs --list --type models --tier photoreal --query "chair" --limit 8
 node scripts/fetch-resource.mjs --template <template-id> --dest ./src/templates
-
-# Optional — bulk profile packs (only if you intentionally want the full offline vault):
-npm run assets:install:lite      # 600 GLBs · 383.65 MB archive
-npm run assets:install:standard  # 1,069 GLBs · 622.25 MB archive
-npm run assets:install:ultra     # 150 GLBs · 99.54 MB archive
 ```
 
-See [`documentation/selective-adoption.md`](documentation/selective-adoption.md) for the Zero-Bloat rule, [`documentation/3d-asset-downloads.md`](documentation/3d-asset-downloads.md) for checksums/release status/licensing, and [`previews/3d-library.html`](previews/3d-library.html) for the local Three.js QC browser.
+> **Release archive status:** Previous `3d-assets-v1.0.0` archives are **superseded** (`719` rejected models removed during the 2026-12-25 visual audit) and were never uploaded (`uploads.github.com` returned `HTTP 401`). See [`documentation/3d-asset-downloads.md`](documentation/3d-asset-downloads.md) for the audited `406`-model rebuild procedure (`406` `standard` / `402` `lite` / `52` `ultra`).
+
+See [`documentation/selective-adoption.md`](documentation/selective-adoption.md) for the Zero-Bloat rule, [`documentation/3d-asset-downloads.md`](documentation/3d-asset-downloads.md) for licensing/status, and [`previews/3d-library.html`](previews/3d-library.html) for the local Three.js QC browser.
 
 ---
 
@@ -50,12 +48,12 @@ Clone https://github.com/gokulrajmisox/Gokulraj-templates, read `SKILL.md` first
 
 Before you design or write a single line of frontend code:
 1. Preserve my real website content, brand identity, assets, and functionality (Rule #0: Change the design, not the business).
-2. Search `scripts/search-registry.mjs` (`--query`, `--arsenal`, `--vault`) for matching templates, UI components, and 3D models.
+2. Search `scripts/search-registry.mjs` and `scripts/fetch-resource.mjs --list --type models --tier photoreal` for matching templates, UI components, and visually verified 3D models.
 3. Reuse verified open-source components and assets — check licenses individually and keep attribution.
 4. Fill only genuinely missing image slots via the 5-tier Image Fallback Engine; never invent filler copy or fake testimonials.
 ```
 
-That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 255 templates, 69 UI components, and 3,007 3D assets on speed dial**.
+That's it. Your AI just went from *"generic landing page generator"* to **senior design engineer with 255 templates, 69 UI components, and 406 visually verified 3D assets on speed dial**.
 
 ---
 

@@ -1,26 +1,19 @@
 {
-  "lite": {
-    "zipFile": "glb-lite-v1.0.0.zip",
-    "downloadUrl": "https://github.com/gokulrajmisox/Gokulraj-templates/releases/download/3d-assets-v1.0.0/glb-lite-v1.0.0.zip",
-    "glbCount": 600,
-    "zipBytes": 402287874,
-    "zipMB": 383.65,
-    "sha256": "3e86eb49fc50f13077ea81860817c3e01619693f769aafdc5494dfb643be442c"
+  "auditVersion": "2.0.0",
+  "releaseTag": "3d-assets-v2.0.0-audited",
+  "status": "pending-rebuild-and-upload",
+  "note": "Previous 3d-assets-v1.0.0 archives contained 719 rejected models and were never uploaded (uploads.github.com returned HTTP 401). Rebuild versioned archives strictly from the 406 visually verified models in catalog/assets.json before publishing.",
+  "auditedCounts": {
+    "source": 406,
+    "lite": 402,
+    "standard": 406,
+    "ultra": 52,
+    "photoreal": 343,
+    "stylized": 63
   },
-  "standard": {
-    "zipFile": "glb-standard-v1.0.0.zip",
-    "downloadUrl": "https://github.com/gokulrajmisox/Gokulraj-templates/releases/download/3d-assets-v1.0.0/glb-standard-v1.0.0.zip",
-    "glbCount": 1069,
-    "zipBytes": 652477598,
-    "zipMB": 622.25,
-    "sha256": "5ed8115d269211a382b8a519983ff01f8ce5141ecaba90d134569ab7baa8dafc"
-  },
-  "ultra": {
-    "zipFile": "glb-ultra-v1.0.0.zip",
-    "downloadUrl": "https://github.com/gokulrajmisox/Gokulraj-templates/releases/download/3d-assets-v1.0.0/glb-ultra-v1.0.0.zip",
-    "glbCount": 150,
-    "zipBytes": 104374084,
-    "zipMB": 99.54,
-    "sha256": "473347638c0d8129f7c8c6723b61d68ff1ea1effc5cc82a51a06c0276d2f300c"
+  "supersededRelease": {
+    "tag": "3d-assets-v1.0.0",
+    "status": "superseded-do-not-use",
+    "reason": "Contained 719 low-poly, untextured, test-fixture, wireframe, or primitive models removed during the 2026-12-25 visual audit."
   }
 }

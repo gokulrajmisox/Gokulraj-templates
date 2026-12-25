@@ -1,6 +1,6 @@
 ---
 name: gokulraj-templates
-description: Frontend design intelligence library, Interactive UI Component Arsenal (69 components), 3,007+ verified GLB/GLTF 3D Asset Vault, 1,125 validated & optimized production GLBs, and 255 reusable templates. Enforces direct template reuse (never rebuild from scratch), default 3D GLB + animations, transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
+description: Frontend design intelligence library, Interactive UI Component Arsenal (69 components), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 255 reusable templates. Enforces direct template reuse, verified-only contextual 3D, zero technical leakage (Rule #0D), transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
 ---
 
 # Gokulraj Templates — Frontend Design, Component Arsenal & 3D Asset Ecosystem
@@ -71,7 +71,7 @@ See [`documentation/selective-adoption.md`](documentation/selective-adoption.md)
 See full implementation spec & CSS pattern: [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md).
 
 1. **Use 3D only when it meaningfully improves the brand experience — never force it:**
-   When a 3D model genuinely elevates the story or product, select ONE domain-relevant `.glb` model (`scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`), render it with **realistic PBR materials, lighting, and natural motion** (embedded clips and/or scroll-driven choreography), and never leave a downloaded `.glb` unused. **Do NOT force 3D into every section**, and never display raw wireframes, untextured geometry, bounding boxes, or debug viewers. Always keep a static poster fallback for `prefers-reduced-motion` / non-WebGL devices.
+   When a 3D model genuinely elevates the story or product, select ONE **visually verified** domain-relevant `.glb` model (`catalog/assets.json`, `visualAuditStatus: "verified"` — enforced by `scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`), render it with **realistic PBR materials, lighting, and natural motion** (embedded clips and/or scroll-driven choreography), and never leave a downloaded `.glb` unused. **Never auto-select an unverified model**, do NOT force 3D into every section, and never display raw wireframes, untextured geometry, bounding boxes, or debug viewers. Always keep a static poster fallback for `prefers-reduced-motion` / non-WebGL devices.
 2. **Section transitions between EVERY section (no abrupt stacked boxes):**
    Connect every adjacent section using intentional, scroll-linked, reversible transitions (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements) — keeping normal browser scroll intact.
 3. **5 Mandatory Hero Page Rules:**
@@ -116,7 +116,7 @@ See full implementation spec & CSS pattern: [`documentation/mandatory-template-h
 2. Gokulraj Templates supplies the design system, layout, interactions, and components.
 3. Preserve original text, images, brand identity, and functionality.
 4. Replace template demo content with the user's actual website content.
-5. Search the **3,007-model 3D Asset Vault** (`assets/3d/catalog/index.json`) before creating new 3D models.
+5. Search the **406 visually verified production GLBs** (`catalog/assets.json`, `visualAuditStatus: "verified"`) before creating new 3D models — never auto-select unverified remote vault entries.
 6. Use the **5-tier Intelligent Image Fallback Engine** (`components/image-fallback/engine.ts`) with approved APIs when original images are missing.
 7. Never invent business information, customer metrics, or testimonials.
 8. Verify every component and asset license individually (never assume an entire repo shares one license).
@@ -155,9 +155,9 @@ See full implementation spec & CSS pattern: [`documentation/mandatory-template-h
 
 ---
 
-## 3,007+ Verified 3D Asset Vault
+## Audited 3D Asset Library (`406` Visually Verified Models)
 
-Search the compact vault index (`assets/3d/catalog/index.json` — 29/29 categories populated, 2,754 CC0-1.0, 100 MIT, 62 CC-BY-4.0, 1 Apache-2.0):
+Search the **verified** production catalog (`catalog/assets.json` — `406` visually verified GLBs: `343` photoreal PBR + `63` stylized; `398` CC0-1.0, `4` CC-BY-4.0, `4` MIT). The broader remote vault (`assets/3d/catalog/index.json`) holds `1,762` entries after removing `1,245` low-poly/wireframe/test items; uninspected entries are tagged `unverified` and MUST NOT be auto-selected.
 
 ```bash
 node scripts/search-registry.mjs --vault --category automotive --license CC0-1.0 --limit 10
@@ -208,7 +208,7 @@ Read [`references/anti-ai-slop.md`](references/anti-ai-slop.md) and govern every
 - Image Fallback System: [`documentation/image-fallback-system.md`](documentation/image-fallback-system.md)
 - Asset Ingestion Guide: [`documentation/asset-ingestion-guide.md`](documentation/asset-ingestion-guide.md)
 - 3D Web Experience & Interaction Director: [`documentation/3d-web-experience-director.md`](documentation/3d-web-experience-director.md) & [`ScrollCameraRig`](components/3d-interactions/ScrollCameraRig.tsx)
-- Production 3D GLB Asset Library (`1,125` unique validated models): [`documentation/production-3d-glb-library.md`](documentation/production-3d-glb-library.md) & [`previews/3d-library.html`](previews/3d-library.html)
+- Production 3D GLB Asset Library (`406` visually verified models): [`documentation/production-3d-glb-library.md`](documentation/production-3d-glb-library.md) & [`previews/3d-library.html`](previews/3d-library.html)
 - Third-Party Notices & Origin Matrix: [`attribution/THIRD_PARTY_NOTICES.md`](attribution/THIRD_PARTY_NOTICES.md)
 - Worked Redesign Example: [`examples/redesign-with-content-preservation.md`](examples/redesign-with-content-preservation.md)
 - Sub-skills: [`skills/token-efficient-discovery/SKILL.md`](skills/token-efficient-discovery/SKILL.md), [`skills/frontend-design-intelligence/SKILL.md`](skills/frontend-design-intelligence/SKILL.md), [`skills/threejs-asset-reuse/SKILL.md`](skills/threejs-asset-reuse/SKILL.md), [`skills/motion-choreography/SKILL.md`](skills/motion-choreography/SKILL.md)

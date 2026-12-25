@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-25T08:50:00.000Z",
+  "previousCatalogCount": 1125,
+  "retainedVerifiedCount": 406,
+  "photorealCount": 343,
+  "stylizedCount": 63,
+  "rejectedCatalogCount": 719,
+  "rejectionBreakdown": {
+    "toxsam-low-poly-or-kit-fragment": 515,
+    "khronos-test-fixture-or-logo-prop": 27,
+    "threejs-untextured-or-broken": 8,
+    "visual-reject-primitive-or-artifact": 47,
+    "visual-reject-stylized-simple-or-dup": 17,
+    "mint-low-poly-primitive": 105
+  },
+  "deletedSourceGlbFiles": 830,
+  "deletedOptimizedGlbFiles": {
+    "lite": 197,
+    "standard": 663,
+    "ultra": 98
+  },
+  "keptOptimizedGlbFiles": {
+    "lite": 402,
+    "standard": 406,
+    "ultra": 52
+  },
+  "removedPlaceholderSvgs": 12,
+  "generatedRealWebpPreviews": 406,
+  "previewStorageMB": 0.65,
+  "sourcesRenderedAndInspected": {
+    "khronosTotalRendered": 33,
+    "khronosRetained": 6,
+    "threejsTotalRendered": 12,
+    "threejsRetained": 4,
+    "toxsamSampleAndPbrRendered": 49,
+    "toxsamRetained": 0,
+    "mintRealisticRendered": 382,
+    "mintCartoonRendered": 78,
+    "mintLowPolySampleRendered": 10,
+    "mintLowPolyRemoved": 105
+  },
+  "physicsMetadataHonesty": "No physics simulation or mass metadata was provided by source GLBs; physicsMetadataProvided is truthfully set to false."
+}
