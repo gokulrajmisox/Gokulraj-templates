@@ -41,6 +41,28 @@ Whenever someone requests a website redesign from a URL, repository, or existing
 
 ---
 
+## RULE #0B (CRITICAL): Selective Asset Adoption & Zero-Bloat Architecture
+
+**The library is a supermarket, not a package deal.**
+
+- **NEVER** clone, download, or copy the entire template repository just to use one component or template.
+- **NEVER** install all 1,000+ GLB models, textures, videos, fonts, templates, or unused dependencies by default.
+- Retrieve **only** the exact requested cursor, card, template entry files, or single GLB model + chosen quality variant (`lite` / `standard` / `ultra`) using [`scripts/fetch-resource.mjs`](scripts/fetch-resource.mjs):
+
+```bash
+node scripts/fetch-resource.mjs --component cursor-magnetic --dest ./src/components
+node scripts/fetch-resource.mjs --model threejs-robotexpressive --profile lite --dest ./public/models
+node scripts/fetch-resource.mjs --template <template-id> --dest ./src/templates
+node scripts/fetch-resource.mjs --list --type models --query "chair" --limit 8
+```
+
+- **Dependency isolation:** Inspect the host `package.json` first; reuse existing libraries and install **only** missing packages required by the selected resource.
+- **Storage & performance budget:** Track downloaded byte size, keep zero unused assets in the final build, remove temporary downloads after integration, and lazy-load heavy assets.
+
+See [`documentation/selective-adoption.md`](documentation/selective-adoption.md).
+
+---
+
 ## The 10 Mandatory Ecosystem Rules
 
 1. Existing user website content is the source of truth.
