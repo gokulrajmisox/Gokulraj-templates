@@ -15,7 +15,12 @@
   --gk-pr-border: rgba(20, 20, 19, 0.14);
   --gk-pr-shadow: 0 18px 46px rgba(14, 14, 13, 0.16);
   --gk-pr-radius: 14px;
-  --gk-pr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Module 8D Easing System (per-part, never one global curve) */
+  --gk-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --gk-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --gk-ease-move: cubic-bezier(0.45, 0, 0.55, 1);
+  --gk-ease-linear: linear;
+  --gk-pr-ease: var(--gk-ease-enter);
 }
 
 .gk-pr-scope { font-family: inherit; color: var(--gk-pr-fg); box-sizing: border-box; }
@@ -100,4 +105,17 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gk-pr-scope *, .gk-pr-scope *::before, .gk-pr-scope *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
+
+/* Module 12 Micro-interaction Polish utilities */
+@keyframes gk-m12-pulse { 0% { transform: scale(1); } 45% { transform: scale(1.035); } 100% { transform: scale(1); } }
+.gk-pulse-confirm { animation: gk-m12-pulse 300ms var(--gk-ease-enter); }
+.gk-mask-reveal { clip-path: inset(0 0 100% 0); transition: clip-path 420ms var(--gk-ease-enter); }
+.gk-mask-reveal.is-revealed { clip-path: inset(0 0 0 0); }
+.gk-icon-xfade { transition: opacity 180ms var(--gk-ease-move), transform 180ms var(--gk-ease-move), filter 180ms var(--gk-ease-move); }
+.gk-icon-xfade.is-hidden { opacity: 0; transform: scale(0.75); filter: blur(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .gk-pulse-confirm { animation: none; }
+  .gk-mask-reveal { clip-path: none; transition: none; }
+  .gk-icon-xfade { transition: none; filter: none; }
 }

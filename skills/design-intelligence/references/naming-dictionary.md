@@ -53,3 +53,20 @@ Map vague requests (*"make it feel premium"*, *"smooth mobile app menu"*, *"bett
 - **`PortfolioBinder`** — Ask for it when presenting curated case studies like a tabbed physical binder.
 - **`ProjectWall3D`** — Ask for it when a dark showcase index should tilt and glide smoothly with cursor inertia.
 - **`CardCluster3D`** — Ask for it when featuring 3–5 hero items in a slow-rotating cursor-responsive 3D cluster.
+
+## Module 9 — E-commerce Conversion Patterns (`components/ecommerce/`)
+- **`StickyActionBar`** — Ask for it when a product page should keep price and primary CTA reachable while scrolling.
+- **`OnePrimaryButton`** — Ask for it when a view has competing CTAs and needs one dominant action with busy-lock and pulse confirm.
+- **`TotalPriceUpfront`** — Ask for it when showing full price including shipping, tax, fees, and discounts before checkout.
+- **`LivePreview`** — Ask for it when shoppers customize finish swatches or monograms with instant visual feedback.
+- **`ForgivingSearch`** — Ask for it when store search must tolerate typos, map synonyms, and never hit a dead end.
+- **`LabeledIcons`** — Ask for it when commerce icon actions need visible text labels for clarity.
+- **`InlineValidationField`** — Ask for it when a form field should validate on blur and re-check on type only after an error.
+- **`AddressAutocomplete`** — Ask for it when checkout needs structured address suggestions with a manual entry fallback.
+- **`SmartDefaults`** — Ask for it when returning shoppers can skip retyping known details (Parkinson's law).
+- **`RecentlyViewed`** — Ask for it when displaying a horizontal product rail with a `~32%` Closure peek on the next card.
+- **`SizeAdvisor`** — Ask for it when recommending garment sizes privately on device with fit-match `%` and chart fallback.
+- **`PremiumProductPage`** — Ask for it when building a restrained high-perceived-value product page free of badge clutter and fake urgency.
+
+## Module 10 — Dashboard Data Table (`components/data-table/`)
+- **`DataTable`** — Ask for it when displaying structured records with thin row dividers only, right-aligned `tabular-nums`, dot status pills, hidden `⋯` row actions, and quiet uppercase headers.
