@@ -1,19 +1,22 @@
 ---
 name: gokulraj-templates
-description: Frontend design intelligence library, Interactive UI Component Arsenal (68 components across cursors, buttons, cards, micro-interactions, and 3D/image utilities), 3,007+ verified GLB/GLTF 3D Asset Vault across 29 categories, 5-tier Intelligent Image Fallback Engine, and 255 reusable frontend templates. Enforces Content Preservation + Template Transformation as its highest-priority rule. Governed by frontend-craft-director.
+description: Frontend design intelligence library, Interactive UI Component Arsenal (69 components), 3,007+ verified GLB/GLTF 3D Asset Vault, 1,125 validated & optimized production GLBs, and 255 reusable templates. Enforces direct template reuse (never rebuild from scratch), default 3D GLB + animations, transitions between every section, and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
 ---
 
 # Gokulraj Templates — Frontend Design, Component Arsenal & 3D Asset Ecosystem
 
-Always query this library's **JSON registries** before writing new UI, cursors, buttons, cards, shaders, or 3D scenes from scratch.
+Always query this library's **JSON registries** and **USE the selected template directly** — never merely "refer to" a template and then recreate a generic flat page from scratch.
 
 **Governing design & engineering standard:** [frontend-craft-director](https://github.com/gokulrajmisox/frontend-craft-director)
 
 ---
 
-## RULE #0 (HIGHEST PRIORITY): Content Preservation + Template Transformation
+## RULE #0 (HIGHEST PRIORITY): Use the Template Directly + Preserve User Content
 
-**CHANGE THE DESIGN, NOT THE BUSINESS.**
+**CHANGE THE DESIGN, NOT THE BUSINESS — AND ACTUALLY USE THE TEMPLATE.**
+
+- **DO NOT** merely "refer to" a template and then hand-code a different flat layout from scratch.
+- **DO** open the matched template's actual layout, CSS, animations, 3D rig, and components, and **update the user's real business content inside it**.
 
 Whenever someone requests a website redesign from a URL, repository, or existing frontend:
 
@@ -30,7 +33,7 @@ Whenever someone requests a website redesign from a URL, repository, or existing
 | Genuine testimonials | Template testimonial section |
 | Original CTA & contact details | Template CTA / contact |
 
-3. **Reuse priority order:** Existing Gokulraj template → Existing UI Arsenal component → Verified open-source component → Custom code only when necessary.
+3. **Reuse priority order:** Existing Gokulraj template (used directly) → Existing UI Arsenal component → Verified open-source component → Custom code only when necessary.
 4. **Image replacement intelligence:** Match original images to slots by purpose (`hero → hero`, `team → team`, `product → product`, `portfolio → portfolio`). Only run the Intelligent Image Fallback Engine when a slot is missing or broken.
 5. **Strict prohibitions:**
    - NEVER invent company info, fake testimonials, stats, pricing, or team members.
@@ -60,6 +63,23 @@ node scripts/fetch-resource.mjs --list --type models --query "chair" --limit 8
 - **Storage & performance budget:** Track downloaded byte size, keep zero unused assets in the final build, remove temporary downloads after integration, and lazy-load heavy assets.
 
 See [`documentation/selective-adoption.md`](documentation/selective-adoption.md).
+
+---
+
+## RULE #0C (MANDATORY): 3D GLB + Animations, Every-Section Transitions & Hero Composition
+
+See full implementation spec & CSS pattern: [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md).
+
+1. **Every website needs a real 3D GLB + its animations by default:**
+   Select ONE domain-relevant `.glb` model (`scripts/fetch-resource.mjs --model <id> --profile lite|standard|ultra`), render it live with its embedded animation clips and/or scroll-driven camera/model choreography, and never leave a downloaded `.glb` unused. Provide a static poster fallback for `prefers-reduced-motion` / non-WebGL devices.
+2. **Section transitions between EVERY section (no abrupt stacked boxes):**
+   Connect every adjacent section using intentional, scroll-linked, reversible transitions (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements) — keeping normal browser scroll intact.
+3. **5 Mandatory Hero Page Rules:**
+   - **Make the photo MUCH bigger:** Full-bleed / commanding viewport-dominant hero visual (`90svh–100svh`), never a cramped side box.
+   - **Make the title BIGGER and heavy serif:** Monumental display scale (`clamp(4rem, 13vw, 13rem)`), heavy serif weight (`700–900`), tight tracking and leading.
+   - **Reuse the colour from the photo:** Derive background, ink, shadows, and accent tokens directly from the actual hero photograph.
+   - **Tuck the title BEHIND the subject:** 3-layer stack — background photo → monumental heavy serif title → foreground masked/cutout subject overlapping the letters (`pointer-events: none`).
+   - **Put a halftone texture of the photo:** Subtle print-editorial tonal halftone screen/dot pass derived from the photograph's luminance/color.
 
 ---
 
