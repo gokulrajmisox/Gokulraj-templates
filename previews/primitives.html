@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — 12 Named App Primitives Preview</title>
+  <link rel="stylesheet" href="../components/primitives/primitives.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ef; color: #141413; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    header, main { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem; }
+    header { border-bottom: 1px solid rgba(20,20,19,.12); }
+    .eyebrow { font-family: ui-monospace, monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #5c5850; margin: 0 0 .2rem; }
+    h1 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.03em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .card { background: #fff; border: 1px solid rgba(20,20,19,.12); border-radius: 16px; padding: 1.2rem; display: flex; flex-direction: column; gap: .75rem; }
+    .card h2 { margin: 0; font-size: .95rem; font-family: ui-monospace, monospace; color: #5c5850; font-weight: 560; }
+    .btn { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(20,20,19,.18); background: #141413; color: #f6f4ef; font: inherit; font-size: .88rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Gokulraj Templates · Module 4 · Zero Dependencies</p>
+    <h1>12 Named App Primitives — Live Interactive Preview</h1>
+    <p style="margin:0;color:#5c5850;">Reuses <code>components/primitives/primitives.css</code>. <a href="index.html" style="color:inherit;">Back to Arsenal Gallery</a></p>
+  </header>
+  <main class="gk-pr-scope">
+    <div class="grid">
+      <div class="card"><h2>PickerWheel</h2>
+        <div class="gk-pr-wheel" role="listbox" aria-label="Size"><div class="gk-pr-wheel-band"></div>
+          <button class="gk-pr-wheel-opt" role="option" aria-selected="false">Small</button>
+          <button class="gk-pr-wheel-opt" role="option" aria-selected="true">Medium</button>
+          <button class="gk-pr-wheel-opt" role="option" aria-selected="false">Large</button>
+          <button class="gk-pr-wheel-opt" role="option" aria-selected="false">XL</button>
+        </div>
+      </div>
+      <div class="card"><h2>Tooltip</h2>
+        <span class="gk-pr-tip-wrap"><button class="btn" type="button" aria-describedby="tip1">Hover or focus me</button><span id="tip1" role="tooltip" class="gk-pr-tip">Keyboard + hover accessible</span></span>
+      </div>
+      <div class="card"><h2>RatingStars</h2>
+        <div class="gk-pr-stars" role="radiogroup" aria-label="Rating" id="stars">
+          <button class="gk-pr-star" role="radio" aria-checked="false" data-filled="true">★</button>
+          <button class="gk-pr-star" role="radio" aria-checked="false" data-filled="true">★</button>
+          <button class="gk-pr-star" role="radio" aria-checked="true" data-filled="true">★</button>
+          <button class="gk-pr-star" role="radio" aria-checked="false" data-filled="false">☆</button>
+          <button class="gk-pr-star" role="radio" aria-checked="false" data-filled="false">☆</button>
+        </div>
+      </div>
+      <div class="card"><h2>Accordion</h2>
+        <div class="gk-pr-acc">
+          <div class="gk-pr-acc-item"><button class="gk-pr-acc-trigger" aria-expanded="true">Shipping details <span>−</span></button><div class="gk-pr-acc-panel">Dispatches within 24 hours.</div></div>
+          <div class="gk-pr-acc-item"><button class="gk-pr-acc-trigger" aria-expanded="false">Returns <span>+</span></button><div class="gk-pr-acc-panel" hidden>30-day no-questions returns.</div></div>
+        </div>
+      </div>
+      <div class="card"><h2>SearchBar</h2>
+        <form role="search" class="gk-pr-search" onsubmit="return false"><span>⌕</span><input type="search" placeholder="Search components..." aria-label="Search" /></form>
+      </div>
+      <div class="card"><h2>ActionSheet</h2>
+        <button class="btn" type="button" id="open-sheet">Open ActionSheet</button>
+      </div>
+      <div class="card"><h2>AvatarStack</h2>
+        <div class="gk-pr-avatars" role="group" aria-label="Team"><span class="gk-pr-avatar">AR</span><span class="gk-pr-avatar">MK</span><span class="gk-pr-avatar">JL</span><span class="gk-pr-avatar">SD</span><span class="gk-pr-avatar">+5</span></div>
+      </div>
+      <div class="card"><h2>Switch</h2>
+        <div class="gk-pr-switch-row" id="sw-row"><button type="button" role="switch" aria-checked="true" class="gk-pr-switch"><span class="gk-pr-switch-thumb"></span></button><span>Notifications</span></div>
+      </div>
+      <div class="card"><h2>Breadcrumbs</h2>
+        <nav aria-label="Breadcrumb" class="gk-pr-crumbs"><ol><li><a href="#">Home</a></li><li>/ <a href="#">Library</a></li><li>/ <span aria-current="page">Primitives</span></li></ol></nav>
+      </div>
+      <div class="card"><h2>Slider</h2>
+        <div class="gk-pr-slider-wrap"><div class="gk-pr-slider-meta"><label for="sl">Intensity</label><span id="sl-v">65%</span></div><input id="sl" type="range" class="gk-pr-slider" min="0" max="100" value="65" /></div>
+      </div>
+      <div class="card"><h2>Modal</h2>
+        <button class="btn" type="button" id="open-modal">Open Modal</button>
+      </div>
+      <div class="card"><h2>ContextMenu</h2>
+        <div id="ctx-box" style="padding:1rem;border:1px dashed rgba(20,20,19,.24);border-radius:12px;text-align:center;cursor:context-menu;">Right-click or Shift+F10 here</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="gk-pr-scope gk-pr-backdrop" id="sheet-bg" hidden>
+    <div class="gk-pr-sheet" role="dialog" aria-modal="true" aria-label="File actions">
+      <button type="button">Share</button><button type="button">Duplicate</button><button type="button" data-destructive="true">Delete</button><button type="button" id="close-sheet" style="background:var(--gk-pr-muted-bg);">Cancel</button>
+    </div>
+  </div>
+  <div class="gk-pr-scope gk-pr-modal-bg" id="modal-bg" hidden>
+    <div class="gk-pr-modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <div class="gk-pr-modal-head"><h2 id="m-title">Accessible Modal</h2><button type="button" class="gk-pr-icon-btn" id="close-modal" aria-label="Close">×</button></div>
+      <p style="color:var(--gk-pr-muted);margin:0;">Press Escape or click outside to dismiss cleanly.</p>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll(".gk-pr-wheel-opt").forEach(btn => btn.onclick = () => {
+      document.querySelectorAll(".gk-pr-wheel-opt").forEach(x=>x.setAttribute("aria-selected","false"));
+      btn.setAttribute("aria-selected","true");
+    });
+    const stars = [...document.querySelectorAll("#stars .gk-pr-star")];
+    stars.forEach((s, i) => s.onclick = () => stars.forEach((x, k) => { x.setAttribute("aria-checked", String(k===i)); x.dataset.filled = String(k<=i); x.textContent = k<=i ? "★" : "☆"; }));
+    document.querySelectorAll(".gk-pr-acc-trigger").forEach(t => t.onclick = () => {
+      const open = t.getAttribute("aria-expanded") !== "true";
+      t.setAttribute("aria-expanded", String(open));
+      t.querySelector("span").textContent = open ? "−" : "+";
+      t.nextElementSibling.hidden = !open;
+    });
+    document.getElementById("sw-row").onclick = () => { const b = document.querySelector(".gk-pr-switch"); b.setAttribute("aria-checked", String(b.getAttribute("aria-checked") !== "true")); };
+    document.getElementById("sl").oninput = e => document.getElementById("sl-v").textContent = e.target.value + "%";
+    const sBg = document.getElementById("sheet-bg"), mBg = document.getElementById("modal-bg");
+    document.getElementById("open-sheet").onclick = () => sBg.hidden = false;
+    document.getElementById("close-sheet").onclick = sBg.onclick = () => sBg.hidden = true;
+    document.getElementById("open-modal").onclick = () => mBg.hidden = false;
+    document.getElementById("close-modal").onclick = mBg.onclick = () => mBg.hidden = true;
+    document.querySelector(".gk-pr-sheet").onclick = e => e.stopPropagation();
+    document.querySelector(".gk-pr-modal").onclick = e => e.stopPropagation();
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { sBg.hidden = true; mBg.hidden = true; document.querySelector(".gk-pr-ctx-menu")?.remove(); } });
+    document.getElementById("ctx-box").oncontextmenu = e => {
+      e.preventDefault(); document.querySelector(".gk-pr-ctx-menu")?.remove();
+      const m = document.createElement("div"); m.className = "gk-pr-scope gk-pr-ctx-menu"; m.role = "menu";
+      m.style.left = Math.min(e.clientX, innerWidth - 190) + "px"; m.style.top = Math.min(e.clientY, innerHeight - 150) + "px";
+      m.innerHTML = ["Copy link","Duplicate","Rename"].map(x=>`<button role="menuitem">${x}</button>`).join("");
+      m.querySelectorAll("button").forEach(b=>b.onclick=()=>m.remove());
+      document.body.appendChild(m);
+    };
+    document.addEventListener("click", () => document.querySelector(".gk-pr-ctx-menu")?.remove());
+  </script>
+</body>
+</html>

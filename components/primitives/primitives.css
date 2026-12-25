@@ -1,0 +1,103 @@
+/**
+ * Gokulraj Templates — 12 Named Accessible App Primitives
+ * Themeable CSS variables, :focus-visible rings, >=44px targets, reduced-motion safe.
+ * Original MIT implementation. Zero runtime dependencies.
+ */
+
+:root {
+  --gk-pr-bg: #f6f4ef;
+  --gk-pr-surface: #ffffff;
+  --gk-pr-muted-bg: #ece9e1;
+  --gk-pr-fg: #141413;
+  --gk-pr-fg-inv: #f6f4ef;
+  --gk-pr-muted: #5c5850;
+  --gk-pr-accent: #141413;
+  --gk-pr-border: rgba(20, 20, 19, 0.14);
+  --gk-pr-shadow: 0 18px 46px rgba(14, 14, 13, 0.16);
+  --gk-pr-radius: 14px;
+  --gk-pr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gk-pr-scope { font-family: inherit; color: var(--gk-pr-fg); box-sizing: border-box; }
+.gk-pr-scope *, .gk-pr-scope *::before, .gk-pr-scope *::after { box-sizing: border-box; }
+.gk-pr-scope button:focus-visible, .gk-pr-scope a:focus-visible, .gk-pr-scope input:focus-visible, .gk-pr-scope [tabindex]:focus-visible {
+  outline: 2px solid var(--gk-pr-accent); outline-offset: 2px;
+}
+
+/* 1. PickerWheel */
+.gk-pr-wheel { position: relative; height: 176px; width: min(240px, 100%); overflow-y: auto; scroll-snap-type: y mandatory; border: 1px solid var(--gk-pr-border); border-radius: var(--gk-pr-radius); background: var(--gk-pr-surface); padding: 66px 0; scrollbar-width: none; }
+.gk-pr-wheel::-webkit-scrollbar { display: none; }
+.gk-pr-wheel-opt { scroll-snap-align: center; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; width: 100%; background: transparent; color: var(--gk-pr-muted); font: inherit; font-size: 0.96rem; cursor: pointer; transition: color 140ms ease, transform 140ms var(--gk-pr-ease); }
+.gk-pr-wheel-opt[aria-selected="true"] { color: var(--gk-pr-fg); font-weight: 680; transform: scale(1.06); }
+.gk-pr-wheel-band { position: sticky; top: 66px; height: 44px; margin-top: -44px; border-top: 1px solid var(--gk-pr-border); border-bottom: 1px solid var(--gk-pr-border); pointer-events: none; }
+
+/* 2. Tooltip */
+.gk-pr-tip-wrap { position: relative; display: inline-flex; }
+.gk-pr-tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate3d(-50%, 4px, 0); background: var(--gk-pr-fg); color: var(--gk-pr-fg-inv); padding: 0.35rem 0.65rem; border-radius: 8px; font-size: 0.78rem; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 150ms ease, transform 180ms var(--gk-pr-ease), visibility 150ms; z-index: 40; }
+.gk-pr-tip-wrap:hover .gk-pr-tip, .gk-pr-tip-wrap:focus-within .gk-pr-tip, .gk-pr-tip[data-open="true"] { opacity: 1; visibility: visible; transform: translate3d(-50%, 0, 0); }
+
+/* 3. RatingStars */
+.gk-pr-stars { display: inline-flex; gap: 0.1rem; }
+.gk-pr-star { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--gk-pr-muted); font-size: 1.45rem; cursor: pointer; border-radius: 8px; transition: transform 140ms var(--gk-pr-ease), color 140ms ease; }
+.gk-pr-star[aria-checked="true"], .gk-pr-star[data-filled="true"] { color: var(--gk-pr-accent); }
+.gk-pr-star:active { transform: scale(0.88); }
+
+/* 4. Accordion */
+.gk-pr-acc { border: 1px solid var(--gk-pr-border); border-radius: var(--gk-pr-radius); background: var(--gk-pr-surface); overflow: hidden; }
+.gk-pr-acc-item + .gk-pr-acc-item { border-top: 1px solid var(--gk-pr-border); }
+.gk-pr-acc-trigger { width: 100%; min-height: 50px; padding: 0.75rem 1rem; border: 0; background: transparent; color: var(--gk-pr-fg); font: inherit; font-weight: 580; font-size: 0.94rem; display: flex; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; }
+.gk-pr-acc-panel { padding: 0 1rem 1rem; color: var(--gk-pr-muted); font-size: 0.9rem; line-height: 1.55; }
+
+/* 5. SearchBar */
+.gk-pr-search { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.85rem; border-radius: 999px; border: 1px solid var(--gk-pr-border); background: var(--gk-pr-surface); }
+.gk-pr-search input { flex: 1; border: 0; background: transparent; font: inherit; color: var(--gk-pr-fg); min-width: 0; font-size: 0.92rem; }
+.gk-pr-search input:focus-visible { outline: none; }
+.gk-pr-search button { min-width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--gk-pr-muted); cursor: pointer; font: inherit; font-size: 0.82rem; }
+
+/* 6. ActionSheet */
+.gk-pr-backdrop { position: fixed; inset: 0; background: rgba(12, 12, 11, 0.45); z-index: 1100; display: flex; align-items: flex-end; justify-content: center; padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.gk-pr-sheet { width: min(440px, 100%); background: var(--gk-pr-surface); border-radius: 20px; padding: 0.5rem; box-shadow: var(--gk-pr-shadow); border: 1px solid var(--gk-pr-border); }
+.gk-pr-sheet button { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: transparent; color: var(--gk-pr-fg); font: inherit; font-size: 0.95rem; font-weight: 560; cursor: pointer; }
+.gk-pr-sheet button:hover { background: var(--gk-pr-muted-bg); }
+.gk-pr-sheet button[data-destructive="true"] { color: #b42318; }
+
+/* 7. AvatarStack */
+.gk-pr-avatars { display: inline-flex; align-items: center; }
+.gk-pr-avatar { width: 40px; height: 40px; border-radius: 999px; border: 2px solid var(--gk-pr-surface); margin-left: -10px; background: var(--gk-pr-muted-bg); color: var(--gk-pr-fg); display: grid; place-items: center; font-size: 0.78rem; font-weight: 680; overflow: hidden; }
+.gk-pr-avatar:first-child { margin-left: 0; }
+.gk-pr-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 8. Switch */
+.gk-pr-switch-row { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 44px; cursor: pointer; }
+.gk-pr-switch { position: relative; width: 48px; height: 28px; border-radius: 999px; border: 1px solid var(--gk-pr-border); background: var(--gk-pr-muted-bg); padding: 0; cursor: pointer; transition: background-color 180ms ease; }
+.gk-pr-switch[aria-checked="true"] { background: var(--gk-pr-accent); border-color: var(--gk-pr-accent); }
+.gk-pr-switch-thumb { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 999px; background: var(--gk-pr-surface); transition: transform 200ms var(--gk-pr-ease); }
+.gk-pr-switch[aria-checked="true"] .gk-pr-switch-thumb { transform: translate3d(20px, 0, 0); }
+
+/* 9. Breadcrumbs */
+.gk-pr-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 0.88rem; }
+.gk-pr-crumbs li { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--gk-pr-muted); }
+.gk-pr-crumbs a { color: var(--gk-pr-fg); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.gk-pr-crumbs a:hover { text-decoration: underline; }
+
+/* 10. Slider */
+.gk-pr-slider-wrap { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; }
+.gk-pr-slider-meta { display: flex; justify-content: space-between; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.gk-pr-slider { width: 100%; min-height: 44px; accent-color: var(--gk-pr-accent); cursor: pointer; }
+
+/* 11. Modal */
+.gk-pr-modal-bg { position: fixed; inset: 0; background: rgba(12, 12, 11, 0.5); z-index: 1100; display: grid; place-items: center; padding: 1rem; }
+.gk-pr-modal { width: min(520px, 100%); max-height: 90svh; overflow-y: auto; background: var(--gk-pr-surface); border-radius: 20px; padding: 1.5rem; box-shadow: var(--gk-pr-shadow); border: 1px solid var(--gk-pr-border); }
+.gk-pr-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+.gk-pr-modal-head h2 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
+.gk-pr-icon-btn { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--gk-pr-border); background: var(--gk-pr-surface); color: var(--gk-pr-fg); cursor: pointer; font: inherit; }
+
+/* 12. ContextMenu */
+.gk-pr-ctx-target { position: relative; display: inline-flex; }
+.gk-pr-ctx-menu { position: fixed; min-width: 180px; padding: 0.35rem; border-radius: 12px; background: var(--gk-pr-surface); border: 1px solid var(--gk-pr-border); box-shadow: var(--gk-pr-shadow); z-index: 1200; }
+.gk-pr-ctx-menu button { width: 100%; min-height: 44px; padding: 0 0.75rem; border: 0; border-radius: 8px; background: transparent; color: var(--gk-pr-fg); font: inherit; font-size: 0.88rem; text-align: left; cursor: pointer; }
+.gk-pr-ctx-menu button:hover { background: var(--gk-pr-muted-bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-pr-scope *, .gk-pr-scope *::before, .gk-pr-scope *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
