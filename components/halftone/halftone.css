@@ -1,0 +1,28 @@
+/**
+ * Gokulraj Templates — Global Halftone Rendering System
+ * Layout framing only. Zero CSS radial-gradient fake halftone dots.
+ */
+
+.gk-ht-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: block;
+}
+
+.gk-ht-canvas,
+.gk-ht-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-ht-frame,
+  .gk-ht-canvas,
+  .gk-ht-fallback {
+    transition: none;
+    animation: none;
+  }
+}
