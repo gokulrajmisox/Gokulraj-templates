@@ -77,12 +77,14 @@ See full implementation specs: [`documentation/mandatory-template-hero-3d-rules.
 2. **Intentional, reversible scroll behavior & transitions between EVERY section (no abrupt stacked boxes):**
    - Pin the 3D scene when appropriate while typography and content move around it. Connect scroll progress to camera waypoints, object transformations, lighting, shaders, and environmental effects using smooth interpolation/damping (`damp()` / single master scrubbed GSAP timeline writing to mutable state for zero React re-renders).
    - Make every animation **reversible when scrolling backwards**, coordinate typography, imagery, and 3D motion, avoid abrupt camera jumps or disconnected animations, and connect adjacent sections with intentional scroll-linked transitions (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements) while keeping native browser scroll functional.
-3. **5 Mandatory Hero Page Rules:**
-   - **Make the photo MUCH bigger:** Full-bleed / commanding viewport-dominant hero visual (`90svh–100svh`), never a cramped side box.
-   - **Make the title BIGGER and heavy serif:** Monumental display scale (`clamp(4rem, 13vw, 13rem)`), heavy serif weight (`700–900`), tight tracking and leading.
-   - **Reuse the colour from the photo:** Derive background, ink, shadows, and accent tokens directly from the actual hero photograph.
-   - **Tuck the title BEHIND the subject:** 3-layer stack — background photo → monumental heavy serif title → foreground masked/cutout subject overlapping the letters (`pointer-events: none`).
-   - **Put a halftone texture of the photo:** Subtle print-editorial tonal halftone screen/dot pass derived from the photograph's luminance/color.
+3. **Hero Design Priority (Template-First 85–95% → Editorial Halftone Photo-Into-Paper Fallback):**
+   - **First:** Reuse the matched Gokulraj template's complete hero (layout, typography, proportions, motion) or an Awwwards-level template hero reference — preserving ~85–95% of the design language and swapping only user content, brand, images, and subject-appropriate colors. **Never automatically invent a new hero when a suitable existing template hero fits.**
+   - **Fallback ONLY when no suitable existing hero fits — Editorial Halftone Hero (5 characteristics):**
+     - **Oversized edge/corner-anchored photo:** Dominates the composition (`90svh–100svh`), never a small rectangular pasted card.
+     - **Huge heavy serif title:** Monumental magazine-cover scale (`clamp(4rem, 13vw, 13rem)`), weight `700–900`, tight tracking/leading.
+     - **Photo-derived color palette:** Sample background, ink, shadows, and accent tokens straight from the actual photograph.
+     - **Text-behind-subject with real masking:** 3-layer stack — background/dissolved photo → monumental serif headline → real foreground cutout subject (`pointer-events: none`) overlapping the letterforms.
+     - **Halftone photo-into-paper transition (NO fake CSS dots):** Use [`components/halftone/`](components/halftone/README.md) (`transitionDirection: "corner-br" | "corner-bl" | "corner-tr" | "corner-tl"`, WebGL GLSL + Canvas 2D fallback) so detailed tones around the subject break into clearly visible printed dots and dissolve organically into the background paper. **NEVER** substitute repeating CSS `radial-gradient` dots for halftone.
 
 ---
 

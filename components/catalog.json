@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "updatedAt": "2026-12-25",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 124,
+  "totalEntries": 125,
   "components": [
     {
       "id": "cursor-magnetic",
@@ -1872,6 +1872,21 @@
       ],
       "accessibility": "aria-sort, semantic table/caption, role=menu Esc close, mobile card collapse, skeleton/empty states",
       "performance": "Zero runtime deps, CSS tabular-nums & row-only borders"
+    },
+    {
+      "id": "ht-halftone-image",
+      "name": "HalftoneImage",
+      "category": "halftone",
+      "codePath": "components/halftone/HalftoneImage.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "canvas role=img with aria-label, fallback <img> on error, lazy IntersectionObserver init",
+      "performance": "WebGL GLSL fragment shaders (zero idle rAF loop, DPR<=1.5, explicit GPU dispose) + Canvas 2D pixel fallback"
     }
   ]
 }

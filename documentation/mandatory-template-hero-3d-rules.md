@@ -38,19 +38,42 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 
 ---
 
-## 4. MANDATORY Hero Page Composition (5 Non-Negotiable Rules)
+## 4. Hero Composition Priority: Template-First (85–95%) → Editorial Halftone Photo-Into-Paper Fallback
 
-Every editorial, brand, product, portfolio, or boutique hero **MUST** implement all five rules:
+**Priority order:** (1) Reuse the matched Gokulraj template's complete hero (`85–95%` preserved composition, typography, motion, proportions) → (2) Awwwards/premium website hero reference → (3) Adapt an existing hero → (4) **Only when no suitable existing hero fits**, build a custom **Editorial Halftone Hero: Photo-Into-Paper Composition** with all five characteristics below (halftone is a fallback art direction, **not** mandatory on every website):
 
-| # | Mandatory Hero Rule | Implementation Standard |
+| # | Photo-Into-Paper Fallback Rule | Implementation Standard |
 |---|---|---|
-| **1** | **Make the photo MUCH bigger** | Hero visual dominates the viewport (`min-height: 90svh–100svh`, full-bleed or commanding 70–100% width canvas) — NEVER a tiny cramped side thumbnail. |
-| **2** | **Make the title BIGGER and heavy serif** | Monumental display headline (`clamp(4rem, 13vw, 13rem)`, heavy serif weight `700–900`, tight tracking `-0.03em` to `-0.04em`, tight leading `0.85–0.95`). |
-| **3** | **Reuse the colour from the photo** | Extract the hero's dominant warm/cool darks, midtones, paper highlights, and petal/product accent directly from the actual hero photograph — NO unrelated generic palette. |
-| **4** | **Tuck the title BEHIND the subject** | 3-layer overlap stack: **Layer 1** full-bleed background plate → **Layer 2** monumental heavy serif title (`z-index: 2`) → **Layer 3** foreground masked/cutout subject (`z-index: 3`, `pointer-events: none`) overlapping the letterforms cleanly. |
-| **5** | **Put a halftone texture of the photo** | Apply a crisp, subtle tonal halftone dot pattern derived from the photograph's luminance/color (CSS `radial-gradient` screen/multiply mask or canvas/SVG halftone pass at restrained opacity) for tactile print-editorial depth without obscuring copy legibility. |
+| **1** | **Oversized, corner/edge-anchored photo** | Hero visual dominates (`min-height: 90svh–100svh`), anchored toward a corner/edge — NEVER a small centered rectangular image card. |
+| **2** | **Huge heavy serif headline** | Monumental editorial display (`clamp(4rem, 13vw, 13rem)`, heavy serif `700–900`, tight tracking `-0.03em` to `-0.04em`, leading `0.85–0.95`). |
+| **3** | **Extract colors from the photo** | Derive background paper, ink, shadows, and accents directly from the actual hero photograph — NO arbitrary gradients. |
+| **4** | **Text-behind-subject with real masking** | 3-layer stack: dissolved halftone photo → monumental serif headline (`z-index: 3`) → real foreground subject cutout (`z-index: 4`, `pointer-events: none`) overlapping the letterforms. |
+| **5** | **Halftone photo-into-paper transition** | Transform actual photo pixels using **`components/halftone/`** (`style="gradient"` + `transitionDirection="corner-br" | "corner-bl" | "corner-tr" | "corner-tl"`, WebGL GLSL + Canvas 2D fallback) so core subject tones break into visible printed dots and dissolve organically into paper with zero rectangular edge. **NEVER** use CSS `radial-gradient` dots. |
 
-### Reference 3-Layer Hero + Halftone CSS Pattern
+### Reference 3-Layer Hero + Real Pixel-Level Halftone Pattern
+
+```tsx
+import { HalftoneImage } from "./components/halftone";
+
+/* Layer 1: Actual photo transformed by WebGL GLSL halftone (Canvas 2D fallback) */
+<HalftoneImage
+  src={heroPhoto}
+  alt={heroAlt}
+  style="fm"          // or "duotone" | "am" | "cmyk" | "monochrome" | "gradient" | "threshold"
+  frequency={76}
+  dotSize={1.2}
+  contrast={1.35}
+  grain={0.36}
+  bleed={0.24}
+  inkColor={sampledInk}
+  secondaryInk={sampledAccent}
+  paperColor={sampledPaper}
+/>
+
+/* Layer 2: Monumental heavy serif title (z-index: 3) TUCKED BEHIND subject cutout */
+/* Layer 3: Transparent PNG/WebP subject cutout (z-index: 4, pointer-events: none) */
+/* Never use CSS radial-gradient dotted wallpapers as a substitute for halftone. */
+```
 
 ```css
 .hero-stage {
@@ -62,39 +85,17 @@ Every editorial, brand, product, portfolio, or boutique hero **MUST** implement 
   background: var(--photo-bg); /* sampled from hero photo */
 }
 
-/* Layer 1: Full-bleed hero photograph */
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
-}
-
-/* Halftone texture pass derived from photo tone */
-.hero-halftone {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background-image: radial-gradient(circle, var(--photo-shadow) 1.05px, transparent 1.25px);
-  background-size: 6px 6px;
-  mix-blend-mode: multiply;
-  opacity: 0.22;
-}
-
 /* Layer 2: Monumental heavy serif title TUCKED BEHIND subject */
 .hero-title {
   position: relative;
   z-index: 3;
   margin: 0;
   font-family: "Playfair Display", "Fraunces", Georgia, serif;
-  font-weight: 800; /* heavy serif */
+  font-weight: 800;
   font-size: clamp(4.2rem, 14vw, 13.5rem);
   line-height: 0.86;
   letter-spacing: -0.04em;
-  color: var(--photo-ink); /* sampled from hero photo */
+  color: var(--photo-ink);
   text-align: center;
   user-select: none;
 }

@@ -164,18 +164,22 @@ if (mode === "module") {
   add("Scroll Reversal", "WARN", "No explicit scroll-linked reversal logic found", "Verify reversible forward/backward scroll behavior in a real browser.");
 }
 
-// 5. Image editing tool selection provenance
+// 5. Image editing tool selection provenance & authentic halftone check
 const pyImgScripts = pyFiles.filter((f) => /\b(PIL|cv2|rembg|skimage)\b/.test(readText(f)));
 const hasCssMasks = /clip-path|mask-image|mix-blend-mode/.test(allText);
 const hasShaders = /ShaderMaterial|glsl|gl_FragColor|WebGL/i.test(allText);
+const hasRealHalftone = /renderHalftone|HalftoneImage|fmStipple|amDot|getImageData/.test(allText);
+const fakeCssHalftone = /halftone[^{]*\{[^}]*radial-gradient/i.test(allText);
 const bareDataImg = (allText.match(/data:image\//g) || []).length;
 const placeholderUrls = (allText.match(/via\.placeholder\.com|picsum\.photos|source\.unsplash\.com/gi) || []).length;
 if (placeholderUrls > 0) {
   add("Image Tool & Assets", "FAIL", `${placeholderUrls} placeholder/unreliable image URL(s) detected`, "Use real user assets or 5-tier Image Fallback Engine.");
+} else if (fakeCssHalftone) {
+  add("Image Tool & Assets", "FAIL", "Fake CSS radial-gradient halftone pattern detected", "Replace CSS dots with components/halftone/ (WebGL GLSL + Canvas 2D pixel processing).");
 } else if (pyImgScripts.length > 0) {
   add("Image Tool & Assets", "WARN", `${pyImgScripts.length} Python image-processing script(s) found (${pyImgScripts.map((f) => path.basename(f)).join(", ")})`, "Confirm AI image editing (e.g., Nano Banana) was checked first and Python is justified for batch/deterministic work.");
 } else {
-  add("Image Tool & Assets", "PASS", `0 Python image scripts, cssMasks=${hasCssMasks}, shaders=${hasShaders}, embeddedImages=${bareDataImg}`);
+  add("Image Tool & Assets", "PASS", `0 Python image scripts, fakeCssHalftone=false, realHalftone=${hasRealHalftone}, cssMasks=${hasCssMasks}, shaders=${hasShaders}, embeddedImages=${bareDataImg}`);
 }
 
 // 6. Mobile & touch behavior

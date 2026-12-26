@@ -1,10 +1,11 @@
 # Interactive UI Component Arsenal
 
-Searchable source of truth: [`../components/catalog.json`](../components/catalog.json) (`124` entries).
+Searchable source of truth: [`../components/catalog.json`](../components/catalog.json) (`125` entries).
 Interactive browser gallery: [`../previews/index.html`](../previews/index.html).
 
 ## Collections
 
+- **Global Halftone Rendering System** ([`../components/halftone/`](../components/halftone/README.md)) — Authentic WebGL GLSL fragment shaders + Canvas 2D pixel fallback supporting `am`, `fm`, `cmyk`, `duotone`, `monochrome`, `gradient`, and `threshold` (ink grain, bleed, plate registration, transparent PNGs). Live preview: [`../previews/halftone.html`](../previews/halftone.html).
 - **Custom Cursor System** ([`../components/cursors/GokulrajCursor.tsx`](../components/cursors/GokulrajCursor.tsx)) — All 14 modes on ONE pointer listener & ONE `requestAnimationFrame` loop. Auto-disabled on touch devices and `prefers-reduced-motion`; preserves native cursor over form inputs.
 - **Premium Button Collection** ([`../components/buttons/GokulrajButtons.tsx`](../components/buttons/GokulrajButtons.tsx) + `buttons.css`) — All 18 variants (`magnetic`, `liquid`, `gooey`, `animated-border`, `gradient-border`, `text-swap`, `arrow-reveal`, `icon-transition`, `particle-burst`, `circular`, `morphing`, `split`, `toggle`, `loading`, `tactile-3d`, `elastic`, `cursor-follow`, `svg-animated`) with hover, active, `:focus-visible`, disabled, and loading states.
 - **Interactive Card Collection** ([`../components/cards/GokulrajCards.tsx`](../components/cards/GokulrajCards.tsx) + `cards.css`) — All 18 glass-free editorial card types including tilt, perspective, image-reveal, spotlight, magnetic, flip, expandable, stacking, scroll-driven, parallax, product showcase, portfolio, pricing, timeline, profile, hover video, and before/after reveal.
