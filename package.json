@@ -11,6 +11,7 @@
     "search:vault": "node scripts/search-registry.mjs --vault",
     "fetch:resource": "node scripts/fetch-resource.mjs",
     "validate": "node scripts/validate-library.mjs",
+    "audit": "node scripts/audit-implementation.mjs",
     "build:registry": "node scripts/scan-collection.mjs && node scripts/validate-library.mjs",
     "vault:build": "node scripts/build-catalog/index.mjs --run-all",
     "vault:thumbnails": "node scripts/generate-thumbnails/index.mjs",

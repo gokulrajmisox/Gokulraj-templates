@@ -142,7 +142,11 @@ See full implementation specs: [`documentation/mandatory-template-hero-3d-rules.
    node scripts/search-registry.mjs --stack r3f,gsap --license permissive
    node scripts/search-registry.mjs --info <template-id>
    ```
-4. Compare alternatives from the **10 verified component discovery sources** in [`sources/README.md`](sources/README.md):
+4. **Retrieve actual source files** (do not stop at reading component names — inspect dependencies, variants, and usage before integrating and customizing to match the project's art direction):
+   ```bash
+   node scripts/fetch-resource.mjs --component <catalog-id> --dest ./src/components
+   ```
+5. Compare alternatives from the **10 verified component discovery sources** in [`sources/README.md`](sources/README.md):
    - React Bits (`reactbits.dev` — **MIT + Commons Clause v1.0**; local snapshot in `06-saas-modern/react-bits-animated/`)
    - Craftwork (`craftwork.design` — verify per item)
    - unstill (`unstill.dev` — verify per item)
@@ -153,8 +157,14 @@ See full implementation specs: [`documentation/mandatory-template-hero-3d-rules.
    - Intent UI (`intentui.com` — MIT; verify latest)
    - Kibo UI (`kibo-ui.com` — MIT; verify latest)
    - Animate UI (`animate-ui.com` — **MIT + Commons Clause**; local snapshot in `06-saas-modern/animate-ui-motion/`)
-5. Choose the **smallest useful dependency set**. Customize typography, colors, textures, spacing, and motion to match the real business.
-6. Test desktop, mobile, keyboard navigation, and `prefers-reduced-motion`.
+6. **Plan transitions & image tools BEFORE coding:**
+   - Write the section-by-section transition plan (`Entrance`, `Exit/Handoff`, `Scroll Reversal`, `Mobile`, `Reduced-Motion Fallback`) per [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md).
+   - Check actual available image-editing tools first; prefer AI editing (e.g., Nano Banana / equivalent) for cleanup/cutouts, CSS for masks/blending, shaders for dynamic effects, and Python only for batch/deterministic automation.
+7. Choose the **smallest useful dependency set** (one engine per job). Customize typography, colors, textures, spacing, and motion to match the real business.
+8. **Run executable verification + live browser test** (desktop, `375px` mobile, forward + reverse scroll, keyboard navigation, and `prefers-reduced-motion`):
+   ```bash
+   npm run audit -- <path-to-site-or-html>
+   ```
 
 ---
 
@@ -214,4 +224,4 @@ Read [`references/anti-ai-slop.md`](references/anti-ai-slop.md) and govern every
 - Production 3D GLB Asset Library (`406` visually verified models): [`documentation/production-3d-glb-library.md`](documentation/production-3d-glb-library.md) & [`previews/3d-library.html`](previews/3d-library.html)
 - Third-Party Notices & Origin Matrix: [`attribution/THIRD_PARTY_NOTICES.md`](attribution/THIRD_PARTY_NOTICES.md)
 - Worked Redesign Example: [`examples/redesign-with-content-preservation.md`](examples/redesign-with-content-preservation.md)
-- Sub-skills: [`skills/token-efficient-discovery/SKILL.md`](skills/token-efficient-discovery/SKILL.md), [`skills/frontend-design-intelligence/SKILL.md`](skills/frontend-design-intelligence/SKILL.md), [`skills/threejs-asset-reuse/SKILL.md`](skills/threejs-asset-reuse/SKILL.md), [`skills/motion-choreography/SKILL.md`](skills/motion-choreography/SKILL.md)
+- Sub-skills: [`skills/design-intelligence/SKILL.md`](skills/design-intelligence/SKILL.md), [`skills/seo-longtail/SKILL.md`](skills/seo-longtail/SKILL.md), [`skills/token-efficient-discovery/SKILL.md`](skills/token-efficient-discovery/SKILL.md), [`skills/frontend-design-intelligence/SKILL.md`](skills/frontend-design-intelligence/SKILL.md), [`skills/threejs-asset-reuse/SKILL.md`](skills/threejs-asset-reuse/SKILL.md), [`skills/motion-choreography/SKILL.md`](skills/motion-choreography/SKILL.md)
