@@ -20,6 +20,7 @@ export interface SmartImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageE
   fallbackSrc?: string | null;
   placeholderLabel?: string;
   aspectRatio?: string;
+  priority?: boolean;
   metadata?: Pick<ImageMetadata, "attributionText" | "sourcePage" | "attributionRequired">;
   showAttribution?: boolean;
 }
@@ -29,6 +30,7 @@ export function SmartImage({
   fallbackSrc,
   placeholderLabel = "Image unavailable",
   aspectRatio = "16 / 10",
+  priority = false,
   alt = "",
   metadata,
   showAttribution = false,
@@ -58,8 +60,9 @@ export function SmartImage({
         {...rest}
         src={resolvedSrc}
         alt={alt}
-        loading={rest.loading || "lazy"}
-        decoding={rest.decoding || "async"}
+        loading={rest.loading || (priority ? "eager" : "lazy")}
+        decoding={rest.decoding || (priority ? "sync" : "async")}
+        fetchPriority={rest.fetchPriority || (priority ? "high" : undefined)}
         onError={handleError}
         style={{
           width: "100%",
