@@ -723,3 +723,12 @@ Background?
 ```
 
 ---
+
+## NAMED DESIGN & MOTION SYSTEM (FCD Section 36)
+
+Never prompt only "make it modern/premium/Awwwards-level." Name the exact system and pull real components from `components/catalog.json` (`137` entries):
+
+- **10 Named Micro-Interactions (`components/microinteractions/` — [`previews/microinteractions.html`](previews/microinteractions.html)):** `ToggleSquash`, `HoldToDelete`, `GlidingTabs`, `MenuFromButton`, `SkeletonHandoff`, `ButtonToProgress`, `SearchUnroll`, `DragTiltCard`, `ElasticPull`, `LiquidHeart`.
+- **Unslop Hero Template (`templates/landing-pages/unslop-hero/` — [`previews/unslop-hero.html`](previews/unslop-hero.html)):** All 11 Hero Unslop Sequence steps (no decorative eyebrow, 4-size type scale, full-bleed media switch, spread layout, simple header, optional short preloader, eased reveal from `scale(0.95)`, separate `375px` mobile recomposition).
+- **App Hierarchy Dashboard (`templates/dashboards/app-hierarchy-dashboard/` — [`previews/app-hierarchy-dashboard.html`](previews/app-hierarchy-dashboard.html)):** Dominant metric/action, 8-pt grid, 4-size type scale, layered glass strictly over hero media, ambient directional depth, odometer numbers, origin-aware menu, skeleton handoff, and `70ms` staggered cards.
+

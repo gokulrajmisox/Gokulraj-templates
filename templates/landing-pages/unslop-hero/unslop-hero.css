@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Unslop Hero Template — 11-Step Editorial Hero System
+   Governing spec: frontend-craft-director Section 36
+   Max 4 font sizes · 8-pt spacing grid · Separate mobile recomposition
+   ========================================================================== */
+
+:root {
+  --uh-bg: #171411;
+  --uh-ink: #f7f3ec;
+  --uh-muted: rgba(247, 243, 236, 0.78);
+  --uh-line: rgba(247, 243, 236, 0.22);
+  --uh-accent: #e0b384;
+  --uh-glass: rgba(23, 20, 17, 0.44);
+
+  /* Controlled 4-size type scale */
+  --uh-size-display: clamp(2.75rem, 6.4vw, 5.5rem);
+  --uh-size-body: 1.0625rem;
+  --uh-size-ui: 0.9375rem;
+  --uh-size-meta: 0.8125rem;
+
+  --uh-font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --uh-font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* 8-pt spacing scale */
+  --uh-s1: 8px;
+  --uh-s2: 16px;
+  --uh-s3: 24px;
+  --uh-s4: 32px;
+  --uh-s6: 48px;
+
+  --uh-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --uh-ease-move: cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.uh-root {
+  position: relative;
+  min-height: 96svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--uh-bg);
+  color: var(--uh-ink);
+  font-family: var(--uh-font-ui);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Optional short preloader (<=650ms, skipped under reduced motion) */
+.uh-preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: var(--uh-bg);
+  color: var(--uh-ink);
+  font-family: var(--uh-font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.02em;
+  opacity: 1;
+  transition: opacity 280ms var(--uh-ease-enter);
+}
+
+.uh-preloader[data-done="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Full-bleed media with in-place crossfade switch */
+.uh-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.uh-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 42%;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 520ms var(--uh-ease-enter),
+    transform 700ms var(--uh-ease-enter);
+}
+
+.uh-media img[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Coherent directional lighting scrim: keeps typography crisp without hiding the photograph */
+.uh-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(20, 17, 14, 0.48) 0%, rgba(20, 17, 14, 0.1) 34%, rgba(20, 17, 14, 0.72) 100%),
+    radial-gradient(circle at 18% 84%, rgba(20, 17, 14, 0.56), transparent 52%);
+  pointer-events: none;
+}
+
+/* Simple header: logo, essential links, one clear action */
+.uh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uh-s3);
+  padding: var(--uh-s3) var(--uh-s6);
+}
+
+.uh-logo {
+  font-family: var(--uh-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--uh-ink);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.uh-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--uh-s4);
+}
+
+.uh-nav a {
+  color: var(--uh-muted);
+  text-decoration: none;
+  font-size: var(--uh-size-ui);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 180ms var(--uh-ease-enter);
+}
+
+.uh-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--uh-s3);
+  border-radius: 9999px;
+  border: 1px solid var(--uh-line);
+  background: var(--uh-glass);
+  backdrop-filter: blur(12px);
+  color: var(--uh-ink);
+  font: inherit;
+  font-size: var(--uh-size-ui);
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--uh-ease-enter),
+    background-color 180ms var(--uh-ease-enter);
+}
+
+.uh-header-cta:active,
+.uh-cta:active,
+.uh-switch-btn:active {
+  transform: scale(0.97);
+}
+
+.uh-logo:focus-visible,
+.uh-nav a:focus-visible,
+.uh-header-cta:focus-visible,
+.uh-cta:focus-visible,
+.uh-switch-btn:focus-visible {
+  outline: 2px solid var(--uh-accent);
+  outline-offset: 3px;
+}
+
+/* Spread editorial canvas — title bottom-left, copy + CTA bottom-right */
+.uh-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: var(--uh-s6);
+  padding: var(--uh-s6);
+}
+
+.uh-title {
+  margin: 0;
+  font-family: var(--uh-font-display);
+  font-size: var(--uh-size-display);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+  text-wrap: balance;
+}
+
+.uh-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--uh-s3);
+  justify-self: end;
+  max-width: 34ch;
+}
+
+.uh-copy {
+  margin: 0;
+  font-size: var(--uh-size-body);
+  line-height: 1.55;
+  color: var(--uh-muted);
+}
+
+.uh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uh-s2);
+  width: 100%;
+}
+
+.uh-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uh-s1);
+  min-height: 48px;
+  padding: 0 var(--uh-s4);
+  border-radius: 9999px;
+  border: 0;
+  background: var(--uh-ink);
+  color: var(--uh-bg);
+  font: inherit;
+  font-size: var(--uh-size-ui);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--uh-ease-enter), background-color 180ms var(--uh-ease-enter);
+}
+
+/* Optional scene switch (layered glass strictly over photography) */
+.uh-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  border: 1px solid var(--uh-line);
+  background: var(--uh-glass);
+  backdrop-filter: blur(12px);
+}
+
+.uh-switch-btn {
+  min-height: 36px;
+  padding: 0 var(--uh-s2);
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--uh-muted);
+  font: inherit;
+  font-size: var(--uh-size-meta);
+  font-weight: 550;
+  cursor: pointer;
+  position: relative;
+  transition:
+    color 160ms var(--uh-ease-enter),
+    background-color 180ms var(--uh-ease-move),
+    transform 160ms var(--uh-ease-enter);
+}
+
+.uh-switch-btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.uh-switch-btn[aria-pressed="true"] {
+  background: var(--uh-ink);
+  color: var(--uh-bg);
+}
+
+/* Refined entrance from scale(0.95) + opacity: 0 with 0.07s stagger */
+.uh-reveal {
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  transition:
+    opacity 420ms var(--uh-ease-enter),
+    transform 460ms var(--uh-ease-enter);
+}
+
+.uh-root[data-ready="true"] .uh-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.uh-root[data-ready="true"] .uh-reveal[data-step="1"] { transition-delay: 0ms; }
+.uh-root[data-ready="true"] .uh-reveal[data-step="2"] { transition-delay: 70ms; }
+.uh-root[data-ready="true"] .uh-reveal[data-step="3"] { transition-delay: 140ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  .uh-nav a:hover { color: var(--uh-ink); }
+  .uh-header-cta:hover { background: rgba(247, 243, 236, 0.16); }
+  .uh-cta:hover .uh-cta-arrow { transform: translateX(3px); }
+}
+
+.uh-cta-arrow {
+  display: inline-block;
+  transition: transform 180ms var(--uh-ease-enter);
+}
+
+/* Separate mobile recomposition (375px safe, zero horizontal overflow) */
+@media (max-width: 768px) {
+  .uh-root { min-height: 100svh; }
+  .uh-header { padding: var(--uh-s2) var(--uh-s3); }
+  .uh-nav { display: none; }
+  .uh-media img { object-position: 50% 34%; }
+  .uh-canvas {
+    grid-template-columns: 1fr;
+    align-content: end;
+    gap: var(--uh-s3);
+    padding: var(--uh-s3) var(--uh-s3) var(--uh-s4);
+  }
+  .uh-aside {
+    justify-self: start;
+    max-width: 100%;
+  }
+  .uh-title { max-width: 10ch; }
+  .uh-cta { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uh-preloader { display: none; }
+  .uh-media img,
+  .uh-reveal,
+  .uh-cta,
+  .uh-cta-arrow,
+  .uh-header-cta,
+  .uh-switch-btn {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    transform: none !important;
+  }
+  .uh-reveal { opacity: 1 !important; }
+}
