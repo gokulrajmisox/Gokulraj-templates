@@ -1,25 +1,39 @@
 /**
  * Gokulraj Templates — Intelligent Website Image Fallback Engine
  *
- * Strict 5-tier image sourcing priority:
+ * Strict HDR Web Images by Default priority (FCD Section 37):
  *   1. Existing image from the user's website
  *   2. Existing image from the user's repository / assets folder
  *   3. Relevant image from user-supplied resources
- *   4. Context-aware search via official approved APIs:
+ *   4. Context-aware license-safe HDR web photography via official APIs/press sources:
  *        - Unsplash API (hotlink + photographer attribution + download tracking)
  *        - Pexels API
  *        - Pixabay API
  *        - Wikimedia Commons API (no key required)
  *        - Openverse API (no key required)
- *   5. Neutral inline SVG placeholder ONLY when no suitable licensed image is available
+ *   5. Photorealistic generated image ONLY when no suitable HDR web photo exists
+ *      for a very specific subject (matching template crop and art direction)
+ *   6. Neutral inline SVG placeholder strictly as a runtime load-error safety net
  *
- * Never scrapes websites, never bypasses access controls, never invents fake URLs,
- * and never claims external images are owned by Gokulraj Templates.
+ * Hero target: minimum 2400px on the long edge where available.
+ * Never hotlinks random Google Images results, never scrapes websites, never bypasses
+ * access controls, never invents fake URLs, and never claims external images are owned
+ * by Gokulraj Templates.
  *
  * Origin: Original MIT implementation
  */
 
-export type ImageProvider = "user" | "unsplash" | "pexels" | "pixabay" | "wikimedia" | "openverse" | "placeholder";
+export const HERO_MIN_LONG_EDGE_PX = 2400;
+
+export type ImageProvider =
+  | "user"
+  | "unsplash"
+  | "pexels"
+  | "pixabay"
+  | "wikimedia"
+  | "openverse"
+  | "generated"
+  | "placeholder";
 
 export interface ImageMetadata {
   url: string;
@@ -44,31 +58,52 @@ export interface SlotMappingInput {
   repoAssetPath?: string | null;
   suppliedResourceUrl?: string | null;
   aspectRatio?: "16/9" | "4/3" | "1/1" | "3/4";
+  isHero?: boolean;
 }
 
 export interface SlotMappingResult {
   section: string;
-  priorityTier: 1 | 2 | 3 | 4 | 5;
+  priorityTier: 1 | 2 | 3 | 4 | 5 | 6;
   status: "preserved-user" | "preserved-repo" | "preserved-supplied" | "needs-fallback-search" | "placeholder";
   resolvedUrl: string | null;
   recommendedQuery: string;
+  minLongEdgePx?: number;
 }
 
 const GENERIC_BANNED_TERMS = /\b(beautiful background|modern website image|nice photo|cool image|aesthetic wallpaper|stock photo)\b/gi;
 
 /**
- * Generates a specific, subject-led query instead of generic filler words.
+ * Checks whether reported dimensions satisfy the HDR hero long-edge target (2400px).
+ */
+export function meetsHeroResolution(width?: number, height?: number): boolean {
+  if (!width || !height) return false;
+  return Math.max(width, height) >= HERO_MIN_LONG_EDGE_PX;
+}
+
+/**
+ * Generates a specific, subject-led query targeting HDR real photography
+ * instead of generic filler words.
  */
 export function buildContextQuery(section: string, subject: string, industry?: string): string {
   const cleanedSubject = `${industry || ""} ${subject}`.replace(GENERIC_BANNED_TERMS, "").replace(/\s+/g, " ").trim();
   const s = section.toLowerCase();
 
-  if (s.includes("hero")) return `${cleanedSubject} editorial wide shot natural light`.trim();
-  if (s.includes("team") || s.includes("about")) return `${cleanedSubject} candid studio workspace portrait`.trim();
-  if (s.includes("product")) return `${cleanedSubject} studio product photography clean background`.trim();
-  if (s.includes("portfolio") || s.includes("project")) return `${cleanedSubject} showcase detail photography`.trim();
-  if (s.includes("service")) return `${cleanedSubject} hands working craft environment`.trim();
-  return cleanedSubject || "minimal editorial studio object";
+  if (s.includes("hero")) {
+    return `${cleanedSubject} high dynamic range editorial wide shot natural light negative space`.trim();
+  }
+  if (s.includes("team") || s.includes("about")) {
+    return `${cleanedSubject} candid studio workspace portrait natural light`.trim();
+  }
+  if (s.includes("product")) {
+    return `${cleanedSubject} studio product photography crisp lighting clean depth`.trim();
+  }
+  if (s.includes("portfolio") || s.includes("project")) {
+    return `${cleanedSubject} editorial detail photography cinematic light`.trim();
+  }
+  if (s.includes("service")) {
+    return `${cleanedSubject} hands working craft environment natural light`.trim();
+  }
+  return cleanedSubject || "editorial real photography natural light";
 }
 
 /**
@@ -104,12 +139,14 @@ export function mapTemplateImageSlots(slots: SlotMappingInput[], industry?: stri
         recommendedQuery,
       };
     }
+    const isHero = slot.isHero ?? slot.section.toLowerCase().includes("hero");
     return {
       section: slot.section,
       priorityTier: 4,
       status: "needs-fallback-search",
       resolvedUrl: null,
       recommendedQuery,
+      ...(isHero ? { minLongEdgePx: HERO_MIN_LONG_EDGE_PX } : {}),
     };
   });
 }
@@ -199,7 +236,13 @@ export async function searchWikimediaCommons(query: string, section: string, lim
  * Official Unsplash API adapter (preserves required hotlinking, attribution, and download tracking).
  * Requires UNSPLASH_ACCESS_KEY supplied at runtime — never hardcode keys.
  */
-export async function searchUnsplash(query: string, section: string, accessKey: string, limit = 5): Promise<ImageMetadata[]> {
+export async function searchUnsplash(
+  query: string,
+  section: string,
+  accessKey: string,
+  limit = 5,
+  preferHeroRes = false
+): Promise<ImageMetadata[]> {
   if (!accessKey) throw new Error("UNSPLASH_ACCESS_KEY required for Unsplash API");
   const res = await fetch(
     `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=${limit}&content_filter=high`,
@@ -208,7 +251,9 @@ export async function searchUnsplash(query: string, section: string, accessKey: 
   if (!res.ok) throw new Error(`Unsplash API HTTP ${res.status}`);
   const data = await res.json();
   return (data.results || []).map((item: any) => ({
-    url: item.urls?.regular || item.urls?.full,
+    url: preferHeroRes && item.urls?.raw
+      ? `${item.urls.raw}&w=${HERO_MIN_LONG_EDGE_PX}&auto=format&fit=max&q=85`
+      : item.urls?.regular || item.urls?.full,
     sourcePage: item.links?.html,
     creator: item.user?.name || "Unsplash Photographer",
     license: "Unsplash License",
@@ -227,7 +272,13 @@ export async function searchUnsplash(query: string, section: string, accessKey: 
 /**
  * Official Pexels API adapter. Requires PEXELS_API_KEY at runtime.
  */
-export async function searchPexels(query: string, section: string, apiKey: string, limit = 5): Promise<ImageMetadata[]> {
+export async function searchPexels(
+  query: string,
+  section: string,
+  apiKey: string,
+  limit = 5,
+  preferHeroRes = false
+): Promise<ImageMetadata[]> {
   if (!apiKey) throw new Error("PEXELS_API_KEY required for Pexels API");
   const res = await fetch(
     `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=${limit}`,
@@ -236,7 +287,9 @@ export async function searchPexels(query: string, section: string, apiKey: strin
   if (!res.ok) throw new Error(`Pexels API HTTP ${res.status}`);
   const data = await res.json();
   return (data.photos || []).map((item: any) => ({
-    url: item.src?.large2x || item.src?.large,
+    url: preferHeroRes
+      ? item.src?.original || item.src?.large2x || item.src?.large
+      : item.src?.large2x || item.src?.large,
     sourcePage: item.url,
     creator: item.photographer || "Pexels Photographer",
     license: "Pexels License",

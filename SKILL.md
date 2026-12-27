@@ -186,17 +186,21 @@ node scripts/search-registry.mjs --vault --animated --limit 10
 
 ---
 
-## 5-Tier Intelligent Image Fallback Engine
+## Image Source Rule — HDR Web Images by Default (FCD Section 37)
 
-Priority order enforced by [`components/image-fallback/engine.ts`](components/image-fallback/engine.ts) and [`components/smart-image/SmartImage.tsx`](components/smart-image/SmartImage.tsx):
+Priority order enforced by [`components/image-fallback/engine.ts`](components/image-fallback/engine.ts), [`components/smart-image/SmartImage.tsx`](components/smart-image/SmartImage.tsx), and [`documentation/image-fallback-system.md`](documentation/image-fallback-system.md):
+
+- **User images given** → use user images first; never replace them with stock/web images.
+- **User images NOT given** → automatically source license-safe **HDR-style real web photography** and finish without asking (no empty placeholders, grey boxes, broken slots, or generic AI filler).
 
 1. Existing image from the user's website.
 2. Existing image from the user's repository / assets folder.
 3. Relevant image from user-supplied resources.
-4. Context-aware search via official APIs (Openverse, Wikimedia Commons, Unsplash with required attribution + download tracking, Pexels, Pixabay). Never scrape or bypass limits.
-5. Neutral SVG placeholder (`assets/images/placeholders/neutral-slot.svg`) only if no licensed image is available.
+4. License-safe HDR web photography via official APIs/press sources (Openverse, Wikimedia Commons, Unsplash with attribution + download tracking, Pexels, Pixabay). **Never hotlink random Google Images results.** Hero minimum: **`2400px` on the long edge** where available; match template role, crop, `aspect-ratio`, focal point, and negative space for headline overlays; reuse image colors for accents/overlays.
+5. Photorealistic generated image only when no suitable HDR web photo exists for a very specific subject.
+6. Neutral SVG placeholder (`assets/images/placeholders/neutral-slot.svg`) strictly as a runtime load-error fallback.
 
-Verify image source availability: `node scripts/verify-image-sources/index.mjs`.
+Optimize delivery (responsive sizes, WebP/AVIF, lazy below the fold, `priority` on hero media, explicit `width`/`height` or `aspect-ratio`, meaningful `alt`), log credit/attribution, and **verify every image URL loads** before finishing: `node scripts/verify-image-sources/index.mjs`.
 
 ---
 
