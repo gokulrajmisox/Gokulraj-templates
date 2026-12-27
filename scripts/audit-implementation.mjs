@@ -225,6 +225,18 @@ if (leakageHits.length > 0 || dupDeps.length > 0) {
   add("Leakage & Dependencies", "PASS", `0 visible leakage terms, 0 duplicate engines (${pkgFiles.length} package.json checked)`);
 }
 
+// 9. Named Design & Motion Rules (FCD Section 36 — non-breaking quality check)
+const hasHoverGuard = /@media\s*\(\s*hover\s*:\s*hover\s*\)\s*and\s*\(\s*pointer\s*:\s*fine\s*\)/.test(allText);
+const hasPressScale = /scale\(\s*0\.97\s*\)/.test(allText);
+const hasOriginOrSoftEnter = /transformOrigin|transform-origin|scale\(\s*0\.95\s*\)/.test(allText);
+const nmSignals = [hasHoverGuard, hasPressScale, hasOriginOrSoftEnter].filter(Boolean).length;
+add(
+  "Named Motion Rules (Sec 36)",
+  nmSignals >= 2 ? "PASS" : "WARN",
+  `hoverFineGuard=${hasHoverGuard}, activeScale097=${hasPressScale}, originOrScale095=${hasOriginOrSoftEnter}`,
+  nmSignals >= 2 ? "" : "Consider adopting Section 36 tokens: @media (hover: hover) and (pointer: fine), :active scale(0.97), scale(0.95) entrances, and trigger-anchored transform-origin."
+);
+
 const summary = {
   target: targetPath,
   filesScanned: files.length,

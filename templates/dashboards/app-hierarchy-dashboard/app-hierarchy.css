@@ -1,0 +1,328 @@
+/* ==========================================================================
+   App Hierarchy Dashboard Template
+   Governing spec: frontend-craft-director Section 36
+   8-pt grid · 4-size type scale · Full-bleed hero band + layered glass over media
+   Ambient top-left light source · Odometer numbers · 70ms staggered card entrances
+   ========================================================================== */
+
+:root {
+  --ah-bg: #f1efe9;
+  --ah-surface: #ffffff;
+  --ah-ink: #161412;
+  --ah-muted: #5a554c;
+  --ah-line: rgba(22, 20, 18, 0.11);
+  --ah-accent: #1d4ed8;
+  --ah-glass: rgba(22, 19, 16, 0.46);
+  --ah-glass-line: rgba(255, 250, 242, 0.22);
+
+  /* Controlled 4-size type scale */
+  --ah-size-display: clamp(2.5rem, 5vw, 3.75rem);
+  --ah-size-h2: 1.25rem;
+  --ah-size-body: 0.9375rem;
+  --ah-size-meta: 0.8125rem;
+
+  /* 8-pt spacing scale */
+  --ah-s1: 8px;
+  --ah-s2: 16px;
+  --ah-s3: 24px;
+  --ah-s4: 32px;
+  --ah-s6: 48px;
+
+  --ah-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ah-ease-move: cubic-bezier(0.45, 0, 0.2, 1);
+  /* Coherent directional light source: top-left warm key -> bottom-right soft shadow */
+  --ah-shadow-card:
+    0 1px 2px rgba(22, 20, 18, 0.05),
+    4px 10px 24px rgba(22, 20, 18, 0.06);
+}
+
+.ah-shell {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 248, 236, 0.9), transparent 44%),
+    var(--ah-bg);
+  color: var(--ah-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.ah-container {
+  max-width: 1184px;
+  margin: 0 auto;
+  padding: var(--ah-s3) var(--ah-s3) var(--ah-s6);
+  display: grid;
+  gap: var(--ah-s3);
+}
+
+/* Simple header */
+.ah-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ah-s2);
+  padding: var(--ah-s1) 0;
+}
+
+.ah-brand {
+  font-size: var(--ah-size-h2);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ah-ink);
+  text-decoration: none;
+}
+
+.ah-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ah-s2);
+}
+
+/* Full-bleed hero metric band with layered glass detail panels over media */
+.ah-hero-band {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: var(--ah-s4);
+  color: #f8f4ed;
+  background: #1c1814;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: var(--ah-s3);
+  align-items: end;
+  box-shadow: 0 2px 8px rgba(22, 20, 18, 0.12), 8px 20px 44px rgba(22, 20, 18, 0.16);
+}
+
+.ah-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  z-index: -2;
+}
+
+.ah-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(125deg, rgba(20, 17, 14, 0.84) 0%, rgba(20, 17, 14, 0.56) 54%, rgba(20, 17, 14, 0.72) 100%);
+}
+
+.ah-dominant {
+  display: grid;
+  gap: var(--ah-s2);
+}
+
+.ah-metric-label {
+  font-size: var(--ah-size-meta);
+  color: rgba(248, 244, 237, 0.78);
+  margin: 0;
+}
+
+/* Odometer rolling digit wheel */
+.ah-odometer {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: var(--ah-size-display);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ah-digit-window {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.ah-digit-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 420ms var(--ah-ease-move);
+}
+
+.ah-digit-strip span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.ah-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ah-s2);
+  margin-top: var(--ah-s1);
+}
+
+.ah-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ah-s1);
+  min-height: 44px;
+  padding: 0 var(--ah-s3);
+  border: 0;
+  border-radius: 9999px;
+  background: #f8f4ed;
+  color: #161412;
+  font: inherit;
+  font-size: var(--ah-size-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--ah-ease-enter), background-color 160ms var(--ah-ease-enter);
+}
+
+.ah-primary-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ah-primary-btn:focus-visible,
+.ah-brand:focus-visible,
+.ah-period-btn:focus-visible {
+  outline: 2px solid #f0c08b;
+  outline-offset: 2px;
+}
+
+/* Layered glass panel — ONLY over photography where it improves readability */
+.ah-glass-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ah-s2);
+}
+
+.ah-glass-panel {
+  border-radius: 16px;
+  border: 1px solid var(--ah-glass-line);
+  background: var(--ah-glass);
+  backdrop-filter: blur(14px);
+  padding: var(--ah-s2);
+  display: grid;
+  gap: 4px;
+}
+
+.ah-glass-panel strong {
+  font-size: var(--ah-size-h2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ah-glass-panel span {
+  font-size: var(--ah-size-meta);
+  color: rgba(248, 244, 237, 0.78);
+}
+
+/* Staggered card grid (step-down contrast from hero band) */
+.ah-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ah-s2);
+}
+
+.ah-grid[hidden] {
+  display: none !important;
+}
+
+.ah-card {
+  background: var(--ah-surface);
+  border: 1px solid var(--ah-line);
+  border-radius: 16px;
+  padding: var(--ah-s3);
+  display: grid;
+  align-content: start;
+  gap: var(--ah-s2);
+  box-shadow: var(--ah-shadow-card);
+  opacity: 0;
+  transform: scale(0.95) translateY(8px);
+  animation: ah-card-in 360ms var(--ah-ease-enter) forwards;
+}
+
+.ah-card[data-i="1"] { animation-delay: 0ms; }
+.ah-card[data-i="2"] { animation-delay: 70ms; }
+.ah-card[data-i="3"] { animation-delay: 140ms; }
+
+@keyframes ah-card-in {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ah-card h2 {
+  margin: 0;
+  font-size: var(--ah-size-h2);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.ah-card p {
+  margin: 0;
+  font-size: var(--ah-size-body);
+  color: var(--ah-muted);
+}
+
+.ah-list {
+  display: grid;
+  gap: var(--ah-s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ah-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ah-s2);
+  padding: var(--ah-s1) 0;
+  border-bottom: 1px solid rgba(22, 20, 18, 0.08);
+  font-size: var(--ah-size-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.ah-list li:last-child { border-bottom: 0; }
+
+.ah-period-btn {
+  min-height: 44px;
+  padding: 0 var(--ah-s2);
+  border-radius: 9999px;
+  border: 1px solid var(--ah-glass-line);
+  background: var(--ah-glass);
+  backdrop-filter: blur(12px);
+  color: #f8f4ed;
+  font: inherit;
+  font-size: var(--ah-size-meta);
+  cursor: pointer;
+}
+
+.ah-period-btn[aria-pressed="true"] {
+  background: #f8f4ed;
+  color: #161412;
+  border-color: #f8f4ed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ah-primary-btn:hover:not(:disabled) { background: #ede6da; }
+}
+
+@media (max-width: 900px) {
+  .ah-hero-band { grid-template-columns: 1fr; padding: var(--ah-s3); }
+  .ah-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .ah-container { padding: var(--ah-s2) var(--ah-s2) var(--ah-s4); }
+  .ah-glass-stack { grid-template-columns: 1fr 1fr; }
+  .ah-primary-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-card { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .ah-digit-strip { transition: none !important; }
+  .ah-primary-btn,
+  .ah-period-btn { transition: none !important; transform: none !important; }
+}

@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-27",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 125,
+  "totalEntries": 137,
   "components": [
     {
       "id": "cursor-magnetic",
@@ -1887,6 +1887,186 @@
       ],
       "accessibility": "canvas role=img with aria-label, fallback <img> on error, lazy IntersectionObserver init",
       "performance": "WebGL GLSL fragment shaders (zero idle rAF loop, DPR<=1.5, explicit GPU dispose) + Canvas 2D pixel fallback"
+    },
+    {
+      "id": "mi-toggle-squash",
+      "name": "ToggleSquash",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/ToggleSquash.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=switch, aria-checked, >=44px expanded hit area, reduced-motion instant slide",
+      "performance": "Zero extra deps, GPU transform knob squash <260ms"
+    },
+    {
+      "id": "mi-hold-to-delete",
+      "name": "HoldToDelete",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/HoldToDelete.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Pointer + Space/Enter hold, Esc cancel, aria-live progress announcements",
+      "performance": "Zero extra deps, rAF scaleX fill + reverse unwind"
+    },
+    {
+      "id": "mi-gliding-tabs",
+      "name": "GlidingTabs",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/GlidingTabs.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=tablist/tab/tabpanel, Arrow/Home/End roving focus, zero keyboard motion",
+      "performance": "Zero extra deps, dual-edge lead/trail glide"
+    },
+    {
+      "id": "mi-menu-from-button",
+      "name": "MenuFromButton",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/MenuFromButton.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-haspopup=menu, Esc closes & restores focus, arrow navigation",
+      "performance": "Zero extra deps, trigger-anchored transform-origin scale(0.95) entrance"
+    },
+    {
+      "id": "mi-skeleton-handoff",
+      "name": "SkeletonHandoff",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/SkeletonHandoff.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-busy, aria-hidden swapping, reduced-motion instant handoff",
+      "performance": "Zero extra deps, same-grid-cell zero-CLS cross-morph"
+    },
+    {
+      "id": "mi-button-to-progress",
+      "name": "ButtonToProgress",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/ButtonToProgress.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "role=progressbar, tabular-nums, aria-live, disabled while busy",
+      "performance": "Zero extra deps, ~2px blur icon crossfade"
+    },
+    {
+      "id": "mi-search-unroll",
+      "name": "SearchUnroll",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/SearchUnroll.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "form role=search, aria-expanded, Esc clears/collapses & restores focus",
+      "performance": "Zero extra deps, 44px compact icon expanding to input"
+    },
+    {
+      "id": "mi-drag-tilt-card",
+      "name": "DragTiltCard",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/DragTiltCard.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Touch-safe, keyboard focusable, reduced-motion disables tilt",
+      "performance": "Zero extra deps, velocity-responsive tilt, scoped will-change"
+    },
+    {
+      "id": "mi-elastic-pull",
+      "name": "ElasticPull",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/ElasticPull.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "touch-action pan-y, aria-live status, clamped reduced-motion fallback",
+      "performance": "Zero extra deps, tanh resistance curve & elastic settle"
+    },
+    {
+      "id": "mi-liquid-heart",
+      "name": "LiquidHeart",
+      "category": "microinteractions",
+      "codePath": "components/microinteractions/LiquidHeart.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-pressed, >=44px tap target, reduced-motion instant toggle",
+      "performance": "Zero extra deps, SVG clip upward fill & restrained splash cue"
+    },
+    {
+      "id": "tpl-unslop-hero",
+      "name": "UnslopHero",
+      "category": "templates",
+      "codePath": "templates/landing-pages/unslop-hero/UnslopHero.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "4-size type scale, simple header, >=44px targets, separate 375px mobile recomposition, reduced-motion skip",
+      "performance": "Zero extra deps, optional <=650ms preloader, crossfaded media switch"
+    },
+    {
+      "id": "tpl-app-hierarchy-dashboard",
+      "name": "AppHierarchyDashboard",
+      "category": "templates",
+      "codePath": "templates/dashboards/app-hierarchy-dashboard/AppHierarchyDashboard.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Dominant metric/action, 8-pt grid, tabular-nums odometer, origin-aware menu, skeleton handoff, reduced-motion",
+      "performance": "Zero extra deps, reuses components/microinteractions/"
     }
   ]
 }

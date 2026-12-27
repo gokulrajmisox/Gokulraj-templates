@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App Hierarchy Dashboard — Gokulraj Templates</title>
+  <link rel="stylesheet" href="../components/microinteractions/microinteractions.css" />
+  <link rel="stylesheet" href="../templates/dashboards/app-hierarchy-dashboard/app-hierarchy.css" />
+  <style>
+    body { margin: 0; }
+    .ah-back {
+      color: #5a554c;
+      text-decoration: none;
+      font-size: 0.875rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(22, 20, 18, 0.16);
+    }
+    .ah-back:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <!-- Section-by-section transition plan:
+       1. Header (persistent compact bar with SearchUnroll & origin-aware MenuFromButton)
+       2. Hero Metric Band (full-bleed studio image, layered glass detail panels over photo, odometer rolling digits)
+       3. Dashboard Grid (GlidingTabs + 70ms staggered cards + SkeletonHandoff zero-CLS swap) -->
+  <div class="ah-shell">
+    <div class="ah-container">
+      <header class="ah-header">
+        <a href="#overview" class="ah-brand">Kora Operations</a>
+        <nav class="ah-header-tools" aria-label="Workspace controls">
+          <form id="dash-search-form" role="search" data-open="false" class="gk-mi-search">
+            <button id="dash-search-btn" type="button" class="gk-mi-search-trigger" aria-label="Open search" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <input id="dash-search-input" type="search" class="gk-mi-search-input" placeholder="Filter orders…" aria-label="Filter orders" tabindex="-1" />
+          </form>
+
+          <div id="dash-menu-root" class="gk-mi-menu-root">
+            <button id="dash-menu-trigger" type="button" class="gk-mi-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="dash-menu">
+              <span class="gk-mi-btn-label">Options</span>
+            </button>
+            <div id="dash-menu" role="menu" data-align="end" data-open="false" aria-hidden="true" class="gk-mi-menu">
+              <button type="button" role="menuitem" class="gk-mi-menu-item" id="menu-reload">Reload summary</button>
+              <button type="button" role="menuitem" class="gk-mi-menu-item" id="menu-gallery">Open component gallery</button>
+            </div>
+          </div>
+
+          <a class="ah-back" href="./index.html">Gallery</a>
+        </nav>
+      </header>
+
+      <section id="overview" class="ah-hero-band" aria-label="Monthly studio revenue">
+        <img src="../templates/dashboards/app-hierarchy-dashboard/assets/studio-hero.jpg" alt="Ceramic vessels arranged on studio shelving" class="ah-hero-media" decoding="async" />
+        <div class="ah-hero-scrim" aria-hidden="true"></div>
+
+        <div class="ah-dominant">
+          <p class="ah-metric-label">Monthly studio revenue</p>
+          <div id="odo" class="ah-odometer" aria-live="polite" aria-label="$48,290"></div>
+          <div class="ah-hero-actions">
+            <button id="primary-action" type="button" class="ah-primary-btn">Create invoice</button>
+            <button type="button" class="ah-period-btn" data-period="month" aria-pressed="true">30d</button>
+            <button type="button" class="ah-period-btn" data-period="quarter" aria-pressed="false">90d</button>
+            <button type="button" class="ah-period-btn" data-period="year" aria-pressed="false">12m</button>
+          </div>
+        </div>
+
+        <div class="ah-glass-stack">
+          <div class="ah-glass-panel">
+            <strong id="m-orders">42</strong>
+            <span>Fulfilled orders</span>
+          </div>
+          <div class="ah-glass-panel">
+            <strong id="m-rate">98%</strong>
+            <span>On-time dispatch</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="gk-mi-tabs">
+        <div id="d-tablist" role="tablist" aria-label="Dashboard sections" class="gk-mi-tablist">
+          <span id="d-pill" class="gk-mi-tab-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" class="gk-mi-tab" aria-selected="true" data-idx="0">Overview</button>
+          <button type="button" role="tab" class="gk-mi-tab" aria-selected="false" data-idx="1">Schedule</button>
+        </div>
+
+        <div id="panel-overview" class="ah-grid" role="tabpanel">
+          <article class="ah-card" data-i="1">
+            <h2>Recent orders</h2>
+            <div id="dash-skel" class="gk-mi-skel-root" style="min-height:112px" aria-busy="false">
+              <div id="dash-skel-load" class="gk-mi-skel-layer" data-visible="false" aria-hidden="true" style="display:grid;gap:12px">
+                <div class="gk-mi-skel-bar" style="height:16px;width:82%"></div>
+                <div class="gk-mi-skel-bar" style="height:16px;width:68%"></div>
+                <div class="gk-mi-skel-bar" style="height:16px;width:74%"></div>
+              </div>
+              <div id="dash-skel-real" class="gk-mi-skel-layer" data-visible="true">
+                <ul id="order-list" class="ah-list"></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="ah-card" data-i="2">
+            <h2>Kiln schedule</h2>
+            <p>Next bisque cycle opens Thursday at 07:00 with 18 vessels staged on shelves A–C.</p>
+            <p id="action-status" style="font-size:0.8125rem;color:#1d4ed8" aria-live="polite"></p>
+          </article>
+
+          <article class="ah-card" data-i="3">
+            <h2>Workspace alerts</h2>
+            <div class="gk-mi-toggle-wrap">
+              <button id="dash-toggle" type="button" role="switch" aria-checked="true" aria-label="Auto-refresh metrics" data-squashing="false" class="gk-mi-toggle">
+                <span class="gk-mi-toggle-knob" aria-hidden="true"></span>
+              </button>
+              <label for="dash-toggle">Auto-refresh metrics</label>
+            </div>
+          </article>
+        </div>
+
+        <div id="panel-schedule" class="ah-grid" role="tabpanel" hidden>
+          <article class="ah-card" data-i="1">
+            <h2>Thursday — Bisque</h2>
+            <p>18 stoneware bowls, slow ramp over 9 hours.</p>
+          </article>
+          <article class="ah-card" data-i="2">
+            <h2>Saturday — Glaze</h2>
+            <p>Iron-speck batch #14 and ash-white vessels.</p>
+          </article>
+          <article class="ah-card" data-i="3">
+            <h2>Monday — Dispatch</h2>
+            <p>Double-wall packing crates ready for courier pickup.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DATA = {
+      month: { val: 48290, orders: "42", rate: "98%", items: [["Meera Rao", "$1,420"], ["Studio North", "$2,840"], ["Tomas Lind", "$960"]] },
+      quarter: { val: 136480, orders: "118", rate: "97%", items: [["Harbor Cafe", "$4,600"], ["Aarav Sen", "$1,890"], ["Elena Park", "$2,310"]] },
+      year: { val: 512940, orders: "461", rate: "99%", items: [["Mori Hotel", "$18,200"], ["Casa Sol", "$7,450"], ["Knit House", "$3,180"]] },
+    };
+
+    const odo = document.getElementById("odo");
+    const orderList = document.getElementById("order-list");
+    const mOrders = document.getElementById("m-orders");
+    const mRate = document.getElementById("m-rate");
+    const skel = document.getElementById("dash-skel");
+    const skelLoad = document.getElementById("dash-skel-load");
+    const skelReal = document.getElementById("dash-skel-real");
+    let currentFilter = "";
+    let currentKey = "month";
+
+    function renderOdometer(num) {
+      const formatted = "$" + num.toLocaleString("en-US");
+      odo.setAttribute("aria-label", formatted);
+      const chars = formatted.split("");
+      if (odo.children.length !== chars.length) {
+        odo.innerHTML = "";
+        chars.forEach((ch) => {
+          if (!/\d/.test(ch)) {
+            const sp = document.createElement("span");
+            sp.textContent = ch; sp.setAttribute("aria-hidden", "true");
+            odo.appendChild(sp);
+          } else {
+            const win = document.createElement("span");
+            win.className = "ah-digit-window"; win.setAttribute("aria-hidden", "true");
+            const strip = document.createElement("span");
+            strip.className = "ah-digit-strip";
+            for (let n = 0; n <= 9; n++) { const d = document.createElement("span"); d.textContent = String(n); strip.appendChild(d); }
+            strip.style.transform = `translateY(-${Number(ch)}em)`;
+            win.appendChild(strip); odo.appendChild(win);
+          }
+        });
+        return;
+      }
+      chars.forEach((ch, i) => {
+        if (/\d/.test(ch)) {
+          const strip = odo.children[i].querySelector(".ah-digit-strip");
+          if (strip) strip.style.transform = `translateY(-${Number(ch)}em)`;
+        }
+      });
+    }
+
+    function renderOrders() {
+      const q = currentFilter.trim().toLowerCase();
+      const rows = DATA[currentKey].items.filter(([name]) => name.toLowerCase().includes(q));
+      orderList.innerHTML = rows.length
+        ? rows.map(([n, a]) => `<li><span>${n}</span><strong>${a}</strong></li>`).join("")
+        : `<li><span style="color:#5a554c">No matching orders</span></li>`;
+    }
+
+    function selectPeriod(key) {
+      currentKey = key;
+      document.querySelectorAll(".ah-period-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.period === key)));
+      skel.setAttribute("aria-busy", "true");
+      skelLoad.dataset.visible = "true"; skelLoad.setAttribute("aria-hidden", "false");
+      skelReal.dataset.visible = "false"; skelReal.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        renderOdometer(DATA[key].val);
+        mOrders.textContent = DATA[key].orders;
+        mRate.textContent = DATA[key].rate;
+        renderOrders();
+        skel.setAttribute("aria-busy", "false");
+        skelLoad.dataset.visible = "false"; skelLoad.setAttribute("aria-hidden", "true");
+        skelReal.dataset.visible = "true"; skelReal.setAttribute("aria-hidden", "false");
+      }, reduced() ? 0 : 280);
+    }
+
+    renderOdometer(DATA.month.val);
+    renderOrders();
+    document.querySelectorAll(".ah-period-btn").forEach((b) => b.addEventListener("click", () => selectPeriod(b.dataset.period)));
+
+    document.getElementById("primary-action").addEventListener("click", () => {
+      document.getElementById("action-status").textContent = "Invoice draft prepared for active period.";
+    });
+
+    // GlidingTabs
+    const tl = document.getElementById("d-tablist"), pill = document.getElementById("d-pill");
+    const tabs = Array.from(tl.querySelectorAll(".gk-mi-tab"));
+    const panels = [document.getElementById("panel-overview"), document.getElementById("panel-schedule")];
+    let prev = null;
+    function goTab(idx, instant) {
+      const btn = tabs[idx], left = btn.offsetLeft, right = Math.max(0, tl.scrollWidth - (btn.offsetLeft + btn.offsetWidth));
+      if (!prev || instant || reduced()) pill.style.transition = "none";
+      else {
+        const mr = left >= prev.left;
+        pill.style.transition = mr
+          ? "right 210ms cubic-bezier(0.16,1,0.3,1), left 250ms cubic-bezier(0.55,0,0.25,1) 45ms"
+          : "left 210ms cubic-bezier(0.16,1,0.3,1), right 250ms cubic-bezier(0.55,0,0.25,1) 45ms";
+      }
+      pill.style.left = left + "px"; pill.style.right = right + "px"; prev = { left, right };
+      tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === idx)));
+      panels.forEach((p, i) => { p.hidden = i !== idx; });
+    }
+    tabs.forEach((t, i) => t.addEventListener("click", () => goTab(i, false)));
+    goTab(0, true);
+    window.addEventListener("resize", () => goTab(tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"), true));
+
+    // MenuFromButton (origin-aware)
+    const mr = document.getElementById("dash-menu-root"), mt = document.getElementById("dash-menu-trigger"), mm = document.getElementById("dash-menu");
+    function setM(open, restore) {
+      if (open) {
+        const tr = mt.getBoundingClientRect(), menur = mm.getBoundingClientRect();
+        mm.style.transformOrigin = Math.round(tr.left + tr.width / 2 - menur.left) + "px " + Math.round(tr.bottom - menur.top) + "px";
+      }
+      mt.setAttribute("aria-expanded", String(open)); mm.dataset.open = String(open); mm.setAttribute("aria-hidden", String(!open));
+      if (open) requestAnimationFrame(() => mm.querySelector(".gk-mi-menu-item").focus());
+      else if (restore) mt.focus();
+    }
+    mt.addEventListener("click", () => setM(mm.dataset.open !== "true", true));
+    document.getElementById("menu-reload").addEventListener("click", () => { selectPeriod(currentKey); setM(false, true); });
+    document.getElementById("menu-gallery").addEventListener("click", () => { window.location.href = "./index.html"; });
+    document.addEventListener("mousedown", (e) => { if (!mr.contains(e.target)) setM(false, false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mm.dataset.open === "true") setM(false, true); });
+
+    // SearchUnroll
+    const sf = document.getElementById("dash-search-form"), sb = document.getElementById("dash-search-btn"), si = document.getElementById("dash-search-input");
+    sb.addEventListener("click", () => {
+      const open = sf.dataset.open === "true";
+      if (!open) { sf.dataset.open = "true"; sb.setAttribute("aria-expanded", "true"); si.tabIndex = 0; requestAnimationFrame(() => si.focus()); }
+      else if (!si.value.trim()) { sf.dataset.open = "false"; sb.setAttribute("aria-expanded", "false"); si.tabIndex = -1; }
+    });
+    si.addEventListener("input", () => { currentFilter = si.value; renderOrders(); });
+    si.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { if (si.value) { si.value = ""; currentFilter = ""; renderOrders(); } else { sf.dataset.open = "false"; sb.setAttribute("aria-expanded", "false"); si.tabIndex = -1; sb.focus(); } }
+    });
+
+    // ToggleSquash
+    const dt = document.getElementById("dash-toggle");
+    let dtTimer;
+    dt.addEventListener("click", () => {
+      const next = dt.getAttribute("aria-checked") !== "true";
+      dt.setAttribute("aria-checked", String(next));
+      dt.dataset.squashing = "false"; requestAnimationFrame(() => { dt.dataset.squashing = "true"; });
+      clearTimeout(dtTimer); dtTimer = setTimeout(() => { dt.dataset.squashing = "false"; }, 260);
+    });
+
+    // Subtle reversible scroll-linked hero media depth + section transition
+    const heroMedia = document.querySelector(".ah-hero-media");
+    window.addEventListener("scroll", () => {
+      if (reduced() || !heroMedia) return;
+      heroMedia.style.transform = `translate3d(0, ${Math.min(48, window.scrollY * 0.12).toFixed(1)}px, 0)`;
+    }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      const dashIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.target.classList.toggle("is-in", e.isIntersecting));
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".ah-hero-band, .ah-grid").forEach((el) => dashIo.observe(el));
+    }
+  </script>
+</body>
+</html>

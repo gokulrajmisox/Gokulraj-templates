@@ -1,0 +1,693 @@
+/* ==========================================================================
+   Gokulraj Templates — Named Micro-Interactions (Zero Dependencies)
+   Governing spec: frontend-craft-director Section 36
+   ========================================================================== */
+
+:root {
+  --gk-mi-bg: #faf9f6;
+  --gk-mi-surface: #ffffff;
+  --gk-mi-ink: #171614;
+  --gk-mi-muted: #5a564e;
+  --gk-mi-line: rgba(23, 22, 20, 0.14);
+  --gk-mi-accent: #1d4ed8;
+  --gk-mi-danger: #b91c1c;
+  --gk-mi-danger-soft: rgba(185, 28, 28, 0.14);
+  --gk-mi-success: #15803d;
+  --gk-mi-heart: #c81e4a;
+  --gk-mi-radius: 12px;
+  --gk-mi-radius-pill: 9999px;
+
+  /* Custom curves — compact UI enter/exit uses ease-out; on-screen move uses ease-in-out */
+  --gk-mi-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --gk-mi-ease-move: cubic-bezier(0.45, 0, 0.2, 1);
+  --gk-mi-ease-lead: cubic-bezier(0.16, 1, 0.3, 1);
+  --gk-mi-ease-trail: cubic-bezier(0.55, 0, 0.25, 1);
+  --gk-mi-ease-elastic: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  --gk-mi-dur-fast: 160ms;
+  --gk-mi-dur-base: 240ms;
+  --gk-mi-dur-move: 280ms;
+}
+
+.gk-mi-focus:focus-visible,
+.gk-mi-btn:focus-visible,
+.gk-mi-toggle:focus-visible,
+.gk-mi-tab:focus-visible,
+.gk-mi-menu-item:focus-visible,
+.gk-mi-search-trigger:focus-visible,
+.gk-mi-search-input:focus-visible,
+.gk-mi-heart:focus-visible,
+.gk-mi-tilt:focus-visible {
+  outline: 2px solid var(--gk-mi-accent);
+  outline-offset: 2px;
+}
+
+/* Base tactile button press (:active -> scale 0.97) */
+.gk-mi-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--gk-mi-line);
+  border-radius: var(--gk-mi-radius-pill);
+  background: var(--gk-mi-surface);
+  color: var(--gk-mi-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--gk-mi-dur-fast) var(--gk-mi-ease-enter),
+    background-color var(--gk-mi-dur-fast) var(--gk-mi-ease-enter),
+    border-color var(--gk-mi-dur-fast) var(--gk-mi-ease-enter),
+    color var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.gk-mi-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+/* Move child icon/label instead of parent on hover where flicker could occur */
+@media (hover: hover) and (pointer: fine) {
+  .gk-mi-btn:hover:not(:disabled) {
+    border-color: rgba(23, 22, 20, 0.34);
+  }
+  .gk-mi-btn:hover:not(:disabled) .gk-mi-btn-label {
+    transform: translateY(-1px);
+  }
+  .gk-mi-heart:hover:not(:disabled) .gk-mi-heart-glyph {
+    transform: scale(1.06);
+  }
+  .gk-mi-menu-item:hover:not(:disabled) {
+    background: rgba(23, 22, 20, 0.06);
+  }
+}
+
+.gk-mi-btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+/* Blur icon crossfade (~2px blur prevents overlapping strokes colliding) */
+.gk-mi-icon-swap {
+  position: relative;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.gk-mi-icon-slot {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity var(--gk-mi-dur-fast) var(--gk-mi-ease-enter),
+    transform var(--gk-mi-dur-fast) var(--gk-mi-ease-enter),
+    filter var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-icon-slot[data-active="false"] {
+  opacity: 0;
+  transform: scale(0.84);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.gk-mi-icon-slot[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+/* 1. ToggleSquash */
+.gk-mi-toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.gk-mi-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 56px;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid var(--gk-mi-line);
+  border-radius: var(--gk-mi-radius-pill);
+  background: #d8d5ce;
+  cursor: pointer;
+  transition:
+    background-color var(--gk-mi-dur-base) var(--gk-mi-ease-move),
+    border-color var(--gk-mi-dur-base) var(--gk-mi-ease-move),
+    transform var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+/* Expanded 44px+ hit area without enlarging visual track */
+.gk-mi-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.gk-mi-toggle:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.gk-mi-toggle[aria-checked="true"] {
+  background: var(--gk-mi-ink);
+  border-color: var(--gk-mi-ink);
+}
+
+.gk-mi-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gk-mi-toggle-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--gk-mi-radius-pill);
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transform: translateX(0) scaleX(1) scaleY(1);
+  transform-origin: center;
+  transition: transform var(--gk-mi-dur-base) var(--gk-mi-ease-move);
+}
+
+.gk-mi-toggle[aria-checked="true"] .gk-mi-toggle-knob {
+  transform: translateX(24px) scaleX(1) scaleY(1);
+}
+
+.gk-mi-toggle[data-squashing="true"] .gk-mi-toggle-knob {
+  animation: gk-mi-squash 250ms var(--gk-mi-ease-move) both;
+}
+
+.gk-mi-toggle[aria-checked="true"][data-squashing="true"] .gk-mi-toggle-knob {
+  animation: gk-mi-squash-on 250ms var(--gk-mi-ease-move) both;
+}
+
+@keyframes gk-mi-squash {
+  0% { transform: translateX(24px) scaleX(1) scaleY(1); }
+  45% { transform: translateX(10px) scaleX(1.36) scaleY(0.84); }
+  100% { transform: translateX(0) scaleX(1) scaleY(1); }
+}
+
+@keyframes gk-mi-squash-on {
+  0% { transform: translateX(0) scaleX(1) scaleY(1); }
+  45% { transform: translateX(14px) scaleX(1.36) scaleY(0.84); }
+  100% { transform: translateX(24px) scaleX(1) scaleY(1); }
+}
+
+/* 2. HoldToDelete */
+.gk-mi-hold {
+  overflow: hidden;
+  border-color: rgba(185, 28, 28, 0.34);
+  color: var(--gk-mi-danger);
+  background: var(--gk-mi-surface);
+  touch-action: none;
+}
+
+.gk-mi-hold-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gk-mi-danger-soft);
+  transform-origin: left center;
+  transform: scaleX(var(--gk-mi-hold-progress, 0));
+  pointer-events: none;
+}
+
+.gk-mi-hold[data-confirmed="true"] {
+  background: var(--gk-mi-danger);
+  border-color: var(--gk-mi-danger);
+  color: #ffffff;
+}
+
+.gk-mi-hold-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. GlidingTabs */
+.gk-mi-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gk-mi-tablist {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--gk-mi-radius-pill);
+  background: rgba(23, 22, 20, 0.06);
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gk-mi-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.gk-mi-tab-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--gk-mi-radius-pill);
+  background: var(--gk-mi-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.gk-mi-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--gk-mi-radius-pill);
+  background: transparent;
+  color: var(--gk-mi-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-tab[aria-selected="true"] {
+  color: var(--gk-mi-ink);
+}
+
+.gk-mi-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gk-mi-tabpanel {
+  padding: 16px 0;
+  animation: gk-mi-panel-in var(--gk-mi-dur-base) var(--gk-mi-ease-enter) both;
+}
+
+@keyframes gk-mi-panel-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 4. MenuFromButton */
+.gk-mi-menu-root {
+  position: relative;
+  display: inline-block;
+}
+
+.gk-mi-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 40;
+  min-width: 216px;
+  padding: 8px;
+  border: 1px solid var(--gk-mi-line);
+  border-radius: var(--gk-mi-radius);
+  background: var(--gk-mi-surface);
+  box-shadow:
+    0 2px 6px rgba(23, 22, 20, 0.06),
+    0 12px 32px rgba(23, 22, 20, 0.14);
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  transition:
+    opacity var(--gk-mi-dur-fast) var(--gk-mi-ease-enter),
+    transform var(--gk-mi-dur-base) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-menu[data-align="start"] { left: 0; }
+.gk-mi-menu[data-align="end"] { right: 0; }
+
+.gk-mi-menu[data-open="true"] {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.gk-mi-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gk-mi-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-menu-item[data-destructive="true"] {
+  color: var(--gk-mi-danger);
+}
+
+.gk-mi-menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 5. SkeletonHandoff */
+.gk-mi-skel-root {
+  position: relative;
+  display: grid;
+}
+
+.gk-mi-skel-layer {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--gk-mi-dur-base) var(--gk-mi-ease-enter),
+    transform var(--gk-mi-dur-base) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-skel-layer[data-visible="false"] {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.gk-mi-skel-layer[data-visible="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gk-mi-skel-bar {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(23, 22, 20, 0.06) 25%,
+    rgba(23, 22, 20, 0.12) 50%,
+    rgba(23, 22, 20, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: gk-mi-shimmer 1.4s linear infinite;
+}
+
+@keyframes gk-mi-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 6. ButtonToProgress */
+.gk-mi-progress-btn {
+  min-width: 176px;
+  overflow: hidden;
+  background: var(--gk-mi-ink);
+  border-color: var(--gk-mi-ink);
+  color: #ffffff;
+}
+
+.gk-mi-progress-btn[data-state="progress"] {
+  background: #2b2926;
+}
+
+.gk-mi-progress-btn[data-state="done"] {
+  background: var(--gk-mi-success);
+  border-color: var(--gk-mi-success);
+}
+
+.gk-mi-progress-btn[data-state="error"] {
+  background: var(--gk-mi-danger);
+  border-color: var(--gk-mi-danger);
+}
+
+.gk-mi-progress-track {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.22);
+  transform-origin: left center;
+  transition: transform 180ms linear;
+  pointer-events: none;
+}
+
+/* 7. SearchUnroll */
+.gk-mi-search {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  width: 44px;
+  border: 1px solid var(--gk-mi-line);
+  border-radius: var(--gk-mi-radius-pill);
+  background: var(--gk-mi-surface);
+  overflow: hidden;
+  transition:
+    width var(--gk-mi-dur-move) var(--gk-mi-ease-move),
+    border-color var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-search[data-open="true"] {
+  width: min(300px, calc(100vw - 48px));
+  border-color: var(--gk-mi-ink);
+}
+
+.gk-mi-search-trigger {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--gk-mi-radius-pill);
+  background: transparent;
+  color: var(--gk-mi-ink);
+  cursor: pointer;
+}
+
+.gk-mi-search-trigger svg {
+  flex-shrink: 0;
+}
+
+.gk-mi-search[data-open="false"] .gk-mi-search-input {
+  display: none;
+}
+
+.gk-mi-search:has(.gk-mi-search-trigger:focus-visible),
+.gk-mi-search:has(.gk-mi-search-input:focus-visible) {
+  outline: 2px solid var(--gk-mi-accent);
+  outline-offset: 2px;
+}
+
+.gk-mi-search-trigger:focus-visible,
+.gk-mi-search-input:focus-visible {
+  outline: none;
+}
+
+.gk-mi-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--gk-mi-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  opacity: 0;
+  transition: opacity var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-search[data-open="true"] .gk-mi-search-input {
+  opacity: 1;
+}
+
+.gk-mi-search-clear {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--gk-mi-muted);
+  cursor: pointer;
+  position: relative;
+}
+
+.gk-mi-search-clear::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+}
+
+/* 8. DragTiltCard */
+.gk-mi-tilt-stage {
+  perspective: 900px;
+}
+
+.gk-mi-tilt {
+  position: relative;
+  border-radius: var(--gk-mi-radius);
+  touch-action: none;
+  cursor: grab;
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--gk-mi-ease-enter);
+}
+
+.gk-mi-tilt[data-dragging="true"] {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* 9. ElasticPull */
+.gk-mi-pull-root {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--gk-mi-radius);
+  touch-action: pan-y;
+}
+
+.gk-mi-pull-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  font-size: 0.8125rem;
+  color: var(--gk-mi-muted);
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.gk-mi-pull-body {
+  transition: transform 320ms var(--gk-mi-ease-elastic);
+}
+
+.gk-mi-pull-body[data-pulling="true"] {
+  transition: none;
+}
+
+/* 10. LiquidHeart */
+.gk-mi-heart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--gk-mi-line);
+  border-radius: var(--gk-mi-radius-pill);
+  background: var(--gk-mi-surface);
+  color: var(--gk-mi-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    transform var(--gk-mi-dur-fast) var(--gk-mi-ease-enter),
+    border-color var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-heart:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.gk-mi-heart[aria-pressed="true"] {
+  border-color: rgba(200, 30, 74, 0.36);
+  color: var(--gk-mi-heart);
+}
+
+.gk-mi-heart-glyph {
+  position: relative;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  transition: transform var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
+}
+
+.gk-mi-heart-liquid {
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  transition: transform 260ms var(--gk-mi-ease-enter);
+}
+
+.gk-mi-heart[aria-pressed="true"] .gk-mi-heart-liquid {
+  transform: scaleY(1);
+}
+
+.gk-mi-heart-splash {
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.gk-mi-heart[data-splashing="true"] .gk-mi-heart-splash {
+  animation: gk-mi-splash 280ms var(--gk-mi-ease-enter) both;
+}
+
+@keyframes gk-mi-splash {
+  0% { opacity: 0.85; transform: scale(0.75); }
+  55% { opacity: 0.65; transform: scale(1.22); }
+  100% { opacity: 0; transform: scale(1.38); }
+}
+
+/* Reduced motion: keep every component 100% functional, calm, and instant */
+@media (prefers-reduced-motion: reduce) {
+  .gk-mi-btn,
+  .gk-mi-btn-label,
+  .gk-mi-icon-slot,
+  .gk-mi-toggle,
+  .gk-mi-toggle-knob,
+  .gk-mi-tab-pill,
+  .gk-mi-tab,
+  .gk-mi-tabpanel,
+  .gk-mi-menu,
+  .gk-mi-menu-item,
+  .gk-mi-skel-layer,
+  .gk-mi-skel-bar,
+  .gk-mi-progress-track,
+  .gk-mi-search,
+  .gk-mi-search-input,
+  .gk-mi-tilt,
+  .gk-mi-pull-body,
+  .gk-mi-heart,
+  .gk-mi-heart-glyph,
+  .gk-mi-heart-liquid,
+  .gk-mi-heart-splash {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    filter: none !important;
+  }
+  .gk-mi-btn:active:not(:disabled),
+  .gk-mi-toggle:active:not(:disabled),
+  .gk-mi-heart:active:not(:disabled) {
+    transform: none !important;
+  }
+}
