@@ -70,7 +70,14 @@ export function GlidingTabs({
       measureAndGlide();
     };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    let active = true;
+    document.fonts?.ready.then(() => {
+      if (active) onResize();
+    });
+    return () => {
+      active = false;
+      window.removeEventListener("resize", onResize);
+    };
   }, [measureAndGlide]);
 
   const selectTab = (id: string, viaKeyboard = false) => {
