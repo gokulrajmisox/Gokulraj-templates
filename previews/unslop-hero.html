@@ -3,124 +3,87 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Unslop Hero Template — Kora Studio</title>
+  <title>Unslop Hero (Awwwards Poster) — Kora Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../templates/landing-pages/unslop-hero/unslop-hero.css" />
   <style>
-    body { margin: 0; background: #fcf8f5; color: #1d1514; }
-    .below {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 64px 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 32px;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      border-top: 1px solid rgba(29, 21, 20, 0.12);
-    }
-    .below h2 { margin: 0 0 8px; font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; }
-    .below p { margin: 0; color: #5d514d; line-height: 1.6; }
+    body { margin: 0; background: #fcf8f5; color: #1c1514; }
     .uh-section-reveal {
       opacity: 0;
       transform: translateY(16px) scale(0.95);
       transition: opacity 420ms cubic-bezier(0.22,1,0.36,1), transform 460ms cubic-bezier(0.22,1,0.36,1);
     }
     .uh-section-reveal.is-in { opacity: 1; transform: translateY(0) scale(1); }
-    .replay {
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 9999px;
-      border: 1px solid rgba(29, 21, 20, 0.24);
-      background: #ffffff;
-      color: #1d1514;
-      cursor: pointer;
-      font: inherit;
-    }
-    .replay:active { transform: scale(0.97); }
-    .replay:focus-visible { outline: 2px solid #9c3d2d; outline-offset: 2px; }
-    @media (hover: hover) and (pointer: fine) {
-      .replay:hover { border-color: #1d1514; }
-    }
     @media (prefers-reduced-motion: reduce) {
       .uh-section-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body id="top">
-  <!-- Section-by-section transition plan:
-       1. Hero (Anti-collision 12-col editorial frame + FullScreenNav drawer; Entrance: optional 480ms curtain -> 70ms stagger from scale 0.95; Exit: reversible scroll parallax on media; Mobile: unobstructed photo above editorial copy).
-       2. Details & Replay (Entrance: reversible IntersectionObserver from scale 0.95). -->
-  <section id="hero" class="uh-root" data-ready="false" data-menu-open="false" aria-label="Kora Studio introduction">
+  <!-- Section-by-section transition plan (rejouice-agency Awwwards poster):
+       1. Full-Bleed Poster Hero (100svh edge-to-edge media, 55ms letter-by-letter bottom wordmark rise, FullScreenNav drawer, click-to-cycle scenes, reversible scroll parallax).
+       2. Editorial Manifesto (#txt-wrapper slogan + statement + primary CTA revealing reversibly from scale 0.95). -->
+  <div class="uh-wrap">
     <div id="preloader" class="uh-preloader" data-done="false" aria-hidden="false">
       <span>Kora Studio</span>
     </div>
 
-    <header class="uh-header">
-      <a href="#top" class="uh-logo">Kora Studio</a>
-      <nav class="uh-nav" aria-label="Primary navigation">
-        <a href="#works">Works</a>
-        <a href="#process">Process</a>
-        <a href="./index.html">Gallery</a>
+    <section id="hero" class="uh-root" data-ready="false" data-menu-open="false" aria-label="Kora Studio showcase">
+      <div class="uh-media" aria-hidden="true">
+        <img id="scene-daylight" src="../templates/landing-pages/unslop-hero/assets/scene-daylight.jpg" alt="" data-active="true" loading="eager" decoding="sync" fetchpriority="high" />
+        <img id="scene-kiln" src="../templates/landing-pages/unslop-hero/assets/scene-kiln.jpg" alt="" data-active="false" loading="eager" decoding="async" />
+      </div>
+      <div class="uh-scrim" aria-hidden="true"></div>
+
+      <header class="uh-header">
+        <a href="#top" class="uh-logo">Kora Studio.</a>
+        <div class="uh-header-actions">
+          <a href="#works" class="uh-header-cta">Inquire</a>
+          <button id="menu-btn" type="button" class="uh-menu-btn" aria-expanded="false" aria-controls="fs-nav">Menu</button>
+        </div>
+      </header>
+
+      <nav id="fs-nav" class="uh-fs-panel" aria-label="Full-screen menu" aria-hidden="true">
+        <a href="#works" class="uh-fs-link" tabindex="-1">Works</a>
+        <a href="./index.html" class="uh-fs-link" tabindex="-1">Gallery</a>
+        <a href="#works" class="uh-fs-link" tabindex="-1">Inquire</a>
       </nav>
-      <div class="uh-header-actions">
-        <a href="#contact" class="uh-header-cta">Inquire</a>
-        <button id="menu-btn" type="button" class="uh-menu-btn" aria-expanded="false" aria-controls="fs-nav">Menu</button>
-      </div>
-    </header>
 
-    <nav id="fs-nav" class="uh-fs-panel" aria-label="Full-screen menu" aria-hidden="true">
-      <a href="#works" class="uh-fs-link" tabindex="-1">Works</a>
-      <a href="#process" class="uh-fs-link" tabindex="-1">Process</a>
-      <a href="./index.html" class="uh-fs-link" tabindex="-1">Gallery</a>
-      <a href="#contact" class="uh-fs-link" tabindex="-1">Inquire</a>
-    </nav>
-
-    <div class="uh-canvas">
-      <div class="uh-editorial">
-        <h1 class="uh-title uh-reveal" data-step="1">Earth shaped for quiet rooms.</h1>
-        <div class="uh-aside">
-          <p class="uh-copy uh-reveal" data-step="2">Small-batch stoneware thrown by hand and fired slowly in coastal clay.</p>
-          <div class="uh-actions uh-reveal" data-step="3">
-            <a href="#works" class="uh-cta">
-              <span>View works</span>
-              <span class="uh-cta-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
+      <div class="uh-scene-rail" role="group" aria-label="Switch hero scene">
+        <button type="button" class="uh-scene-dot" data-idx="0" aria-label="Daylight scene" aria-pressed="true"></button>
+        <button type="button" class="uh-scene-dot" data-idx="1" aria-label="Evening scene" aria-pressed="false"></button>
       </div>
 
-      <div class="uh-media-stage uh-reveal" data-step="2">
-        <div class="uh-media" aria-hidden="true">
-          <img id="scene-daylight" src="../templates/landing-pages/unslop-hero/assets/scene-daylight.jpg" alt="" data-active="true" loading="eager" decoding="sync" fetchpriority="high" />
-          <img id="scene-kiln" src="../templates/landing-pages/unslop-hero/assets/scene-kiln.jpg" alt="" data-active="false" loading="eager" decoding="async" />
-        </div>
-        <div class="uh-switch" role="group" aria-label="Switch scene light">
-          <button type="button" class="uh-switch-btn" data-scene="daylight" aria-pressed="true">Daylight</button>
-          <button type="button" class="uh-switch-btn" data-scene="kiln" aria-pressed="false">Evening</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <section id="works" class="below uh-section-reveal">
-      <div>
-        <h2>Zero subject collision</h2>
-        <p>Typography, supporting copy, and the primary CTA inhabit a dedicated architectural rail — never piled onto the focal photograph.</p>
-      </div>
-      <div id="process">
-        <h2>Collection navigation built in</h2>
-        <p>Tap Menu to open the FullScreenNav takeover while the editorial canvas gently scales back; Escape closes and restores focus.</p>
-      </div>
-      <div id="contact">
-        <h2>Replay entrance</h2>
-        <p style="margin-bottom:16px">Inspect the 480ms optional preloader and 70ms staggered entrance reveal.</p>
-        <button id="replay-btn" type="button" class="replay">Replay hero reveal</button>
-      </div>
+      <h1 class="uh-wordmark" aria-label="Kora Studio" style="--uh-chars: 10;">
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:0ms">k</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:55ms">o</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:110ms">r</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:165ms">a</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:220ms">s</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:275ms">t</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:330ms">u</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:385ms">d</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:440ms">i</span></span>
+        <span class="uh-ch-mask"><span class="uh-ch" style="transition-delay:495ms">o</span></span>
+      </h1>
     </section>
-  </main>
+
+    <main>
+      <section id="works" class="uh-manifesto uh-section-reveal">
+        <div class="uh-slogan">
+          <span>Small-Batch Stoneware · Hand-Thrown Ceramics</span>
+          <span>Coastal Kiln · Worldwide</span>
+        </div>
+        <p class="uh-statement">Earth shaped for quiet rooms — architectural stoneware vessels thrown by hand and fired slowly in raw coastal mineral glaze.</p>
+        <a href="./index.html" class="uh-cta">
+          <span>Browse gallery</span>
+          <span class="uh-cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </main>
+  </div>
 
   <script>
     const hero = document.getElementById("hero");
@@ -130,13 +93,8 @@
     const fsLinks = Array.from(fsNav.querySelectorAll(".uh-fs-link"));
     const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function runPreloader() {
-      if (reduced()) { hero.dataset.ready = "true"; pre.dataset.done = "true"; pre.setAttribute("aria-hidden", "true"); return; }
-      hero.dataset.ready = "false"; pre.dataset.done = "false"; pre.setAttribute("aria-hidden", "false");
-      setTimeout(() => { hero.dataset.ready = "true"; pre.dataset.done = "true"; pre.setAttribute("aria-hidden", "true"); }, 480);
-    }
-    runPreloader();
-    document.getElementById("replay-btn").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); setTimeout(runPreloader, 120); });
+    if (reduced()) { hero.dataset.ready = "true"; pre.dataset.done = "true"; pre.setAttribute("aria-hidden", "true"); }
+    else setTimeout(() => { hero.dataset.ready = "true"; pre.dataset.done = "true"; pre.setAttribute("aria-hidden", "true"); }, 460);
 
     function setMenu(open) {
       hero.dataset.menuOpen = String(open);
@@ -151,25 +109,25 @@
     fsLinks.forEach((l) => l.addEventListener("click", () => setMenu(false)));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && hero.dataset.menuOpen === "true") setMenu(false); });
 
-    const buttons = Array.from(document.querySelectorAll(".uh-switch-btn"));
-    const imgs = { daylight: document.getElementById("scene-daylight"), kiln: document.getElementById("scene-kiln") };
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.scene;
-        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        Object.entries(imgs).forEach(([k, el]) => el.setAttribute("data-active", String(k === key)));
-      });
-    });
+    const imgs = [document.getElementById("scene-daylight"), document.getElementById("scene-kiln")];
+    const dots = Array.from(document.querySelectorAll(".uh-scene-dot"));
+    let idx = 0;
+    function setScene(i) {
+      idx = (i + imgs.length) % imgs.length;
+      imgs.forEach((el, k) => el.setAttribute("data-active", String(k === idx)));
+      dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === idx)));
+    }
+    dots.forEach((d, k) => d.addEventListener("click", (e) => { e.stopPropagation(); setScene(k); }));
+    hero.addEventListener("click", (e) => { if (!e.target.closest("a, button")) setScene(idx + 1); });
 
     window.addEventListener("scroll", () => {
       if (reduced()) return;
-      const y = Math.min(48, window.scrollY * 0.1);
-      document.querySelector(".uh-media").style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      document.querySelector(".uh-media").style.transform = `translate3d(0, ${Math.min(96, window.scrollY * 0.16).toFixed(1)}px, 0)`;
     }, { passive: true });
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle("is-in", e.isIntersecting));
-    }, { threshold: 0.16 });
+    }, { threshold: 0.14 });
     document.querySelectorAll(".uh-section-reveal").forEach((el) => io.observe(el));
   </script>
 </body>

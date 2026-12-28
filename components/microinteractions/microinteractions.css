@@ -597,7 +597,13 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  flex-shrink: 0;
+  white-space: nowrap;
+  justify-self: start;
   min-height: 44px;
   min-width: 44px;
   padding: 0 16px;
@@ -632,6 +638,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 22px;
   height: 22px;
   transition: transform var(--gk-mi-dur-fast) var(--gk-mi-ease-enter);
@@ -658,7 +665,7 @@
 }
 
 .gk-mi-heart[aria-pressed="true"] .gk-mi-heart-liquid {
-  transform: translateY(-2px);
+  transform: translateY(-8px);
 }
 
 .gk-mi-heart-wave {
