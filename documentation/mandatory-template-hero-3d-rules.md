@@ -38,9 +38,22 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 
 ---
 
-## 4. Hero Composition Priority: Template-First (85–95%) → Editorial Halftone Photo-Into-Paper Fallback
+## 4. Hero Composition Priority: Real Awwwards Templates First (85–95%) → Editorial Halftone Photo-Into-Paper Fallback
 
-**Priority order:** (1) Reuse the matched Gokulraj template's complete hero (`85–95%` preserved composition, typography, motion, proportions) → (2) Awwwards/premium website hero reference → (3) Adapt an existing hero → (4) **Only when no suitable existing hero fits**, build a custom **Editorial Halftone Hero: Photo-Into-Paper Composition** with all five characteristics below (halftone is a fallback art direction, **not** mandatory on every website):
+**Priority order:** (1) Open and directly adopt a real Awwwards template hero from this repository's **`01-awwwards-clones/`**, **`02-apple-product/`**, **`03-fashion-agency/`**, or **`05-hidden-gems/`** collections (`85–95%` preserved composition, typography scale, motion, proportions) → (2) Adapt `templates/landing-pages/unslop-hero/` (modeled on `01-awwwards-clones/rejouice-agency`) → (3) **Only when no suitable existing Awwwards hero fits**, build a custom **Editorial Halftone Hero: Photo-Into-Paper Composition** with all five characteristics below (halftone is a fallback art direction, **not** mandatory on every website).
+
+**Banned Hero Anti-Pattern (Hard Rule):**
+- **NEVER** build a generic 2-column SaaS split-screen hero (left-stacked headline/paragraph/buttons + right rounded-rectangle photo box) for editorial, artist, music, fashion, luxury, portfolio, or brand websites. Always inspect and reuse real Awwwards hero architectures instead:
+
+| Project Domain | Verified Awwwards Template Source in Repo | Hero Grammar to Adopt Directly |
+|---|---|---|
+| Artist, agency, brand flagship | `01-awwwards-clones/rejouice-agency` | `100svh` full-bleed poster media, floating minimal header + `FullScreenNav`, colossal edge-to-edge bottom letter-by-letter wordmark, immediate `#txt-wrapper` editorial statement below fold |
+| Creative / personal portfolio | `01-awwwards-clones/cynthia-ugwu-locomotive` or `01-awwwards-clones/dennis-snellenberg-clone` | Monumental typographic hero, magnetic interactive hover-image work rows, magnetic circular cursor |
+| Fashion & editorial lookbook | `03-fashion-agency/wibe-fashion-studio` | Full-bleed campaign frame, sculptural serif typography, horizontal lookbook showcase |
+| Interactive entertainment / campaign | `01-awwwards-clones/zentry-award-winning-clone` or `01-awwwards-clones/fizzi-3d-soda` | Clip-path kinetic media frames, bold display scale, choreographed scroll reveals |
+| Product flagship & storytelling | `02-apple-product/iphone-15-jsm` or `05-hidden-gems/basement-scrollytelling` | Full-bleed dark/light studio product canvas, scroll-linked narrative chapters |
+
+**Editorial Halftone Photo-Into-Paper Fallback (ONLY when no Awwwards template hero fits):**
 
 | # | Photo-Into-Paper Fallback Rule | Implementation Standard |
 |---|---|---|
