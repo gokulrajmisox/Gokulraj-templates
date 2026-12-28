@@ -1,19 +1,20 @@
 /* ==========================================================================
-   Unslop Hero Template — 11-Step Editorial Hero System
-   Governing spec: frontend-craft-director Section 36
-   Max 4 font sizes · 8-pt spacing grid · Separate mobile recomposition
+   Unslop Hero Template — Anti-Collision Architectural Editorial Hero
+   Governing spec: frontend-craft-director Section 36 (v1.6.1)
+   Max 4 font sizes · 8-pt spacing grid · Collection FullScreenNav · Zero subject-text collision
    ========================================================================== */
 
 :root {
-  --uh-bg: #171411;
-  --uh-ink: #f7f3ec;
-  --uh-muted: rgba(247, 243, 236, 0.78);
-  --uh-line: rgba(247, 243, 236, 0.22);
-  --uh-accent: #e0b384;
-  --uh-glass: rgba(23, 20, 17, 0.44);
+  --uh-bg: #fcf8f5;
+  --uh-surface: #ffffff;
+  --uh-ink: #1d1514;
+  --uh-muted: #5d514d;
+  --uh-line: rgba(29, 21, 20, 0.12);
+  --uh-accent: #9c3d2d;
+  --uh-glass: rgba(29, 21, 20, 0.56);
 
   /* Controlled 4-size type scale */
-  --uh-size-display: clamp(2.75rem, 6.4vw, 5.5rem);
+  --uh-size-display: clamp(2.85rem, 6vw, 5.25rem);
   --uh-size-body: 1.0625rem;
   --uh-size-ui: 0.9375rem;
   --uh-size-meta: 0.8125rem;
@@ -21,7 +22,7 @@
   --uh-font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --uh-font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* 8-pt spacing scale */
+  /* 8-pt spacing grid */
   --uh-s1: 8px;
   --uh-s2: 16px;
   --uh-s3: 24px;
@@ -48,11 +49,11 @@
 .uh-preloader {
   position: absolute;
   inset: 0;
-  z-index: 40;
+  z-index: 50;
   display: grid;
   place-items: center;
-  background: var(--uh-bg);
-  color: var(--uh-ink);
+  background: var(--uh-ink);
+  color: var(--uh-bg);
   font-family: var(--uh-font-display);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   letter-spacing: -0.02em;
@@ -65,50 +66,17 @@
   pointer-events: none;
 }
 
-/* Full-bleed media with in-place crossfade switch */
-.uh-media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-
-.uh-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% 42%;
-  opacity: 0;
-  transform: scale(1.03);
-  transition:
-    opacity 520ms var(--uh-ease-enter),
-    transform 700ms var(--uh-ease-enter);
-}
-
-.uh-media img[data-active="true"] {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Coherent directional lighting scrim: keeps typography crisp without hiding the photograph */
-.uh-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(20, 17, 14, 0.48) 0%, rgba(20, 17, 14, 0.1) 34%, rgba(20, 17, 14, 0.72) 100%),
-    radial-gradient(circle at 18% 84%, rgba(20, 17, 14, 0.56), transparent 52%);
-  pointer-events: none;
-}
-
-/* Simple header: logo, essential links, one clear action */
+/* Collection-grade top bar + FullScreenNav takeover support */
 .uh-header {
+  position: relative;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--uh-s3);
-  padding: var(--uh-s3) var(--uh-s6);
+  padding: var(--s2, 16px) var(--uh-s6);
+  border-bottom: 1px solid var(--uh-line);
+  background: var(--uh-bg);
 }
 
 .uh-logo {
@@ -139,28 +107,37 @@
   transition: color 180ms var(--uh-ease-enter);
 }
 
-.uh-header-cta {
+.uh-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--uh-s1);
+}
+
+.uh-header-cta,
+.uh-menu-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
+  min-width: 44px;
   padding: 0 var(--uh-s3);
   border-radius: 9999px;
   border: 1px solid var(--uh-line);
-  background: var(--uh-glass);
-  backdrop-filter: blur(12px);
+  background: var(--uh-surface);
   color: var(--uh-ink);
   font: inherit;
   font-size: var(--uh-size-ui);
-  font-weight: 550;
+  font-weight: 560;
   text-decoration: none;
   cursor: pointer;
   transition:
     transform 160ms var(--uh-ease-enter),
-    background-color 180ms var(--uh-ease-enter);
+    background-color 180ms var(--uh-ease-enter),
+    border-color 180ms var(--uh-ease-enter);
 }
 
 .uh-header-cta:active,
+.uh-menu-btn:active,
 .uh-cta:active,
 .uh-switch-btn:active {
   transform: scale(0.97);
@@ -169,19 +146,85 @@
 .uh-logo:focus-visible,
 .uh-nav a:focus-visible,
 .uh-header-cta:focus-visible,
+.uh-menu-btn:focus-visible,
 .uh-cta:focus-visible,
-.uh-switch-btn:focus-visible {
+.uh-switch-btn:focus-visible,
+.uh-fs-link:focus-visible {
   outline: 2px solid var(--uh-accent);
   outline-offset: 3px;
 }
 
-/* Spread editorial canvas — title bottom-left, copy + CTA bottom-right */
+/* Integrated FullScreenNav overlay panel (from components/navigation/) */
+.uh-fs-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--uh-s2);
+  padding: var(--uh-s6);
+  background: var(--uh-ink);
+  color: var(--uh-bg);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 380ms var(--uh-ease-enter), opacity 260ms var(--uh-ease-enter);
+}
+
+.uh-root[data-menu-open="true"] .uh-fs-panel {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.uh-fs-link {
+  font-family: var(--uh-font-display);
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--uh-bg);
+  text-decoration: none;
+  width: fit-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 320ms var(--uh-ease-enter), transform 360ms var(--uh-ease-enter), color 160ms ease;
+}
+
+.uh-root[data-menu-open="true"] .uh-fs-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.uh-root[data-menu-open="true"] .uh-fs-link:nth-child(2) { transition-delay: 70ms; }
+.uh-root[data-menu-open="true"] .uh-fs-link:nth-child(3) { transition-delay: 140ms; }
+.uh-root[data-menu-open="true"] .uh-fs-link:nth-child(4) { transition-delay: 210ms; }
+
+/* Architectural anti-collision 12-column editorial hero:
+   Left editorial column holds monumental type + copy + CTA cleanly;
+   Right stage column showcases full-height photography with ZERO text over the subject. */
 .uh-canvas {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  align-items: end;
-  gap: var(--uh-s6);
-  padding: var(--uh-s6);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--uh-s4);
+  align-items: stretch;
+  padding: var(--uh-s4) var(--uh-s6) var(--uh-s6);
+  transition: transform 360ms var(--uh-ease-move);
+}
+
+.uh-root[data-menu-open="true"] .uh-canvas {
+  transform: scale(0.96);
+}
+
+.uh-editorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--uh-s4);
+  padding: var(--uh-s3) 0;
 }
 
 .uh-title {
@@ -189,9 +232,9 @@
   font-family: var(--uh-font-display);
   font-size: var(--uh-size-display);
   font-weight: 600;
-  line-height: 0.96;
-  letter-spacing: -0.035em;
-  max-width: 11ch;
+  line-height: 0.95;
+  letter-spacing: -0.038em;
+  max-width: 10ch;
   text-wrap: balance;
 }
 
@@ -200,14 +243,15 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--uh-s3);
-  justify-self: end;
-  max-width: 34ch;
+  max-width: 38ch;
+  padding-top: var(--uh-s3);
+  border-top: 1px solid var(--uh-line);
 }
 
 .uh-copy {
   margin: 0;
   font-size: var(--uh-size-body);
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--uh-muted);
 }
 
@@ -237,14 +281,52 @@
   transition: transform 160ms var(--uh-ease-enter), background-color 180ms var(--uh-ease-enter);
 }
 
-/* Optional scene switch (layered glass strictly over photography) */
+/* Unobstructed editorial media frame (no paragraphs/CTAs colliding with subject) */
+.uh-media-stage {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 68svh;
+  background: #221d1a;
+  box-shadow: 0 2px 10px rgba(29, 21, 20, 0.08), 8px 24px 48px rgba(29, 21, 20, 0.14);
+}
+
+.uh-media {
+  position: absolute;
+  inset: 0;
+}
+
+.uh-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 520ms var(--uh-ease-enter),
+    transform 700ms var(--uh-ease-enter);
+}
+
+.uh-media img[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Optional scene switch cleanly docked at bottom corner of media frame */
 .uh-switch {
+  position: absolute;
+  right: var(--uh-s2);
+  bottom: var(--uh-s2);
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px;
   border-radius: 9999px;
-  border: 1px solid var(--uh-line);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   background: var(--uh-glass);
   backdrop-filter: blur(12px);
 }
@@ -255,10 +337,10 @@
   border: 0;
   border-radius: 9999px;
   background: transparent;
-  color: var(--uh-muted);
+  color: rgba(255, 255, 255, 0.8);
   font: inherit;
   font-size: var(--uh-size-meta);
-  font-weight: 550;
+  font-weight: 560;
   cursor: pointer;
   position: relative;
   transition:
@@ -274,8 +356,8 @@
 }
 
 .uh-switch-btn[aria-pressed="true"] {
-  background: var(--uh-ink);
-  color: var(--uh-bg);
+  background: #ffffff;
+  color: var(--uh-ink);
 }
 
 /* Refined entrance from scale(0.95) + opacity: 0 with 0.07s stagger */
@@ -298,8 +380,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .uh-nav a:hover { color: var(--uh-ink); }
-  .uh-header-cta:hover { background: rgba(247, 243, 236, 0.16); }
+  .uh-header-cta:hover,
+  .uh-menu-btn:hover { border-color: var(--uh-ink); }
+  .uh-cta:hover { background: var(--uh-accent); }
   .uh-cta:hover .uh-cta-arrow { transform: translateX(3px); }
+  .uh-fs-link:hover { color: #e8b4a6; }
 }
 
 .uh-cta-arrow {
@@ -307,23 +392,22 @@
   transition: transform 180ms var(--uh-ease-enter);
 }
 
-/* Separate mobile recomposition (375px safe, zero horizontal overflow) */
-@media (max-width: 768px) {
-  .uh-root { min-height: 100svh; }
+/* Separate mobile recomposition (375px safe, unobstructed focal image first) */
+@media (max-width: 860px) {
   .uh-header { padding: var(--uh-s2) var(--uh-s3); }
   .uh-nav { display: none; }
-  .uh-media img { object-position: 50% 34%; }
   .uh-canvas {
     grid-template-columns: 1fr;
-    align-content: end;
     gap: var(--uh-s3);
-    padding: var(--uh-s3) var(--uh-s3) var(--uh-s4);
+    padding: var(--uh-s3);
   }
-  .uh-aside {
-    justify-self: start;
-    max-width: 100%;
+  .uh-media-stage {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
   }
-  .uh-title { max-width: 10ch; }
+  .uh-editorial { padding: 0; gap: var(--uh-s3); }
   .uh-cta { width: 100%; justify-content: center; }
 }
 
@@ -334,7 +418,11 @@
   .uh-cta,
   .uh-cta-arrow,
   .uh-header-cta,
-  .uh-switch-btn {
+  .uh-menu-btn,
+  .uh-switch-btn,
+  .uh-fs-panel,
+  .uh-fs-link,
+  .uh-canvas {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     transform: none !important;

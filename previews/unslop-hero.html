@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../templates/landing-pages/unslop-hero/unslop-hero.css" />
   <style>
-    body { margin: 0; background: #171411; color: #f7f3ec; }
+    body { margin: 0; background: #fcf8f5; color: #1d1514; }
     .below {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 64px 24px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 32px;
       font-family: ui-sans-serif, system-ui, sans-serif;
+      border-top: 1px solid rgba(29, 21, 20, 0.12);
     }
     .below h2 { margin: 0 0 8px; font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; }
-    .below p { margin: 0; color: rgba(247, 243, 236, 0.72); line-height: 1.6; }
-    .below a { color: #e0b384; text-decoration: none; border-bottom: 1px solid rgba(224,179,132,0.4); }
+    .below p { margin: 0; color: #5d514d; line-height: 1.6; }
     .uh-section-reveal {
       opacity: 0;
       transform: translateY(16px) scale(0.95);
@@ -32,16 +32,16 @@
       min-height: 44px;
       padding: 0 18px;
       border-radius: 9999px;
-      border: 1px solid rgba(247, 243, 236, 0.28);
-      background: transparent;
-      color: #f7f3ec;
+      border: 1px solid rgba(29, 21, 20, 0.24);
+      background: #ffffff;
+      color: #1d1514;
       cursor: pointer;
       font: inherit;
     }
     .replay:active { transform: scale(0.97); }
-    .replay:focus-visible { outline: 2px solid #e0b384; outline-offset: 2px; }
+    .replay:focus-visible { outline: 2px solid #9c3d2d; outline-offset: 2px; }
     @media (hover: hover) and (pointer: fine) {
-      .replay:hover { background: rgba(247, 243, 236, 0.1); }
+      .replay:hover { border-color: #1d1514; }
     }
     @media (prefers-reduced-motion: reduce) {
       .uh-section-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -50,20 +50,12 @@
 </head>
 <body id="top">
   <!-- Section-by-section transition plan:
-       1. Hero (Entrance: optional 500ms preloader -> eased reveal from scale 0.95 w/ 70ms stagger;
-          Exit: subtle scroll-linked media parallax; Reversal: continuous scrollY update;
-          Mobile: recomposed bottom stack; Reduced motion: instant reveal, no preloader.)
-       2. Works & Contact (Entrance: IntersectionObserver reveal from scale 0.95; Reversal: toggles cleanly.) -->
-  <section id="hero" class="uh-root" data-ready="false" aria-label="Kora Studio introduction">
+       1. Hero (Anti-collision 12-col editorial frame + FullScreenNav drawer; Entrance: optional 480ms curtain -> 70ms stagger from scale 0.95; Exit: reversible scroll parallax on media; Mobile: unobstructed photo above editorial copy).
+       2. Details & Replay (Entrance: reversible IntersectionObserver from scale 0.95). -->
+  <section id="hero" class="uh-root" data-ready="false" data-menu-open="false" aria-label="Kora Studio introduction">
     <div id="preloader" class="uh-preloader" data-done="false" aria-hidden="false">
       <span>Kora Studio</span>
     </div>
-
-    <div class="uh-media" aria-hidden="true">
-      <img id="scene-daylight" src="../templates/landing-pages/unslop-hero/assets/scene-daylight.jpg" alt="" data-active="true" decoding="async" />
-      <img id="scene-kiln" src="../templates/landing-pages/unslop-hero/assets/scene-kiln.jpg" alt="" data-active="false" decoding="async" />
-    </div>
-    <div class="uh-scrim" aria-hidden="true"></div>
 
     <header class="uh-header">
       <a href="#top" class="uh-logo">Kora Studio</a>
@@ -72,22 +64,41 @@
         <a href="#process">Process</a>
         <a href="./index.html">Gallery</a>
       </nav>
-      <a href="#contact" class="uh-header-cta">Inquire</a>
+      <div class="uh-header-actions">
+        <a href="#contact" class="uh-header-cta">Inquire</a>
+        <button id="menu-btn" type="button" class="uh-menu-btn" aria-expanded="false" aria-controls="fs-nav">Menu</button>
+      </div>
     </header>
 
+    <nav id="fs-nav" class="uh-fs-panel" aria-label="Full-screen menu" aria-hidden="true">
+      <a href="#works" class="uh-fs-link" tabindex="-1">Works</a>
+      <a href="#process" class="uh-fs-link" tabindex="-1">Process</a>
+      <a href="./index.html" class="uh-fs-link" tabindex="-1">Gallery</a>
+      <a href="#contact" class="uh-fs-link" tabindex="-1">Inquire</a>
+    </nav>
+
     <div class="uh-canvas">
-      <h1 class="uh-title uh-reveal" data-step="1">Earth shaped for quiet rooms.</h1>
-      <div class="uh-aside">
-        <p class="uh-copy uh-reveal" data-step="2">Small-batch stoneware thrown by hand and fired slowly in coastal clay.</p>
-        <div class="uh-actions uh-reveal" data-step="3">
-          <a href="#works" class="uh-cta">
-            <span>View works</span>
-            <span class="uh-cta-arrow" aria-hidden="true">→</span>
-          </a>
-          <div class="uh-switch" role="group" aria-label="Switch scene light">
-            <button type="button" class="uh-switch-btn" data-scene="daylight" aria-pressed="true">Daylight</button>
-            <button type="button" class="uh-switch-btn" data-scene="kiln" aria-pressed="false">Evening</button>
+      <div class="uh-editorial">
+        <h1 class="uh-title uh-reveal" data-step="1">Earth shaped for quiet rooms.</h1>
+        <div class="uh-aside">
+          <p class="uh-copy uh-reveal" data-step="2">Small-batch stoneware thrown by hand and fired slowly in coastal clay.</p>
+          <div class="uh-actions uh-reveal" data-step="3">
+            <a href="#works" class="uh-cta">
+              <span>View works</span>
+              <span class="uh-cta-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
+        </div>
+      </div>
+
+      <div class="uh-media-stage uh-reveal" data-step="2">
+        <div class="uh-media" aria-hidden="true">
+          <img id="scene-daylight" src="../templates/landing-pages/unslop-hero/assets/scene-daylight.jpg" alt="" data-active="true" loading="eager" decoding="sync" fetchpriority="high" />
+          <img id="scene-kiln" src="../templates/landing-pages/unslop-hero/assets/scene-kiln.jpg" alt="" data-active="false" loading="eager" decoding="async" />
+        </div>
+        <div class="uh-switch" role="group" aria-label="Switch scene light">
+          <button type="button" class="uh-switch-btn" data-scene="daylight" aria-pressed="true">Daylight</button>
+          <button type="button" class="uh-switch-btn" data-scene="kiln" aria-pressed="false">Evening</button>
         </div>
       </div>
     </div>
@@ -96,16 +107,16 @@
   <main>
     <section id="works" class="below uh-section-reveal">
       <div>
-        <h2>Quiet composition</h2>
-        <p>No decorative eyebrow, no competing pill stack, four locked font sizes, and full-bleed imagery anchored with intentional breathing room.</p>
+        <h2>Zero subject collision</h2>
+        <p>Typography, supporting copy, and the primary CTA inhabit a dedicated architectural rail — never piled onto the focal photograph.</p>
       </div>
       <div id="process">
-        <h2>Separate mobile frame</h2>
-        <p>Resize down to 375px to verify recomposed stacking order, adjusted portrait focal crop, and zero horizontal overflow.</p>
+        <h2>Collection navigation built in</h2>
+        <p>Tap Menu to open the FullScreenNav takeover while the editorial canvas gently scales back; Escape closes and restores focus.</p>
       </div>
       <div id="contact">
         <h2>Replay entrance</h2>
-        <p style="margin-bottom:16px">Inspect the 500ms optional preloader and 70ms staggered entrance reveal.</p>
+        <p style="margin-bottom:16px">Inspect the 480ms optional preloader and 70ms staggered entrance reveal.</p>
         <button id="replay-btn" type="button" class="replay">Replay hero reveal</button>
       </div>
     </section>
@@ -114,6 +125,9 @@
   <script>
     const hero = document.getElementById("hero");
     const pre = document.getElementById("preloader");
+    const menuBtn = document.getElementById("menu-btn");
+    const fsNav = document.getElementById("fs-nav");
+    const fsLinks = Array.from(fsNav.querySelectorAll(".uh-fs-link"));
     const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function runPreloader() {
@@ -123,6 +137,19 @@
     }
     runPreloader();
     document.getElementById("replay-btn").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); setTimeout(runPreloader, 120); });
+
+    function setMenu(open) {
+      hero.dataset.menuOpen = String(open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "Close" : "Menu";
+      fsNav.setAttribute("aria-hidden", String(!open));
+      fsLinks.forEach((l) => { l.tabIndex = open ? 0 : -1; });
+      if (open) requestAnimationFrame(() => fsLinks[0].focus());
+      else menuBtn.focus();
+    }
+    menuBtn.addEventListener("click", () => setMenu(hero.dataset.menuOpen !== "true"));
+    fsLinks.forEach((l) => l.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && hero.dataset.menuOpen === "true") setMenu(false); });
 
     const buttons = Array.from(document.querySelectorAll(".uh-switch-btn"));
     const imgs = { daylight: document.getElementById("scene-daylight"), kiln: document.getElementById("scene-kiln") };
@@ -134,14 +161,12 @@
       });
     });
 
-    // Reversible scroll parallax on media
     window.addEventListener("scroll", () => {
       if (reduced()) return;
-      const y = Math.min(80, window.scrollY * 0.14);
+      const y = Math.min(48, window.scrollY * 0.1);
       document.querySelector(".uh-media").style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
     }, { passive: true });
 
-    // Section reveal (reversible)
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle("is-in", e.isIntersecting));
     }, { threshold: 0.16 });

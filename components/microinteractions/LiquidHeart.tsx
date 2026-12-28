@@ -5,8 +5,8 @@ import type { LiquidHeartProps } from "./types";
 import "./microinteractions.css";
 
 /**
- * LiquidHeart — accessible favorite toggle that fills upward like liquid with
- * a small splash cue, then settles calmly.
+ * LiquidHeart — accessible favorite toggle that fills upward with an animated
+ * SVG liquid wave crest, tactile pop, and radial splash droplets, then settles calm.
  */
 export function LiquidHeart({
   pressed,
@@ -39,7 +39,9 @@ export function LiquidHeart({
       setSplashing(false);
       window.requestAnimationFrame(() => setSplashing(true));
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setSplashing(false), 300);
+      timerRef.current = window.setTimeout(() => setSplashing(false), 440);
+    } else {
+      setSplashing(false);
     }
   };
 
@@ -54,37 +56,40 @@ export function LiquidHeart({
       onClick={toggle}
     >
       <span className="gk-mi-heart-glyph" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22">
+        <span className="gk-mi-heart-ring" />
+        <svg viewBox="0 0 24 24" width="22" height="22" className="gk-mi-heart-svg">
           <defs>
             <clipPath id={clipId}>
-              <path d="M12 20.5s-7.2-4.6-9.1-8.7C1.5 8.8 3.2 5.3 6.8 5.1c1.9-.1 3.6.9 5.2 2.7 1.6-1.8 3.3-2.8 5.2-2.7 3.6.2 5.3 3.7 3.9 6.7-1.9 4.1-9.1 8.7-9.1 8.7z" />
+              <path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.1 17 2.8 13.4 2.8 8.9 2.8 5.9 5.1 3.7 7.9 3.7c1.7 0 3.2.8 4.1 2.1.9-1.3 2.4-2.1 4.1-2.1 2.8 0 5.1 2.2 5.1 5.2 0 4.5-4.3 8.1-8.4 11.4-.2.2-.5.3-.8.3z" />
             </clipPath>
           </defs>
+          <g clipPath={`url(#${clipId})`}>
+            <g className="gk-mi-heart-liquid">
+              <path
+                className="gk-mi-heart-wave"
+                d="M-24 6 Q-18 2 -12 6 T0 6 T12 6 T24 6 T36 6 T48 6 L48 30 L-24 30 Z"
+                fill="currentColor"
+              />
+            </g>
+          </g>
           <path
-            d="M12 20.5s-7.2-4.6-9.1-8.7C1.5 8.8 3.2 5.3 6.8 5.1c1.9-.1 3.6.9 5.2 2.7 1.6-1.8 3.3-2.8 5.2-2.7 3.6.2 5.3 3.7 3.9 6.7-1.9 4.1-9.1 8.7-9.1 8.7z"
+            d="M12 20.6c-.3 0-.6-.1-.8-.3C7.1 17 2.8 13.4 2.8 8.9 2.8 5.9 5.1 3.7 7.9 3.7c1.7 0 3.2.8 4.1 2.1.9-1.3 2.4-2.1 4.1-2.1 2.8 0 5.1 2.2 5.1 5.2 0 4.5-4.3 8.1-8.4 11.4-.2.2-.5.3-.8.3z"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.75"
-          />
-          <rect
-            x="0"
-            y="0"
-            width="24"
-            height="24"
-            fill="currentColor"
-            clipPath={`url(#${clipId})`}
-            className="gk-mi-heart-liquid"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
           />
         </svg>
-        <svg viewBox="0 0 32 32" className="gk-mi-heart-splash">
-          <circle cx="16" cy="3" r="1.6" fill="currentColor" />
-          <circle cx="5" cy="10" r="1.4" fill="currentColor" />
-          <circle cx="27" cy="10" r="1.4" fill="currentColor" />
-          <circle cx="9" cy="28" r="1.3" fill="currentColor" />
-          <circle cx="23" cy="28" r="1.3" fill="currentColor" />
+        <svg viewBox="0 0 36 36" className="gk-mi-heart-splash">
+          <circle cx="18" cy="3" r="1.8" fill="currentColor" />
+          <circle cx="5" cy="11" r="1.6" fill="currentColor" />
+          <circle cx="31" cy="11" r="1.6" fill="currentColor" />
+          <circle cx="6" cy="25" r="1.5" fill="currentColor" />
+          <circle cx="30" cy="25" r="1.5" fill="currentColor" />
+          <circle cx="18" cy="33" r="1.5" fill="currentColor" />
         </svg>
       </span>
-      {typeof count === "number" && <span>{count}</span>}
+      {typeof count === "number" && <span className="gk-mi-heart-count">{count}</span>}
     </button>
   );
 }
