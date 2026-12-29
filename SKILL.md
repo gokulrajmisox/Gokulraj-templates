@@ -1,6 +1,6 @@
 ---
 name: gokulraj-templates
-description: Frontend design intelligence library, Interactive UI Component Arsenal (137 entries incl. 10 Named Micro-Interactions, Global Halftone, Unslop Hero & App Hierarchy Dashboard), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 275 reusable templates (including 20 individually indexed full-page 3D worlds from dioramas-main). Enforces direct template reuse, cinematic scroll-driven 3D storytelling (no OrbitControls/spinning viewers), zero technical leakage (Rule #0D), transitions between every section, named design/motion decisions (Section 36), and the 5-rule monumental halftone subject-overlap hero. Governed by frontend-craft-director.
+description: Frontend design intelligence library, Interactive UI Component Arsenal (137 entries incl. Desktop & Mobile Navigation, Buttons, Cards, Page Transitions, 10 Named Micro-Interactions, Global Halftone, Unslop Hero & App Hierarchy Dashboard), 406 visually verified production GLBs (343 photoreal + 63 stylized), and 275 reusable templates. Enforces flexible UI visual direction (existing templates first, other intentional styles allowed when templates aren't enough), strict UX rules only, and strict adoption of real library components, mobile & desktop navigations, buttons, cards, page/section transitions, and animations, plus zero technical leakage (Rule #0D). Governed by frontend-craft-director.
 ---
 
 # Gokulraj Templates — Frontend Design, Component Arsenal & 3D Asset Ecosystem
@@ -11,12 +11,25 @@ Always query this library's **JSON registries** and **USE the selected template 
 
 ---
 
-## RULE #0 (HIGHEST PRIORITY): Use the Template Directly + Preserve User Content
+## RULE #0 (HIGHEST PRIORITY): Clear 3-Tier Rule Scope + Preserve User Content
 
-**CHANGE THE DESIGN, NOT THE BUSINESS — AND ACTUALLY USE THE TEMPLATE.**
+**CHANGE THE DESIGN, NOT THE BUSINESS — FLEXIBLE UI, STRICT UX, STRICT REAL COMPONENTS & MOTION.**
 
-- **DO NOT** merely "refer to" a template and then hand-code a different flat layout from scratch.
-- **DO** open the matched template's actual layout, CSS, animations, 3D rig, and components, and **update the user's real business content inside it**.
+1. **UI / Visual Style is OPEN & FLEXIBLE (Templates First → Other Styles Only When Templates Aren't Enough):**
+   - We can design **any UI aesthetic, layout, or visual direction** that fits the user's brand — never lock every site into one rigid look or single hero formula.
+   - **First:** Search this repository's templates (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, `templates/`) and **open and reuse a matching template directly** — updating the user's real business content, branding, and images inside it rather than hand-coding a flat page from scratch.
+   - **Only when existing templates are not enough:** Freely build with **other intentional visual styles** (editorial, luxury minimal, Swiss/brutalist, halftone photo-into-paper, kinetic typography, interactive 3D/WebGL, dashboard/SaaS, experimental art direction, etc.). Reject only generic, low-effort AI slop.
+2. **STRICT RULES APPLY TO UX ONLY (Non-Negotiable Across Every UI Style):**
+   - Strict rules govern **UX — not arbitrary UI aesthetics**: clear hierarchy & 1-second primary action, the 15 UX laws (`skills/design-intelligence/SKILL.md`), zero text/subject-face collision, separate mobile (`375px`, zero horizontal overflow, thumb reach) & desktop recomposition, `>=44px` tap targets, full keyboard & ARIA accessibility, `prefers-reduced-motion: reduce`, zero CLS, form & error-recovery hygiene, content preservation, HDR real imagery default, and zero technical leakage (Rule #0D).
+3. **STRICTLY USE REAL COMPONENTS, NAVIGATIONS (MOBILE & DESKTOP), BUTTONS, CARDS, PAGE & SECTION TRANSITIONS & ANIMATIONS:**
+   - Whether starting from an existing template **or** another custom UI style, **STRICTLY adopt and theme real implementations from `components/`** (via CSS variables — never leave browser-default widgets or abrupt stacked boxes):
+     - **Desktop Navigation:** `components/navigation/` (`FullScreenNav`, `MorphingNav`, `ExpandingNotchNav`, `TopDrawerNav`, `PageSwitcherNav`, `ExpandingBarNav`, `BottomFloatingNav`, `SmartHeader`).
+     - **Mobile Navigation:** `components/tab-bar/` (`ShrinkingTabBar`, `FloatingPillTabBar`, `GrowingMenuTabBar`, `SwipeTabs`, `AnimatedIconTabs`, `BottomSearchBar`, `PushDrawer`, `HoldForShortcuts`, `CollapsingTitle`, `SwipeBackAnywhere`) + responsive drawers/sheets.
+     - **Buttons:** `components/buttons/` (magnetic, liquid, gooey, animated-border, text-swap, arrow-reveal, icon-transition, 3D tactile, elastic, loading, toggle — with hover, `:active` `scale(0.97)`, `:focus-visible`, disabled/loading, and real actions).
+     - **Cards:** `components/cards/` (3D tilt, perspective, spotlight, image-reveal, magnetic, flip, expandable, stacking, scroll-driven, parallax, editorial/product/pricing/profile/video/before-after).
+     - **Page Transitions:** `components/page-transitions/` (`BendingImages`, `ScribbleReveal`, `ClipReveal`, `FadeSweep`, `ColorStack`, `DiagonalClipReveal`, `LogoCover` — interruptible, instant under reduced motion).
+     - **Section Transitions:** Reversible scroll-linked transitions between **every section** (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back, Shared Elements).
+     - **Animations, Cursors, Micro-interactions & Primitives:** `components/microinteractions/` (all 10 named specs incl. `LiquidHeart`, `GlidingTabs`, `ToggleSquash`, `HoldToDelete`, `MenuFromButton`, `SkeletonHandoff`, `ButtonToProgress`, `SearchUnroll`, `DragTiltCard`, `ElasticPull`), `components/cursors/`, `components/primitives/`, `components/showcase/`, `components/typography/`, `components/ecommerce/`, `components/data-table/`, plus `components/halftone/` and `components/3d-interactions/` where fitting.
 
 Whenever someone requests a website redesign from a URL, repository, or existing frontend:
 
@@ -33,7 +46,7 @@ Whenever someone requests a website redesign from a URL, repository, or existing
 | Genuine testimonials | Template testimonial section |
 | Original CTA & contact details | Template CTA / contact |
 
-3. **Reuse priority order:** Existing Gokulraj template (used directly) → Existing UI Arsenal component → Verified open-source component → Custom code only when necessary.
+3. **Reuse priority order:** Existing Gokulraj template (used directly) → Other intentional UI style (when templates aren't enough) paired strictly with existing UI Arsenal components → Verified open-source component → Custom code only when necessary.
 4. **Image replacement intelligence:** Match original images to slots by purpose (`hero → hero`, `team → team`, `product → product`, `portfolio → portfolio`). Only run the Intelligent Image Fallback Engine when a slot is missing or broken.
 5. **Strict prohibitions:**
    - NEVER invent company info, fake testimonials, stats, pricing, or team members.
@@ -66,7 +79,7 @@ See [`documentation/selective-adoption.md`](documentation/selective-adoption.md)
 
 ---
 
-## RULE #0C (MANDATORY): Cinematic 3D Storytelling, Every-Section Transitions & Hero Composition
+## RULE #0C (MANDATORY): Cinematic 3D Storytelling, Every-Section Transitions & Flexible Hero Direction
 
 See full implementation specs: [`documentation/mandatory-template-hero-3d-rules.md`](documentation/mandatory-template-hero-3d-rules.md) and [`documentation/3d-web-experience-director.md`](documentation/3d-web-experience-director.md).
 
@@ -77,9 +90,10 @@ See full implementation specs: [`documentation/mandatory-template-hero-3d-rules.
 2. **Intentional, reversible scroll behavior & transitions between EVERY section (no abrupt stacked boxes):**
    - Pin the 3D scene when appropriate while typography and content move around it. Connect scroll progress to camera waypoints, object transformations, lighting, shaders, and environmental effects using smooth interpolation/damping (`damp()` / single master scrubbed GSAP timeline writing to mutable state for zero React re-renders).
    - Make every animation **reversible when scrolling backwards**, coordinate typography, imagery, and 3D motion, avoid abrupt camera jumps or disconnected animations, and connect adjacent sections with intentional scroll-linked transitions (Animated Edges, Fullscreen Takeover, Seamless Blend, Typography Zoom, Expanding Panel, Push-Back Effect, or Shared Elements) while keeping native browser scroll functional.
-3. **Hero Design Priority (Real Awwwards Templates First 85–95% → Editorial Halftone Photo-Into-Paper Fallback):**
-   - **MANDATORY — Use Real Awwwards Templates Directly:** Before designing any hero or landing page, open and directly adopt the actual hero structure, typography scale, CSS, and motion choreography from a real Awwwards template in this repo's **`01-awwwards-clones/`**, **`02-apple-product/`**, **`03-fashion-agency/`**, or **`05-hidden-gems/`** collections (e.g., `01-awwwards-clones/rejouice-agency`, `01-awwwards-clones/cynthia-ugwu-locomotive`, `03-fashion-agency/wibe-fashion-studio`, `01-awwwards-clones/dennis-snellenberg-clone`, `01-awwwards-clones/zentry-award-winning-clone`, `01-awwwards-clones/fizzi-3d-soda`, `02-apple-product/iphone-15-jsm`, `05-hidden-gems/basement-scrollytelling`) — preserving ~85–95% of its architectural grammar and swapping in the user's real brand, content, palette, and HDR photography. **Never hand-build a generic 2-column SaaS split-screen hero with left-stacked text + a right rounded-rectangle photo box for editorial, artist, fashion, portfolio, or brand websites.**
-   - **Fallback ONLY when no suitable existing Awwwards hero fits — Editorial Halftone Hero (5 characteristics):**
+3. **Hero Design Priority (Existing Templates First → Other Intentional Visual Styles When Templates Aren't Enough):**
+   - **First — Use Real Templates Directly:** Search and directly adopt a matching template from this repo's **`01-awwwards-clones/`**, **`02-apple-product/`**, **`03-fashion-agency/`**, **`04-gaming/`**, **`05-hidden-gems/`**, **`06-saas-modern/`**, **`07-new-batch/`**, or **`templates/`** collections (e.g., `01-awwwards-clones/rejouice-agency`, `01-awwwards-clones/cynthia-ugwu-locomotive`, `03-fashion-agency/wibe-fashion-studio`, `01-awwwards-clones/dennis-snellenberg-clone`, `01-awwwards-clones/zentry-award-winning-clone`, `01-awwwards-clones/fizzi-3d-soda`, `02-apple-product/iphone-15-jsm`, `05-hidden-gems/basement-scrollytelling`) — preserving ~85–95% of its architectural grammar and swapping in the user's real brand, content, palette, and HDR photography.
+   - **When existing templates are not enough — Other UI Styles Allowed:** Freely design another intentional visual style (editorial lookbook, luxury minimal, Swiss/brutalist, kinetic typography, interactive 3D/WebGL, experimental art direction, or the **Editorial Halftone Photo-Into-Paper** style below). **Never** default to lazy generic AI slop (e.g., a generic 2-column SaaS split-screen hero with left-stacked boilerplate text + right rounded-rectangle photo box on editorial/artist/fashion/brand sites).
+   - **Optional Style Option — Editorial Halftone Hero (when halftone art direction fits):**
      - **Oversized edge/corner-anchored photo:** Dominates the composition (`90svh–100svh`), never a small rectangular pasted card.
      - **Huge heavy serif title:** Monumental magazine-cover scale (`clamp(4rem, 13vw, 13rem)`), weight `700–900`, tight tracking/leading.
      - **Photo-derived color palette:** Sample background, ink, shadows, and accent tokens straight from the actual photograph.

@@ -4,11 +4,16 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 
 ---
 
-## 1. USE THE TEMPLATE DIRECTLY — Do NOT "Refer To It" and Rebuild From Scratch
+## 1. Clear 3-Tier Rule Scope: Flexible UI (Templates First → Other Styles) · Strict UX Only · Strict Real Components
 
-- **Wrong:** Reading a template name, then writing a brand-new generic HTML/React page with safe rectangular boxes.
-- **Right:** Pick the exact matching template from `registry/templates-index.json`, **open and reuse its actual source files, layout, CSS, motion timelines, and components**, and **swap in the user's real business content, branding, copy, pricing, navigation, and images**.
-- Do NOT rewrite the layout, spacing rhythm, typography hierarchy, or animation choreography from scratch. Only replace the user's business info and adapt colors/media to match their real assets.
+- **UI / Visual Style is OPEN & FLEXIBLE:** We can build any visual style that fits the brand — never lock every site into one rigid look.
+  - **Step 1 — Use matching templates directly:** Pick a matching template from `registry/templates-index.json` (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, `templates/`), **open and reuse its actual source files, layout, CSS, motion timelines, and components**, and swap in the user's real business content, branding, copy, pricing, navigation, and images.
+  - **Step 2 — Use other visual styles ONLY when existing templates are not enough:** If no existing template matches the desired concept or domain, freely build with another intentional visual style (editorial, luxury minimal, Swiss/brutalist, halftone photo-into-paper, kinetic typography, interactive 3D/WebGL, dashboard/SaaS, experimental art direction, etc.). Reject only generic low-effort AI slop.
+- **Strict rules apply to UX ONLY:** Visual hierarchy, 15 UX laws, zero text/subject-face collision, separate mobile (`375px`, zero horizontal overflow, thumb reach) & desktop recomposition, `>=44px` tap targets, keyboard & ARIA accessibility, `prefers-reduced-motion`, zero CLS, form hygiene, content preservation, HDR photography default, and zero technical leakage (Rule #0D).
+- **STRICTLY use real library components & motion across EVERY site (whether template-based or custom UI style):**
+  - **Desktop Navigation (`components/navigation/`):** `FullScreenNav`, `MorphingNav`, `ExpandingNotchNav`, `TopDrawerNav`, `PageSwitcherNav`, `ExpandingBarNav`, `BottomFloatingNav`, `SmartHeader`.
+  - **Mobile Navigation (`components/tab-bar/`):** `ShrinkingTabBar`, `FloatingPillTabBar`, `GrowingMenuTabBar`, `SwipeTabs`, `AnimatedIconTabs`, `BottomSearchBar`, `PushDrawer`, `HoldForShortcuts`, `CollapsingTitle`, `SwipeBackAnywhere`.
+  - **Buttons (`components/buttons/`), Cards (`components/cards/`), Page Transitions (`components/page-transitions/`), Section Transitions (Section 3 below), Micro-interactions (`components/microinteractions/`), Cursors (`components/cursors/`), Primitives (`components/primitives/`), Showcase (`components/showcase/`), Typography (`components/typography/`), E-commerce (`components/ecommerce/`), Data Tables (`components/data-table/`).** Customize via CSS variables to match the chosen UI style.
 
 ---
 
@@ -38,14 +43,14 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 
 ---
 
-## 4. Hero Composition Priority: Real Awwwards Templates First (85–95%) → Editorial Halftone Photo-Into-Paper Fallback
+## 4. Hero Composition Priority: Existing Templates First → Other Intentional UI Styles When Templates Aren't Enough
 
-**Priority order:** (1) Open and directly adopt a real Awwwards template hero from this repository's **`01-awwwards-clones/`**, **`02-apple-product/`**, **`03-fashion-agency/`**, or **`05-hidden-gems/`** collections (`85–95%` preserved composition, typography scale, motion, proportions) → (2) Adapt `templates/landing-pages/unslop-hero/` (modeled on `01-awwwards-clones/rejouice-agency`) → (3) **Only when no suitable existing Awwwards hero fits**, build a custom **Editorial Halftone Hero: Photo-Into-Paper Composition** with all five characteristics below (halftone is a fallback art direction, **not** mandatory on every website).
+**Priority order:** (1) Open and directly adopt a matching template hero from this repository's **`01-awwwards-clones/`**, **`02-apple-product/`**, **`03-fashion-agency/`**, **`04-gaming/`**, **`05-hidden-gems/`**, **`06-saas-modern/`**, **`07-new-batch/`**, or **`templates/`** collections (`85–95%` preserved composition, typography scale, motion, proportions) → (2) Adapt `templates/landing-pages/unslop-hero/` (modeled on `01-awwwards-clones/rejouice-agency`) → (3) **When existing templates are not enough**, freely craft another intentional visual style (editorial lookbook, luxury minimal, Swiss/brutalist, kinetic typography, interactive 3D/WebGL, experimental art direction, or the **Editorial Halftone Photo-Into-Paper** style below).
 
-**Banned Hero Anti-Pattern (Hard Rule):**
-- **NEVER** build a generic 2-column SaaS split-screen hero (left-stacked headline/paragraph/buttons + right rounded-rectangle photo box) for editorial, artist, music, fashion, luxury, portfolio, or brand websites. Always inspect and reuse real Awwwards hero architectures instead:
+**Banned Anti-Pattern (Hard Rule):**
+- **NEVER** default to generic, low-effort AI slop — such as a boilerplate 2-column SaaS split-screen hero (left-stacked headline/paragraph/buttons + right rounded-rectangle photo box) on editorial, artist, music, fashion, luxury, portfolio, or brand websites.
 
-| Project Domain | Verified Awwwards Template Source in Repo | Hero Grammar to Adopt Directly |
+| Project Domain | Verified Awwwards / Template Source in Repo | Hero Grammar to Adopt Directly |
 |---|---|---|
 | Artist, agency, brand flagship | `01-awwwards-clones/rejouice-agency` | `100svh` full-bleed poster media, floating minimal header + `FullScreenNav`, colossal edge-to-edge bottom letter-by-letter wordmark, immediate `#txt-wrapper` editorial statement below fold |
 | Creative / personal portfolio | `01-awwwards-clones/cynthia-ugwu-locomotive` or `01-awwwards-clones/dennis-snellenberg-clone` | Monumental typographic hero, magnetic interactive hover-image work rows, magnetic circular cursor |
@@ -53,7 +58,7 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 | Interactive entertainment / campaign | `01-awwwards-clones/zentry-award-winning-clone` or `01-awwwards-clones/fizzi-3d-soda` | Clip-path kinetic media frames, bold display scale, choreographed scroll reveals |
 | Product flagship & storytelling | `02-apple-product/iphone-15-jsm` or `05-hidden-gems/basement-scrollytelling` | Full-bleed dark/light studio product canvas, scroll-linked narrative chapters |
 
-**Editorial Halftone Photo-Into-Paper Fallback (ONLY when no Awwwards template hero fits):**
+**Optional Style Option — Editorial Halftone Photo-Into-Paper (use when halftone art direction fits, not mandatory on every site):**
 
 | # | Photo-Into-Paper Fallback Rule | Implementation Standard |
 |---|---|---|
