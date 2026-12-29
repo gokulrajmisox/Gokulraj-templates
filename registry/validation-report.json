@@ -1,5 +1,5 @@
 {
-  "validatedAt": "2026-12-25T15:06:55.404Z",
+  "validatedAt": "2026-12-29T17:25:31.892Z",
   "status": "PASS",
   "errorCount": 0,
   "warningCount": 0,
@@ -15,19 +15,21 @@
       "assetsMissing": 0
     },
     "skills": {
-      "found": 5,
-      "valid": 5,
+      "found": 7,
+      "valid": 7,
       "files": [
         "SKILL.md",
+        "skills/design-intelligence/SKILL.md",
         "skills/frontend-design-intelligence/SKILL.md",
         "skills/motion-choreography/SKILL.md",
+        "skills/seo-longtail/SKILL.md",
         "skills/threejs-asset-reuse/SKILL.md",
         "skills/token-efficient-discovery/SKILL.md"
       ]
     },
     "markdownLinks": {
-      "filesChecked": 17,
-      "linksChecked": 63,
+      "filesChecked": 30,
+      "linksChecked": 102,
       "linksBroken": 0
     },
     "envFiles": {

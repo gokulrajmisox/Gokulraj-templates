@@ -7,7 +7,7 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 ## 1. Clear 3-Tier Rule Scope: Flexible UI (Templates First → Other Styles) · Strict UX Only · Strict Real Components
 
 - **UI / Visual Style is OPEN & FLEXIBLE:** We can build any visual style that fits the brand — never lock every site into one rigid look.
-  - **Step 1 — Use matching templates directly:** Pick a matching template from `registry/templates-index.json` (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, `templates/`), **open and reuse its actual source files, layout, CSS, motion timelines, and components**, and swap in the user's real business content, branding, copy, pricing, navigation, and images.
+  - **Step 1 — Use matching templates directly (Zero Hero Repetition):** Query `registry/templates-index.json` (`scripts/search-registry.mjs`) across all **275 indexed templates** (`01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, `templates/`), **open and reuse the selected template's actual source files, hero layout, image count, CSS, motion timelines, and components**, and swap in the user's real business content, branding, copy, pricing, navigation, and images. **Never** stamp one default 2–3 image rotating poster switcher (`UnslopHero` / `rejouice-agency`) onto every website.
   - **Step 2 — Use other visual styles ONLY when existing templates are not enough:** If no existing template matches the desired concept or domain, freely build with another intentional visual style (editorial, luxury minimal, Swiss/brutalist, halftone photo-into-paper, kinetic typography, interactive 3D/WebGL, dashboard/SaaS, experimental art direction, etc.). Reject only generic low-effort AI slop.
 - **Strict rules apply to UX ONLY:** Visual hierarchy, 15 UX laws, zero text/subject-face collision, separate mobile (`375px`, zero horizontal overflow, thumb reach) & desktop recomposition, `>=44px` tap targets, keyboard & ARIA accessibility, `prefers-reduced-motion`, zero CLS, form hygiene, content preservation, HDR photography default, and zero technical leakage (Rule #0D).
 - **STRICTLY use real library components & motion across EVERY site (whether template-based or custom UI style):**
@@ -43,20 +43,38 @@ These rules exist to stop AI agents from **merely referencing** a template and r
 
 ---
 
-## 4. Hero Composition Priority: Existing Templates First → Other Intentional UI Styles When Templates Aren't Enough
+## 4. Hero Composition Priority: Diverse Real Templates First (Zero Hero Repetition) → Other Intentional UI Styles When Templates Aren't Enough
 
-**Priority order:** (1) Open and directly adopt a matching template hero from this repository's **`01-awwwards-clones/`**, **`02-apple-product/`**, **`03-fashion-agency/`**, **`04-gaming/`**, **`05-hidden-gems/`**, **`06-saas-modern/`**, **`07-new-batch/`**, or **`templates/`** collections (`85–95%` preserved composition, typography scale, motion, proportions) → (2) Adapt `templates/landing-pages/unslop-hero/` (modeled on `01-awwwards-clones/rejouice-agency`) → (3) **When existing templates are not enough**, freely craft another intentional visual style (editorial lookbook, luxury minimal, Swiss/brutalist, kinetic typography, interactive 3D/WebGL, experimental art direction, or the **Editorial Halftone Photo-Into-Paper** style below).
+**Hard Anti-Repetition Rule (STOP using one hero style for every site):**
+- **NEVER** stamp the same hero layout onto different websites.
+- Specifically, do **NOT** default to a **2–3 image rotating background switcher + bottom wordmark + side dot rail** (`templates/landing-pages/unslop-hero/` / `01-awwwards-clones/rejouice-agency` poster pattern) for every project. `UnslopHero` is **only 1 of 275 templates** in this repository — NOT the default hero formula.
+- Most great templates use **one single decisive hero photograph**, monumental typography + interactive work rows, a magazine/editorial grid, a 3D/WebGL scene, a dark SaaS product canvas, a split editorial spread, or an architectural minimal hero. Add a multi-image hero switcher **only** when the selected template or user explicitly wants scene switching.
 
-**Banned Anti-Pattern (Hard Rule):**
+**Mandatory 3-Step Hero Selection Workflow:**
+1. **Query the 275-template registry first:** Run `node scripts/search-registry.mjs --query "<domain>" --limit 10` (or inspect `registry/templates-index.json`) across `01-awwwards-clones/`, `02-apple-product/`, `03-fashion-agency/`, `04-gaming/`, `05-hidden-gems/`, `06-saas-modern/`, `07-new-batch/`, and `templates/`.
+2. **Shortlist 2–3 genuinely distinct hero archetypes & open real source files:** Read the chosen template's actual hero `entryFiles` (`--info <template-id>`) and adopt **that template's real hero structure, typography placement, motion, and image count** (`85–95%` preserved composition).
+3. **Only when existing templates are not enough:** Freely craft another intentional visual style (editorial lookbook, luxury minimal, Swiss/brutalist, kinetic typography, interactive 3D/WebGL, experimental art direction, or the **Editorial Halftone Photo-Into-Paper** style below).
+
+**Banned Anti-Patterns (Hard Rules):**
+- **NEVER** recycle one 3-image rotating poster hero across unrelated websites just because it is familiar.
 - **NEVER** default to generic, low-effort AI slop — such as a boilerplate 2-column SaaS split-screen hero (left-stacked headline/paragraph/buttons + right rounded-rectangle photo box) on editorial, artist, music, fashion, luxury, portfolio, or brand websites.
 
-| Project Domain | Verified Awwwards / Template Source in Repo | Hero Grammar to Adopt Directly |
-|---|---|---|
-| Artist, agency, brand flagship | `01-awwwards-clones/rejouice-agency` | `100svh` full-bleed poster media, floating minimal header + `FullScreenNav`, colossal edge-to-edge bottom letter-by-letter wordmark, immediate `#txt-wrapper` editorial statement below fold |
-| Creative / personal portfolio | `01-awwwards-clones/cynthia-ugwu-locomotive` or `01-awwwards-clones/dennis-snellenberg-clone` | Monumental typographic hero, magnetic interactive hover-image work rows, magnetic circular cursor |
-| Fashion & editorial lookbook | `03-fashion-agency/wibe-fashion-studio` | Full-bleed campaign frame, sculptural serif typography, horizontal lookbook showcase |
-| Interactive entertainment / campaign | `01-awwwards-clones/zentry-award-winning-clone` or `01-awwwards-clones/fizzi-3d-soda` | Clip-path kinetic media frames, bold display scale, choreographed scroll reveals |
-| Product flagship & storytelling | `02-apple-product/iphone-15-jsm` or `05-hidden-gems/basement-scrollytelling` | Full-bleed dark/light studio product canvas, scroll-linked narrative chapters |
+### Verified 10-Archetype Hero Diversity Matrix (All Paths Verified in `registry/templates-index.json`)
+
+Pick the hero archetype that genuinely fits the project — never force every brand into Row 10:
+
+| # | Hero Archetype & Domain | Verified Template Sources in Repo | Distinct Hero Grammar (NOT a 3-Image Switcher) |
+|---|---|---|---|
+| **1** | **Fashion & Editorial Lookbook** | `03-fashion-agency/wibe-fashion-studio`, `01-awwwards-clones/chanirulk-vestiaire`, `01-awwwards-clones/chanirulk-ranboo-fashion`, `01-awwwards-clones/elegant-cologne-gsap` | Single sculptural editorial campaign visual, luxury serif title choreography, horizontal/scroll lookbook rhythm |
+| **2** | **Editorial Magazine & Print Grid** | `01-awwwards-clones/chanirulk-miranda-paper`, `01-awwwards-clones/chanirulk-moheim` | Multi-column newspaper/magazine masthead, framed print photography, bold typographic contrast |
+| **3** | **Creative / Personal Portfolio (Typographic)** | `01-awwwards-clones/cynthia-ugwu-locomotive`, `01-awwwards-clones/dennis-snellenberg-clone` | Monumental display typography + clean single portrait or open negative space, magnetic hover-image work rows |
+| **4** | **Kinetic Creative Agency** | `07-new-batch/obys-agency-sheryjs`, `07-new-batch/lazarev-agency-clone`, `07-new-batch/refokus-clone`, `01-awwwards-clones/exoape-clone`, `06-saas-modern/k72-agency-clone` | Oversized animated headline lines, interactive hover/shader reveal media, bold index-led studio composition |
+| **5** | **Dark / Modern SaaS & Developer Tools** | `01-awwwards-clones/frontendfyi-linear-rebuild`, `06-saas-modern/vercel-homepage-clone`, `06-saas-modern/xora-saas-jsm` | Crisp product UI stage / atmospheric lighting, disciplined type hierarchy, single high-contrast primary action |
+| **6** | **Flagship 3D Product & Hardware Storytelling** | `02-apple-product/iphone-15-jsm`, `02-apple-product/apple-vision-pro-2`, `03-fashion-agency/adidas-awwwards`, `01-awwwards-clones/fizzi-3d-soda`, `06-saas-modern/suburbia-3d-skateboard` | Single hero product or real-time 3D/canvas stage with scroll-linked camera chapters & clean studio lighting |
+| **7** | **Gaming, Entertainment & Kinetic Campaigns** | `01-awwwards-clones/sanidhyy-zentry-three`, `04-gaming/zentry-gaming-clone`, `01-awwwards-clones/lusion-clone` | Interactive clip-path / polygonal video frames, kinetic display typography, WebGL/scroll choreography |
+| **8** | **Hospitality, Food & Lifestyle Storytelling** | `06-saas-modern/cocktails-gsap-jsm`, `06-saas-modern/elementis-clone`, `01-awwwards-clones/lightship-rv` | Atmospheric single-scene storytelling, smooth editorial pacing, tactile photography & scroll-driven reveals |
+| **9** | **Architecture, Spatial & Cinematic 3D Worlds** | `01-awwwards-clones/chanirulk-we-on-architectural`, `01-awwwards-clones/dioramas-main`, `05-hidden-gems/basement-scrollytelling` | Architectural minimal framing or continuous scroll-driven 3D world journeys |
+| **10** | **Full-Bleed Poster + Optional Scene Switch (1 of 10 — NOT Default)** | `01-awwwards-clones/rejouice-agency`, `templates/landing-pages/unslop-hero/` | `100svh` full-bleed poster media + bottom edge-to-edge wordmark (use ONLY when a poster hero genuinely fits; scene switcher stays optional) |
 
 **Optional Style Option — Editorial Halftone Photo-Into-Paper (use when halftone art direction fits, not mandatory on every site):**
 
