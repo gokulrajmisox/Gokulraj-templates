@@ -1,10 +1,13 @@
 # Interactive UI Component Arsenal
 
-Searchable source of truth: [`../components/catalog.json`](../components/catalog.json) (`194` entries).
-Interactive browser gallery: [`../previews/index.html`](../previews/index.html) · Craft UX & Specimens Showcase: [`../previews/craft-ux-arsenal.html`](../previews/craft-ux-arsenal.html).
+Searchable source of truth: [`../components/catalog.json`](../components/catalog.json) (`236` entries).
+Interactive browser gallery: [`../previews/index.html`](../previews/index.html) · Craft UX Showcase: [`../previews/craft-ux-arsenal.html`](../previews/craft-ux-arsenal.html) · Detail Layer &amp; 3D Worlds Showcase: [`../previews/detail-and-3d-worlds.html`](../previews/detail-and-3d-worlds.html).
 
 ## Collections
 
+- **Scroll-Driven 3D (`components/scroll-3d/`)** ([`../components/scroll-3d/README.md`](../components/scroll-3d/README.md)) — `ScrollCameraScene`, `StationsScene`, `VelocityGrid`, `RefractiveHero` (4 fallback tiers, verified Three.js `MeshPhysicalMaterial` presets, off-screen & hidden-tab pause, HTML LCP-first).
+- **Bounded 3D World Website Templates (`templates/3d-experiences/worlds/`)** ([`../templates/3d-experiences/worlds/README.md`](../templates/3d-experiences/worlds/README.md)) — `WorldShell`, `IslandPortfolio`, `CitySitemap`, `MuseumHall`, `LandscapeDiorama` (`ENTER WORLD` gate, persistent 2D chrome, discrete moods, 10 droppable layers, full DOM parity).
+- **Premium Detail Layer Addendum (`components/detail-layer/`, `components/cursors/CursorAddendum.tsx`, `components/page-transitions/PixelWaveTransition.tsx` & `SafeViewTransition.ts`, `components/specimens/MicroInteractionAddendum.tsx`)** — `StickyStack`, `ExpandingPanel`, `PinnedSwap`, `SectionEdge`, `WordOpacityManifesto`, `InnerImageParallax`, `ColumnWrapGallery`, `FloatingOverText`, `DataSpeedLayer`, `ScrollProgressBar` (`scaleX`), `PinnedCarousel`, `CountUpStat`, `EntranceVariant`, `SvgMaskReveal`, `TypeAsMaskHero`, `PixelStepReveal`, `KeyholeIntro`, `PixelWaveTransition`, `startSafeViewTransition`, 7 whitelisted Cursor Addendum patterns, and Micro-Interactions + Inbox Suite.
 - **Footer Module (7 Last-Impression Patterns)** ([`../components/footers/`](../components/footers/README.md)) — `HiddenDashboardFooter`, `IllustratedSceneFooter`, `ParticleLogoFooter`, `LiftUpWordmarkFooter`, `ZoomOutRevealFooter`, `WebGLCursorLightFooter` (DPR cap + static fallback), and `SelfOpeningMenuFooter` (never traps focus).
 - **Waiting / Loader Module (16 Code-Drawn Specimens)** ([`../components/loaders/`](../components/loaders/README.md)) — Pure CSS/SVG specimens (`CometRingLoader` through `NewtonsCradleLoader`) with `useDelayedVisibility` `<300ms` flash guard, `aria-busy`, polite live status, and static reduced-motion fallback.
 - **Transition, Button Feedback & Object-Metaphor Specimens** ([`../components/specimens/`](../components/specimens/README.md)) — 9 Named Transitions (`DarkModeWipe`, `TextDecode`, `DragLiftList`, `AvatarFanOut`, `ToastStack`, `SwipeActionRow`, `CheckmarkDraw`, `CarouselDepth`, `DeleteCollapseList`), grouped button feedback taxonomy, and 7 showcase-only `ObjectMetaphorToggle` switches.

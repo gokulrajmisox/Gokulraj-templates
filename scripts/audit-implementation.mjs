@@ -279,6 +279,23 @@ add(
   craftIssues.length > 0 ? `Review: ${craftIssues.join("; ")}.` : ""
 );
 
+// 12. Duplicate view-transition-name Lint Check (FCD Section 39.2)
+const vtCounts = new Map();
+for (const m of allText.matchAll(/view-transition-name\s*:\s*([a-zA-Z0-9_-]+)/g)) {
+  const name = m[1].trim();
+  if (name === "none" || name === "match-element" || name === "inherit" || name === "initial") continue;
+  vtCounts.set(name, (vtCounts.get(name) || 0) + 1);
+}
+const dupVtNames = Array.from(vtCounts.entries()).filter(([, count]) => count > 1).map(([name, count]) => `${name} (${count}x)`);
+add(
+  "View Transition Names (Sec 39.2)",
+  dupVtNames.length > 0 ? "FAIL" : "PASS",
+  dupVtNames.length > 0 ? `Duplicate view-transition-name(s): ${dupVtNames.join(", ")}` : `${vtCounts.size} unique view-transition-name(s), 0 duplicates`,
+  dupVtNames.length > 0
+    ? "Duplicate view-transition-name silently aborts View Transitions — use view-transition-name: match-element + view-transition-class for repeated cards."
+    : ""
+);
+
 const summary = {
   target: targetPath,
   filesScanned: files.length,

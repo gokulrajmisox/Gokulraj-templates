@@ -28,3 +28,13 @@ export type {
   ObjectMetaphorKind,
   ObjectMetaphorToggleProps,
 } from "./ObjectMetaphorToggles";
+
+export {
+  CopyMorphButton,
+  DrawFillWakeStepper,
+  FloatField,
+  FlyIntoBinDelete,
+  FollowReturnPhotoViewer,
+  InboxActionSuite,
+  MapPinDrop,
+} from "./MicroInteractionAddendum";
