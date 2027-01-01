@@ -1,0 +1,379 @@
+/* ============================================================================
+   Gokulraj Templates — Transition, Button Feedback & Object-Metaphor Specimens
+   UI transitions stay <300ms (showcase pieces explicitly scoped), fine-pointer
+   hover guard, >=44px tap targets, semantic tokens, full reduced-motion parity.
+   ============================================================================ */
+
+.gk-sp-scope {
+  --gk-sp-bg: var(--color-surface, #ffffff);
+  --gk-sp-surface: var(--color-surface-alt, #f3f4f7);
+  --gk-sp-ink: var(--color-ink, #14161a);
+  --gk-sp-muted: var(--color-muted, #5c6370);
+  --gk-sp-accent: var(--color-primary, #1f5eff);
+  --gk-sp-danger: var(--color-danger, #c9302c);
+  --gk-sp-line: rgba(20, 22, 26, 0.14);
+  --gk-sp-shadow: rgba(20, 24, 38, 0.12);
+  --gk-sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--gk-sp-ink);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.gk-sp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-bg);
+  color: var(--gk-sp-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 160ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.gk-sp-btn:active:not(:disabled) { transform: scale(0.97); }
+.gk-sp-btn:focus-visible { outline: 2px solid var(--gk-sp-accent); outline-offset: 3px; }
+.gk-sp-btn--primary { background: var(--gk-sp-ink); color: #ffffff; border-color: var(--gk-sp-ink); }
+.gk-sp-btn--danger { background: var(--gk-sp-danger); color: #ffffff; border-color: var(--gk-sp-danger); }
+
+/* 1. Dark-Mode Wipe */
+.gk-sp-wipe-box {
+  position: relative;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-bg);
+  color: var(--gk-sp-ink);
+  overflow: hidden;
+  transition: background-color 240ms ease-out, color 240ms ease-out;
+}
+.gk-sp-wipe-box[data-theme="dark"] {
+  --gk-sp-bg: #12141a;
+  --gk-sp-surface: #1b1e27;
+  --gk-sp-ink: #f4f5f7;
+  --gk-sp-muted: #9fa6b5;
+  --gk-sp-line: rgba(244, 245, 247, 0.16);
+}
+.gk-sp-wipe-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: gk-sp-wipe-expand 380ms var(--gk-sp-ease) forwards;
+}
+@keyframes gk-sp-wipe-expand {
+  from { clip-path: circle(0px at var(--wipe-x, 50%) var(--wipe-y, 50%)); }
+  to { clip-path: circle(150% at var(--wipe-x, 50%) var(--wipe-y, 50%)); }
+}
+
+/* 2. Text Decode */
+.gk-sp-decode {
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.02em;
+}
+
+/* 3. Drag Lift List */
+.gk-sp-drag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.gk-sp-drag-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-bg);
+  cursor: grab;
+  transition: transform 200ms var(--gk-sp-ease), box-shadow 200ms ease-out;
+}
+.gk-sp-drag-item.is-dragging {
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 0 18px 36px var(--gk-sp-shadow);
+  border-color: var(--gk-sp-accent);
+  cursor: grabbing;
+}
+.gk-sp-drag-item.is-part-up { transform: translateY(-4px); }
+.gk-sp-drag-item.is-part-down { transform: translateY(4px); }
+
+/* 4. Avatar Fan-Out */
+.gk-sp-avatars {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 4px;
+}
+.gk-sp-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 2px solid var(--gk-sp-bg);
+  background: var(--gk-sp-surface);
+  color: var(--gk-sp-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -12px;
+  cursor: pointer;
+  transition: margin-left 220ms var(--gk-sp-ease), transform 220ms var(--gk-sp-ease);
+}
+.gk-sp-avatar:first-child { margin-left: 0; }
+.gk-sp-avatars:focus-within .gk-sp-avatar:not(:first-child) { margin-left: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  .gk-sp-avatars:hover .gk-sp-avatar:not(:first-child) { margin-left: 6px; }
+  .gk-sp-avatar:hover { transform: translateY(-3px); }
+}
+
+/* 5. Toast Stack */
+.gk-sp-toast-stack {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 360px);
+}
+.gk-sp-toast {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-bg);
+  box-shadow: 0 10px 24px var(--gk-sp-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: margin-top 220ms var(--gk-sp-ease), transform 220ms var(--gk-sp-ease), opacity 200ms ease-out;
+}
+.gk-sp-toast-stack:not(.is-expanded) .gk-sp-toast:not(:first-child) {
+  margin-top: -42px;
+  transform: scale(0.95);
+  opacity: 0.88;
+}
+.gk-sp-toast-stack.is-expanded .gk-sp-toast + .gk-sp-toast {
+  margin-top: 8px;
+}
+
+/* 6. Swipe Action Row */
+.gk-sp-swipe-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-surface);
+}
+.gk-sp-swipe-actions {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+.gk-sp-swipe-front {
+  position: relative;
+  z-index: 1;
+  background: var(--gk-sp-bg);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 220ms var(--gk-sp-ease);
+  touch-action: pan-y;
+}
+
+/* 7. Checkmark Draw */
+.gk-sp-check-circle {
+  stroke-dasharray: 113;
+  stroke-dashoffset: 113;
+  transition: stroke-dashoffset 240ms var(--gk-sp-ease);
+}
+.gk-sp-check-tick {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  transition: stroke-dashoffset 220ms var(--gk-sp-ease) 100ms;
+}
+.gk-sp-check.is-checked .gk-sp-check-circle,
+.gk-sp-check.is-checked .gk-sp-check-tick {
+  stroke-dashoffset: 0;
+}
+
+/* 8. Carousel Depth */
+.gk-sp-carousel {
+  display: grid;
+  gap: 14px;
+}
+.gk-sp-carousel-stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  perspective: 900px;
+}
+.gk-sp-carousel-card {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-bg);
+  transition: transform 260ms var(--gk-sp-ease), opacity 220ms ease-out, box-shadow 220ms ease-out;
+  transform: scale(0.92) translateZ(-24px);
+  opacity: 0.65;
+}
+.gk-sp-carousel-card.is-active {
+  transform: scale(1) translateZ(0);
+  opacity: 1;
+  box-shadow: 0 18px 40px var(--gk-sp-shadow);
+  border-color: var(--gk-sp-accent);
+}
+
+/* 9. Delete Collapse */
+.gk-sp-collapse-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 240ms var(--gk-sp-ease), opacity 180ms ease-out;
+}
+.gk-sp-collapse-row.is-removing {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.gk-sp-collapse-inner {
+  overflow: hidden;
+}
+
+/* Button Specimen Feedback Styles */
+.gk-sp-ripple-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%) scale(0);
+  animation: gk-sp-ripple 420ms ease-out forwards;
+  pointer-events: none;
+}
+@keyframes gk-sp-ripple {
+  to { transform: translate(-50%, -50%) scale(14); opacity: 0; }
+}
+.gk-sp-btn--jelly:active { animation: gk-sp-jelly 280ms ease-out; }
+@keyframes gk-sp-jelly {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06, 0.92); }
+  100% { transform: scale(1); }
+}
+.gk-sp-btn--echo[data-pulsing="true"] {
+  box-shadow: 0 0 0 8px rgba(31, 94, 255, 0);
+  animation: gk-sp-echo 360ms ease-out;
+}
+@keyframes gk-sp-echo {
+  from { box-shadow: 0 0 0 0 rgba(31, 94, 255, 0.42); }
+  to { box-shadow: 0 0 0 12px rgba(31, 94, 255, 0); }
+}
+.gk-sp-btn--peel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 0 0;
+  border-color: transparent rgba(255, 255, 255, 0.25) transparent transparent;
+  transition: border-width 200ms var(--gk-sp-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gk-sp-btn--peel:hover::after { border-width: 0 18px 18px 0; }
+}
+
+.gk-sp-slide-track {
+  position: relative;
+  width: 240px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-surface);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+/* Object-Metaphor Showcase Toggles (Delight-Only) */
+.gk-sp-om-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--gk-sp-line);
+  background: var(--gk-sp-bg);
+  color: var(--gk-sp-ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gk-sp-om-toggle:focus-visible { outline: 2px solid var(--gk-sp-accent); outline-offset: 3px; }
+.gk-sp-om-track {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border-radius: 9999px;
+  background: var(--gk-sp-surface);
+  border: 1px solid var(--gk-sp-line);
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  overflow: hidden;
+  transition: background-color 220ms ease-out;
+}
+.gk-sp-om-toggle[aria-checked="true"] .gk-sp-om-track {
+  background: var(--gk-sp-accent);
+  border-color: var(--gk-sp-accent);
+}
+.gk-sp-om-knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  display: grid;
+  place-items: center;
+  transition: transform 240ms var(--gk-sp-ease);
+}
+.gk-sp-om-toggle[aria-checked="true"] .gk-sp-om-knob {
+  transform: translateX(24px);
+}
+.gk-sp-om-toggle[data-metaphor="drawbridge"][aria-checked="true"] .gk-sp-om-knob {
+  transform: translateX(24px) rotate(90deg);
+}
+.gk-sp-om-toggle[data-metaphor="balloon"][aria-checked="true"] .gk-sp-om-knob {
+  transform: translateX(24px) scale(1.12);
+}
+.gk-sp-om-toggle[data-metaphor="coil"][aria-checked="true"] .gk-sp-om-knob {
+  transform: translateX(24px) rotate(180deg);
+}
+
+@media (max-width: 640px) {
+  .gk-sp-carousel-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-sp-scope *,
+  .gk-sp-scope *::before,
+  .gk-sp-scope *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

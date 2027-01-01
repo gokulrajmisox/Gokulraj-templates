@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — Craft, Commerce UX, MorphNav, Footers, Loaders &amp; Psychology Showcase</title>
+  <meta name="description" content="Interactive verification gallery for MorphNav, 7 Footers, 16 code-drawn Loaders, Named Transitions, Object-Metaphor Toggles, Strict-UX Order Tracking &amp; Account List, 8-Decision Editorial Product Page, Variant Hero, Optimistic UI, and Ethical Psychology Patterns." />
+  <meta property="og:title" content="Gokulraj Templates — Craft UX &amp; Component Specimens" />
+  <meta property="og:description" content="Live interactive showcase of MorphNav, 7 Footers, 16 Loaders, Specimens, Strict-UX Commerce Templates, Variant Heroes, Performance Patterns, and Ethical Psychology." />
+  <meta property="og:image" content="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../components/navigation/navigation.css" />
+  <link rel="stylesheet" href="../components/footers/footers.css" />
+  <link rel="stylesheet" href="../components/loaders/loaders.css" />
+  <link rel="stylesheet" href="../components/specimens/specimens.css" />
+  <link rel="stylesheet" href="../components/detail-layer/detail-layer.css" />
+  <link rel="stylesheet" href="../components/performance/performance.css" />
+  <link rel="stylesheet" href="../components/psychology/psychology.css" />
+  <link rel="stylesheet" href="../templates/e-commerce/order-tracking/commerce-templates.css" />
+  <link rel="stylesheet" href="../templates/e-commerce/editorial-product-page/editorial-pdp.css" />
+  <link rel="stylesheet" href="../templates/landing-pages/variant-heroes/variant-heroes.css" />
+  <style>
+    :root {
+      --color-surface: #f4f5f7;
+      --color-surface-card: #ffffff;
+      --color-ink: #14161a;
+      --color-muted: #5a616e;
+      --color-primary: #14161a;
+      --color-accent: #1f5eff;
+      --color-line: rgba(20, 22, 26, 0.12);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--color-surface);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 32px) 64px;
+      display: grid;
+      gap: 40px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .demo-section {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-line);
+      border-radius: 22px;
+      padding: clamp(20px, 3.5vw, 36px);
+      display: grid;
+      gap: 20px;
+      scroll-margin-top: 96px;
+    }
+    .demo-section h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      letter-spacing: -0.025em;
+    }
+    .demo-sub {
+      margin: 4px 0 0;
+      color: var(--color-muted);
+      font-size: 0.94rem;
+      max-width: 68ch;
+    }
+    .loader-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .loader-cell {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--color-line);
+      background: #fbfcfd;
+      display: grid;
+      justify-items: center;
+      align-content: space-between;
+      gap: 12px;
+      min-height: 124px;
+    }
+    .loader-cell span.name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .spec-card {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--color-line);
+      background: #fbfcfd;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .audit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .audit-chip {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--color-line);
+      background: #ffffff;
+      color: var(--color-ink);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .audit-chip[aria-pressed="true"] {
+      background: var(--color-ink);
+      color: #ffffff;
+      border-color: var(--color-ink);
+    }
+    .audit-chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+    .audit-chip:active { transform: scale(0.97); }
+    .num { font-variant-numeric: tabular-nums slashed-zero; }
+    @media (hover: hover) and (pointer: fine) {
+      .audit-chip:hover { border-color: var(--color-ink); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Inline transition plan: SectionFlowBridge overlap/reveal + scroll-linked LiftUpWordmarkFooter + MorphNav two-phase morph -->
+  <div class="page-shell">
+    <header class="top-bar">
+      <div>
+        <h1 style="margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-0.03em;">Craft UX &amp; Component Specimens</h1>
+        <p class="demo-sub">Interactive verification gallery covering MorphNav, Strict-UX Commerce, 8-Decision Editorial PDP, Variant Hero, 16 Loaders, Named Specimens, Optimistic UI, Ethical Psychology, and 7 Footers.</p>
+      </div>
+
+      <!-- 3. MorphNav (Merged frosted-glass bar-and-panel surface) -->
+      <nav aria-label="Primary navigation" class="gk-nav-scope gk-mnav" id="morph-nav" style="--gk-mnav-open-w: 520px; --gk-mnav-open-h: 440px;">
+        <div class="gk-mnav-backdrop" id="mnav-backdrop" hidden aria-hidden="true"></div>
+        <div class="gk-mnav-surface" id="mnav-surface" data-open="false">
+          <div class="gk-mnav-bar">
+            <a href="#sec-commerce" class="gk-mnav-logo">Atelier</a>
+            <button type="button" class="gk-mnav-pill-btn" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-panel">Menu</button>
+          </div>
+          <div id="mnav-panel" class="gk-mnav-panel" aria-hidden="true">
+            <ul class="gk-mnav-list" role="list">
+              <li class="gk-mnav-item" style="--gk-mnav-idx:0"><a href="#sec-commerce" class="gk-mnav-link" tabindex="-1">Orders</a></li>
+              <li class="gk-mnav-item" style="--gk-mnav-idx:1"><a href="#sec-pdp" class="gk-mnav-link" tabindex="-1">Product</a></li>
+              <li class="gk-mnav-item" style="--gk-mnav-idx:2"><a href="#sec-loaders" class="gk-mnav-link" tabindex="-1">Loaders</a></li>
+              <li class="gk-mnav-item" style="--gk-mnav-idx:3"><a href="#sec-specimens" class="gk-mnav-link" tabindex="-1">Specimens</a></li>
+              <li class="gk-mnav-item" style="--gk-mnav-idx:4"><a href="#sec-footers" class="gk-mnav-link" tabindex="-1">Footers</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 1. Strict-UX Order Tracking + Account List -->
+    <section id="sec-commerce" class="demo-section">
+      <div>
+        <h2>Strict-UX Commerce &amp; Account Templates</h2>
+        <p class="demo-sub">One primary action + "More", human date/time status, visual 4-stage tracker, real product imagery, whole-row tap targets, and urgency-only color.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="gk-cm-scope gk-cm-card" style="margin:0;max-width:none;">
+          <div class="gk-cm-header">
+            <div class="gk-cm-thumb">
+              <img src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tailored Linen Trench" width="168" height="208" />
+            </div>
+            <div>
+              <h3 style="margin:0;font-size:1.2rem;">Tailored Linen Trench</h3>
+              <p class="gk-cm-status">Warm Sand · Size M</p>
+              <p class="gk-cm-status">Arriving Tuesday before 8 PM</p>
+            </div>
+          </div>
+          <ol class="gk-cm-stepper" aria-label="Delivery progress">
+            <li class="gk-cm-step is-done"><div class="gk-cm-step-bar"></div><span class="gk-cm-step-label">Ordered</span></li>
+            <li class="gk-cm-step is-done"><div class="gk-cm-step-bar"></div><span class="gk-cm-step-label">Packed</span></li>
+            <li class="gk-cm-step is-current" aria-current="step"><div class="gk-cm-step-bar"></div><span class="gk-cm-step-label">On its way</span></li>
+            <li class="gk-cm-step"><div class="gk-cm-step-bar"></div><span class="gk-cm-step-label">Delivered</span></li>
+          </ol>
+          <div>
+            <div class="gk-cm-actions">
+              <button type="button" class="gk-cm-btn-primary" id="track-primary">Track live map</button>
+              <button type="button" class="gk-cm-btn-more" id="more-btn" aria-expanded="false" aria-controls="more-menu">More</button>
+              <div id="more-menu" role="menu" class="gk-cm-more-menu" hidden>
+                <button type="button" role="menuitem" class="gk-cm-more-item">Download invoice</button>
+                <button type="button" role="menuitem" class="gk-cm-more-item">Change delivery window</button>
+                <button type="button" role="menuitem" class="gk-cm-more-item">Contact support</button>
+              </div>
+            </div>
+            <p class="gk-cm-reassurance" style="margin-top:8px;">Free 14-day returns. Support replies within 2 hours.</p>
+          </div>
+        </div>
+
+        <div class="gk-cm-scope gk-cm-card" style="margin:0;max-width:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <h3 style="margin:0;font-size:1.2rem;">Your orders</h3>
+            <button type="button" class="gk-cm-btn-primary">Shop new arrivals</button>
+          </div>
+          <ul class="gk-cm-list" role="list">
+            <li>
+              <a href="#sec-commerce" class="gk-cm-row-link">
+                <span class="gk-cm-row-thumb"><img src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Merino Ribbed Cardigan" width="128" height="128" loading="lazy" /></span>
+                <span><strong>Merino Ribbed Cardigan</strong><span class="gk-cm-status" style="display:block;">Delivered May 12 at 2:14 PM</span></span>
+                <span class="num" style="font-weight:600;">$185</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sec-commerce" class="gk-cm-row-link">
+                <span class="gk-cm-row-thumb"><img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Runner 04 Low" width="128" height="128" loading="lazy" /></span>
+                <span><strong>Runner 04 Low</strong><span class="gk-cm-status gk-cm-status--urgent" style="display:block;">Address confirmation needed before 6 PM</span></span>
+                <span class="num" style="font-weight:600;">$220</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 8-Decision Editorial Product Page + Subtraction Audit -->
+    <section id="sec-pdp" class="demo-section">
+      <div>
+        <h2>8-Decision Editorial Product Page (Subtraction Audit)</h2>
+        <p class="demo-sub">Toggle decisions off one at a time — if removing a decision does not make the page worse, it was not earning its place.</p>
+      </div>
+      <div class="audit-bar" role="group" aria-label="Subtraction audit toggles">
+        <button type="button" class="audit-chip" data-audit="tags" aria-pressed="true">Shoppable Tags</button>
+        <button type="button" class="audit-chip" data-audit="cutout" aria-pressed="true">Box-Breaking Cutout</button>
+        <button type="button" class="audit-chip" data-audit="whitespace" aria-pressed="true">Generous Whitespace</button>
+      </div>
+      <article class="gk-epdp" id="epdp-root" style="border-radius:18px;">
+        <div class="gk-epdp-grid">
+          <div class="gk-epdp-hero-frame">
+            <img src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Structured Wool Overcoat" width="1600" height="2000" class="gk-epdp-hero-photo" />
+            <button type="button" class="gk-epdp-pin" data-epdp-tags style="left:46%;top:36%;" aria-label="Inspect double-faced wool lapel" aria-expanded="true"><span class="gk-epdp-pin-dot">1</span></button>
+            <button type="button" class="gk-epdp-pin" data-epdp-tags style="left:58%;top:64%;" aria-label="Inspect horn buttons" aria-expanded="false"><span class="gk-epdp-pin-dot">2</span></button>
+            <div class="gk-epdp-pin-card" data-epdp-tags id="epdp-tag-card">
+              <strong>Double-Faced Italian Wool</strong>
+              <span style="font-size:0.85rem;color:var(--color-muted);">480 gsm unlined hand-finished lapel seam.</span>
+            </div>
+            <div class="gk-epdp-cutout" data-epdp-cutout>
+              <img src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Weave detail" width="420" height="420" loading="lazy" />
+            </div>
+          </div>
+          <aside class="gk-epdp-panel" aria-label="Purchase panel">
+            <div>
+              <span style="font-size:0.82rem;color:var(--color-muted);letter-spacing:0.06em;text-transform:uppercase;">Maison North</span>
+              <h3 class="gk-epdp-title">Structured Wool Overcoat</h3>
+              <p class="gk-epdp-price">$490</p>
+            </div>
+            <p style="margin:0;color:var(--color-muted);">Cut with a dropped shoulder and clean storm vent so it drapes smoothly over heavy knitwear.</p>
+            <button type="button" class="gk-epdp-cta" id="epdp-add">Add to bag</button>
+            <p style="margin:0;font-size:0.82rem;color:var(--color-muted);text-align:center;">Ships in 48 hours · Free 14-day returns.</p>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. Product-Variant Hero (real colorway/spec/price switching) -->
+    <section id="sec-variant-hero" class="demo-section" style="padding:0;overflow:hidden;">
+      <div class="gk-vh-scope" id="vh-root" style="min-height:auto;border-radius:22px;">
+        <div class="gk-vh-grid">
+          <div style="display:grid;gap:16px;">
+            <span style="font-size:0.84rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--vh-muted);">Kinetix · RUN-04</span>
+            <h2 class="gk-vh-title" id="vh-title">Carbon Slate</h2>
+            <p class="gk-vh-price" id="vh-price">$195</p>
+            <dl class="gk-vh-specs">
+              <div><dt>Weight</dt><dd id="vh-weight">238 g</dd></div>
+              <div><dt>Drop</dt><dd id="vh-drop">6 mm</dd></div>
+              <div><dt>Midsole</dt><dd id="vh-foam">Dual-density Pebax</dd></div>
+            </dl>
+            <div class="gk-vh-pills" role="group" aria-label="Sneaker colorways">
+              <button type="button" class="gk-vh-pill" data-variant="slate" aria-pressed="true">Carbon Slate</button>
+              <button type="button" class="gk-vh-pill" data-variant="clay" aria-pressed="false">Kiln Clay</button>
+              <button type="button" class="gk-vh-pill" data-variant="volt" aria-pressed="false">Alpine Moss</button>
+            </div>
+            <button type="button" class="gk-vh-cta">Choose size</button>
+          </div>
+          <div class="gk-vh-media" style="aspect-ratio:4/3;">
+            <img id="vh-img" src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Runner 04 sneaker" width="1200" height="900" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Waiting / Loader Module (All 16 Code-Drawn Specimens) -->
+    <section id="sec-loaders" class="demo-section">
+      <div>
+        <h2>Waiting / Loader Module (16 Code-Drawn Specimens)</h2>
+        <p class="demo-sub">Zero GIFs, &lt;300ms flash guard hook, aria-busy + polite status, and calm static reduced-motion fallbacks.</p>
+      </div>
+      <div class="loader-grid" style="--gk-ld-ink:#16181c;--gk-ld-muted:#5a616e;--gk-ld-accent:#1f5eff;--gk-ld-surface:#e6eaf2;--gk-ld-line:rgba(22,24,28,0.16);">
+        <div class="loader-cell"><div class="gk-ld-scope gk-ld-comet" role="status"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(20,22,26,0.14)" stroke-width="3.5"/><path d="M20 5 A15 15 0 0 1 35 20" fill="none" stroke="#1f5eff" stroke-width="3.5" stroke-linecap="round"/></svg></div><span class="name">Comet Ring</span></div>
+        <div class="loader-cell"><div class="gk-ld-scope" role="status"><span class="gk-ld-dots"><span></span><span></span><span></span></span></div><span class="name">Elastic Dots</span></div>
+        <div class="loader-cell"><div class="gk-ld-scope"><div class="gk-ld-liquid" style="width:52px;height:52px;"><div class="gk-ld-liquid-fill" style="height:68%;"></div><span class="gk-ld-liquid-val">68%</span></div></div><span class="name">Liquid Fill</span></div>
+        <div class="loader-cell"><div class="gk-ld-scope"><span class="gk-ld-odo num">74%</span></div><span class="name">Odometer</span></div>
+        <div class="loader-cell"><div class="gk-ld-skel" style="width:120px;"><div class="gk-ld-skel-bar gk-ld-skel-bar--title"></div><div class="gk-ld-skel-bar"></div></div><span class="name">Skeleton Sweep</span></div>
+        <div class="loader-cell"><div class="gk-ld-halftone-blob"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="name">Halftone Blob</span></div>
+        <div class="loader-cell"><div class="gk-ld-orbit" style="width:40px;height:40px;"><span class="gk-ld-orbit-ring"></span><span class="gk-ld-orbit-core"></span></div><span class="name">Tilted Orbit</span></div>
+        <div class="loader-cell"><div class="gk-ld-bars"><span></span><span></span><span></span><span></span></div><span class="name">Pulse Bars</span></div>
+        <div class="loader-cell"><svg width="36" height="36" viewBox="0 0 40 40" class="gk-ld-check is-done" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#157347" stroke-width="3"/><path d="M12.5 20.5 L18 25.5 L28 14.5" fill="none" stroke="#157347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="gk-ld-check-tick"/></svg><span class="name">Check Morph</span></div>
+        <div class="loader-cell"><button type="button" class="gk-ld-scope gk-ld-btn-morph" id="btn-morph-demo" data-state="idle">Publish</button><span class="name">Button Morph</span></div>
+        <div class="loader-cell"><div class="gk-ld-hourglass"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path d="M9 5 H27 M9 31 H27 M11 5 C11 13 18 15 18 18 C18 21 11 23 11 31 M25 5 C25 13 18 15 18 18 C18 21 25 23 25 31" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><span class="name">Hourglass Flip</span></div>
+        <div class="loader-cell"><svg width="52" height="28" viewBox="0 0 64 34" aria-hidden="true"><path d="M17 25 C10 25 7 21 7 17 C7 13 10 9 17 9 C24 9 30 25 47 25 C54 25 57 21 57 17 C57 13 54 9 47 9 C40 9 34 25 17 25 Z" fill="none" stroke="rgba(20,22,26,0.14)" stroke-width="3"/><path d="M17 25 C10 25 7 21 7 17 C7 13 10 9 17 9 C24 9 30 25 47 25 C54 25 57 21 57 17 C57 13 54 9 47 9 C40 9 34 25 17 25 Z" fill="none" stroke="#1f5eff" stroke-width="3" stroke-linecap="round" class="gk-ld-infinity-stroke"/></svg><span class="name">Infinity Trace</span></div>
+        <div class="loader-cell"><div class="gk-ld-shuffle"><span></span><span></span><span></span></div><span class="name">Card Shuffle</span></div>
+        <div class="loader-cell"><div class="gk-ld-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="name">Grid Ripple</span></div>
+        <div class="loader-cell"><span class="gk-ld-thinking"><span class="gk-ld-thinking-text">Checking types…</span></span><span class="name">Thinking Text</span></div>
+        <div class="loader-cell"><div class="gk-ld-cradle"><span class="gk-ld-cradle-arm"></span><span class="gk-ld-cradle-arm"></span><span class="gk-ld-cradle-arm"></span><span class="gk-ld-cradle-arm"></span></div><span class="name">Newton's Cradle</span></div>
+      </div>
+    </section>
+
+    <!-- 5 & 9. Specimens + Showcase Object-Metaphor Toggles + Optimistic UI -->
+    <section id="sec-specimens" class="demo-section">
+      <div>
+        <h2>Specimens, Showcase Toggles &amp; Optimistic Rollback</h2>
+        <p class="demo-sub">Object-metaphor switches are delight-only (never dense settings UI) with role="switch" and keyboard support.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <strong>Object-Metaphor Toggles (7 Showcase Specimens)</strong>
+          <div class="toggle-row" id="metaphor-toggles">
+            <button type="button" role="switch" aria-checked="false" data-metaphor="geode" class="gk-sp-scope gk-sp-om-toggle"><span class="gk-sp-om-track"><span class="gk-sp-om-knob"></span></span><span>Geode</span></button>
+            <button type="button" role="switch" aria-checked="true" data-metaphor="tortoise" class="gk-sp-scope gk-sp-om-toggle"><span class="gk-sp-om-track"><span class="gk-sp-om-knob"></span></span><span>Tortoise</span></button>
+            <button type="button" role="switch" aria-checked="false" data-metaphor="claw" class="gk-sp-scope gk-sp-om-toggle"><span class="gk-sp-om-track"><span class="gk-sp-om-knob"></span></span><span>Claw</span></button>
+            <button type="button" role="switch" aria-checked="false" data-metaphor="drawbridge" class="gk-sp-scope gk-sp-om-toggle"><span class="gk-sp-om-track"><span class="gk-sp-om-knob"></span></span><span>Drawbridge</span></button>
+            <button type="button" role="switch" aria-checked="false" data-metaphor="coil" class="gk-sp-scope gk-sp-om-toggle"><span class="gk-sp-om-track"><span class="gk-sp-om-knob"></span></span><span>Coil</span></button>
+            <button type="button" role="switch" aria-checked="false" data-metaphor="sewn-button" class="gk-sp-scope gk-sp-om-toggle"><span class="gk-sp-om-track"><span class="gk-sp-om-knob"></span></span><span>Sewn Button</span></button>
+            <button type="button" role="switch" aria-checked="false" data-metaphor="balloon" class="gk-sp-scope gk-sp-om-toggle"><span class="gk-sp-om-track"><span class="gk-sp-om-knob"></span></span><span>Balloon</span></button>
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <strong>State-Confirm &amp; Optimistic UI Rollback</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="gk-sp-scope gk-sp-btn gk-sp-btn--primary" id="copy-confirm">Copy</button>
+            <button type="button" class="gk-sp-scope gk-sp-btn" id="opt-toggle">Mark task done (simulates failure + rollback)</button>
+          </div>
+          <div id="opt-status" class="gk-pf-error" role="alert" hidden>
+            <span>Could not reach server. Previous state restored.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Ethical Product-Psychology Patterns -->
+    <section id="sec-psychology" class="demo-section">
+      <div>
+        <h2>Ethical Product-Psychology Patterns</h2>
+        <p class="demo-sub">Transparent per-year + per-day framing, endowed progress onboarding, grace rest-day streak protection, opt-in reminders, and 2-click cancel.</p>
+      </div>
+      <div class="gk-ps-scope gk-ps-grid">
+        <article class="gk-ps-card gk-ps-card--recommended">
+          <div>
+            <strong>Studio Plan</strong>
+            <p class="gk-ps-price">$144/yr</p>
+            <p style="margin:4px 0 0;font-size:0.84rem;color:var(--color-muted);" class="num">Billed $144 yearly (about $0.39/day) · Cancel in two clicks anytime.</p>
+          </div>
+          <button type="button" class="gk-ps-btn gk-ps-btn--primary">Choose Studio</button>
+        </article>
+        <article class="gk-ps-card">
+          <div>
+            <strong>Endowed Progress Onboarding</strong>
+            <p style="margin:4px 0 8px;font-size:0.84rem;color:var(--color-muted);" class="num">1 of 3 complete (33%) — Workspace ready</p>
+            <div class="gk-ps-progress-track"><div class="gk-ps-progress-fill" style="width:33%;"></div></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:0.86rem;">
+            <input type="checkbox" /> Optional morning reminder (strictly opt-in)
+          </label>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. Lift-Up Wordmark Reveal Footer (from Footer Module) -->
+  <footer id="sec-footers" class="gk-ft-scope gk-ft-lift">
+    <div class="gk-ft-lift-inner">
+      <div class="gk-ft-lift-card">
+        <div class="gk-ft-dash-head">
+          <div>
+            <strong style="font-size:1.2rem;display:block;">Gokulraj Templates</strong>
+            <span style="color:var(--gk-ft-muted);">7 intentional footer patterns — legal and contact links always reachable without hover.</span>
+          </div>
+          <a href="#sec-commerce" class="gk-ft-btn gk-ft-btn--primary">Back to top</a>
+        </div>
+      </div>
+      <p class="gk-ft-lift-wordmark" aria-hidden="true">GOKULRAJ</p>
+      <div class="gk-ft-legal-bar">
+        <span>© 2027 Gokulraj Templates</span>
+        <ul class="gk-ft-links" role="list">
+          <li><a class="gk-ft-link" href="mailto:hello@example.com">hello@example.com</a></li>
+          <li><a class="gk-ft-link" href="./index.html">Preview Index</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // MorphNav toggle + Esc + focus return + hover sibling dim
+    const mnav = document.getElementById("morph-nav");
+    const mnavToggle = document.getElementById("mnav-toggle");
+    const mnavPanel = document.getElementById("mnav-panel");
+    const mnavBackdrop = document.getElementById("mnav-backdrop");
+    const mnavLinks = Array.from(mnav.querySelectorAll(".gk-mnav-link"));
+    function setMorphOpen(next) {
+      mnav.classList.toggle("is-open", next);
+      mnavToggle.setAttribute("aria-expanded", String(next));
+      mnavToggle.textContent = next ? "Close" : "Menu";
+      mnavPanel.setAttribute("aria-hidden", String(!next));
+      mnavBackdrop.hidden = !next;
+      mnavLinks.forEach((a) => a.setAttribute("tabindex", next ? "0" : "-1"));
+      if (next) {
+        requestAnimationFrame(() => mnavLinks[0]?.focus());
+      } else {
+        mnavToggle.focus();
+      }
+    }
+    mnavToggle.addEventListener("click", () => setMorphOpen(!mnav.classList.contains("is-open")));
+    mnavBackdrop.addEventListener("click", () => setMorphOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mnav.classList.contains("is-open")) setMorphOpen(false);
+    });
+    mnavLinks.forEach((link) => {
+      link.addEventListener("click", () => setMorphOpen(false));
+      link.addEventListener("mouseenter", () => mnavLinks.forEach((o) => o.classList.toggle("is-dimmed", o !== link)));
+      link.addEventListener("mouseleave", () => mnavLinks.forEach((o) => o.classList.remove("is-dimmed")));
+    });
+
+    // Strict-UX "More" menu
+    const moreBtn = document.getElementById("more-btn");
+    const moreMenu = document.getElementById("more-menu");
+    moreBtn.addEventListener("click", () => {
+      const open = moreMenu.hidden;
+      moreMenu.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    // Subtraction Audit live toggles
+    document.querySelectorAll("[data-audit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("aria-pressed") !== "true";
+        btn.setAttribute("aria-pressed", String(next));
+        const key = btn.getAttribute("data-audit");
+        if (key === "tags") document.querySelectorAll("[data-epdp-tags]").forEach((el) => (el.hidden = !next));
+        if (key === "cutout") document.querySelectorAll("[data-epdp-cutout]").forEach((el) => (el.hidden = !next));
+        if (key === "whitespace") document.getElementById("epdp-root").style.padding = next ? "" : "12px";
+      });
+    });
+
+    // Variant Hero live real-data switcher
+    const VARIANTS = {
+      slate: { bg: "#121316", accent: "#1f5eff", title: "Carbon Slate", price: "$195", weight: "238 g", drop: "6 mm", foam: "Dual-density Pebax" },
+      clay:  { bg: "#211714", accent: "#d95d39", title: "Kiln Clay",    price: "$205", weight: "242 g", drop: "6 mm", foam: "Recycled Pebax" },
+      volt:  { bg: "#131e19", accent: "#2b8a3e", title: "Alpine Moss",  price: "$210", weight: "234 g", drop: "8 mm", foam: "Supercritical EVA" },
+    };
+    document.querySelectorAll("[data-variant]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = VARIANTS[btn.getAttribute("data-variant")];
+        if (!v) return;
+        const root = document.getElementById("vh-root");
+        root.style.setProperty("--vh-bg", v.bg);
+        root.style.setProperty("--vh-accent", v.accent);
+        document.getElementById("vh-title").textContent = v.title;
+        document.getElementById("vh-price").textContent = v.price;
+        document.getElementById("vh-weight").textContent = v.weight;
+        document.getElementById("vh-drop").textContent = v.drop;
+        document.getElementById("vh-foam").textContent = v.foam;
+        document.querySelectorAll("[data-variant]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    // Button Morph Loader
+    const bm = document.getElementById("btn-morph-demo");
+    bm.addEventListener("click", () => {
+      bm.dataset.state = "loading";
+      bm.textContent = "Publishing…";
+      bm.disabled = true;
+      setTimeout(() => {
+        bm.dataset.state = "done";
+        bm.textContent = "Published";
+        bm.disabled = false;
+      }, 650);
+    });
+
+    // Object-Metaphor switches
+    document.querySelectorAll(".gk-sp-om-toggle").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        const next = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", String(next));
+      });
+    });
+
+    // Copy->Copied & Optimistic rollback demo
+    const copyBtn = document.getElementById("copy-confirm");
+    copyBtn.addEventListener("click", () => {
+      copyBtn.textContent = "Copied";
+      setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+    });
+    const optBtn = document.getElementById("opt-toggle");
+    const optStatus = document.getElementById("opt-status");
+    optBtn.addEventListener("click", () => {
+      optBtn.textContent = "Done ✓ (syncing…)";
+      optStatus.hidden = true;
+      setTimeout(() => {
+        optBtn.textContent = "Mark task done (simulates failure + rollback)";
+        optStatus.hidden = false;
+      }, 320);
+    });
+
+    // Scroll-linked Lift-Up Footer progress
+    const ft = document.getElementById("sec-footers");
+    const onScroll = () => {
+      const r = ft.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const p = Math.max(0, Math.min(1, (vh - r.top) / Math.max(200, r.height * 0.7)));
+      ft.style.setProperty("--gk-ft-lift-p", p.toFixed(3));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
