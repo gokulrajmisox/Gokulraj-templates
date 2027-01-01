@@ -22,6 +22,9 @@ export type { BottomFloatingNavProps } from "./BottomFloatingNav";
 export { SmartHeader } from "./SmartHeader";
 export type { SmartHeaderProps } from "./SmartHeader";
 
+export { MorphNav } from "./MorphNav";
+export type { MorphNavProps } from "./MorphNav";
+
 export type { BaseNavProps, NavCta, NavLink, NavPagePreview } from "./types";
 export {
   useBodyScrollLock,

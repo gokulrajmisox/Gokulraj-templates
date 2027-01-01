@@ -1,0 +1,217 @@
+/* ============================================================================
+   Gokulraj Templates — EditorialProductPage (8-Decision Subtraction Audit)
+   1. Shoppable pinned photo tags     5. Sticky side purchase panel
+   2. Subtle motion                   6. Custom editorial typography
+   3. Large-scale HDR imagery         7. Limited 2-3 tone palette
+   4. Subject cut-out breaking box    8. Generous whitespace
+   ============================================================================ */
+
+.gk-epdp {
+  --color-surface: #f7f6f3;
+  --color-surface-card: #ffffff;
+  --color-ink: #151412;
+  --color-muted: #5c5953;
+  --color-primary: #151412;
+  --color-accent: #8f472e;
+  --color-line: rgba(21, 20, 18, 0.12);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 72px);
+}
+
+.gk-epdp-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.62fr);
+  gap: clamp(32px, 5vw, 84px);
+  align-items: start;
+}
+
+.gk-epdp-gallery {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+/* Large-scale imagery + subject cut-out breaking box */
+.gk-epdp-hero-frame {
+  position: relative;
+  border-radius: 20px;
+  background: #ebe7df;
+  aspect-ratio: 4 / 5;
+  overflow: visible;
+}
+
+.gk-epdp-hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gk-epdp-cutout {
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: clamp(128px, 22%, 210px);
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(21, 20, 18, 0.22);
+  border: 3px solid var(--color-surface);
+  background: var(--color-surface-card);
+  z-index: 3;
+}
+
+.gk-epdp-cutout img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Shoppable pinned tags on photo */
+.gk-epdp-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+}
+
+.gk-epdp-pin-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(21, 20, 18, 0.22);
+  transition: transform 180ms ease-out;
+}
+
+.gk-epdp-pin:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 9999px; }
+.gk-epdp-pin:active .gk-epdp-pin-dot { transform: scale(0.94); }
+
+.gk-epdp-pin-card {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 5;
+  max-width: 260px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 18px 40px rgba(21, 20, 18, 0.16);
+  display: grid;
+  gap: 4px;
+}
+
+/* Sticky side purchase panel */
+.gk-epdp-panel {
+  position: sticky;
+  top: 32px;
+  display: grid;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 20px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-line);
+}
+
+.gk-epdp-title {
+  margin: 0;
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.gk-epdp-price {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.gk-epdp-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gk-epdp-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  padding: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.gk-epdp-swatch[aria-pressed="true"] { border-color: var(--color-ink); }
+.gk-epdp-swatch:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.gk-epdp-swatch span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.gk-epdp-cta {
+  min-height: 50px;
+  width: 100%;
+  border-radius: 9999px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 140ms ease-out, opacity 180ms ease-out;
+}
+.gk-epdp-cta:active { transform: scale(0.97); }
+.gk-epdp-cta:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .gk-epdp-hero-frame:hover .gk-epdp-hero-photo { transform: scale(1.015); }
+}
+
+@media (max-width: 900px) {
+  .gk-epdp-grid {
+    grid-template-columns: 1fr;
+  }
+  .gk-epdp-panel {
+    position: static;
+  }
+  .gk-epdp-cutout {
+    right: 12px;
+    bottom: -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-epdp-hero-photo,
+  .gk-epdp-pin-dot,
+  .gk-epdp-cta {
+    transition: none !important;
+    transform: none !important;
+  }
+}

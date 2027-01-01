@@ -1,0 +1,89 @@
+/* ============================================================================
+   Gokulraj Templates — Premium Detail Layer (7 Finishing Layers)
+   Compositor-only transforms/opacity/clip-path, content never blocked waiting
+   for animation, full reduced-motion static parity, fine-pointer cursor guard.
+   ============================================================================ */
+
+.gk-dl-flow {
+  position: relative;
+  overflow: clip;
+}
+.gk-dl-flow--overlap {
+  margin-top: -32px;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+}
+.gk-dl-flow--mask {
+  clip-path: polygon(0 var(--gk-dl-edge, 0px), 100% 0, 100% 100%, 0 100%);
+}
+
+.gk-dl-vt-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.gk-dl-vt-link:focus-visible {
+  outline: 2px solid var(--color-primary, #1f5eff);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.gk-dl-reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-dl-reveal[data-ready="true"]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.98);
+}
+
+.gk-dl-media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.gk-dl-media-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-dl-media-frame[data-ready="true"]:not(.is-visible) .gk-dl-media-inner {
+  transform: scale(1.05);
+  clip-path: inset(6% 4% 6% 4% round 18px);
+}
+
+.gk-dl-cursor-surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 22, 26, 0.14);
+}
+.gk-dl-cursor-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--gk-cx, 50%) var(--gk-cy, 50%), rgba(31, 94, 255, 0.12), transparent 72%);
+  transition: opacity 200ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gk-dl-cursor-surface:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-dl-reveal,
+  .gk-dl-reveal[data-ready="true"]:not(.is-visible),
+  .gk-dl-media-inner,
+  .gk-dl-media-frame[data-ready="true"]:not(.is-visible) .gk-dl-media-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

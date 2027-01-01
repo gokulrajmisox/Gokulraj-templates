@@ -1,0 +1,370 @@
+/* ============================================================================
+   Gokulraj Templates — Waiting / Loader Module (16 Code-Drawn Specimens)
+   Pure CSS / SVG / Canvas — zero GIFs. Every specimen honors aria-busy,
+   polite live status, and calm static prefers-reduced-motion fallback.
+   ============================================================================ */
+
+.gk-ld-scope {
+  --gk-ld-ink: var(--color-ink, #16181c);
+  --gk-ld-muted: var(--color-muted, #626873);
+  --gk-ld-accent: var(--color-primary, #1f5eff);
+  --gk-ld-surface: var(--color-surface, #f2f4f7);
+  --gk-ld-line: rgba(22, 24, 28, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gk-ld-ink);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.gk-ld-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.gk-ld-static-pill {
+  display: none;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--gk-ld-muted);
+}
+
+/* 1. Comet Ring */
+.gk-ld-comet svg {
+  animation: gk-ld-spin 920ms linear infinite;
+}
+
+/* 2. Elastic Dots */
+.gk-ld-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gk-ld-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--gk-ld-accent);
+  animation: gk-ld-elastic 780ms cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+.gk-ld-dots span:nth-child(2) { animation-delay: 120ms; }
+.gk-ld-dots span:nth-child(3) { animation-delay: 240ms; }
+
+/* 3. Liquid Fill */
+.gk-ld-liquid {
+  position: relative;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 2px solid var(--gk-ld-line);
+  background: var(--gk-ld-surface);
+  display: grid;
+  place-items: center;
+}
+.gk-ld-liquid-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gk-ld-accent);
+  transition: height 260ms ease-out;
+}
+.gk-ld-liquid-val {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums slashed-zero;
+  mix-blend-mode: difference;
+  color: #ffffff;
+}
+
+/* 4. Odometer */
+.gk-ld-odo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+}
+.gk-ld-odo-slot {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.gk-ld-odo-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 5. Skeleton Sweep */
+.gk-ld-skel {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 300px);
+}
+.gk-ld-skel-bar {
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--gk-ld-surface) 25%, rgba(22, 24, 28, 0.1) 50%, var(--gk-ld-surface) 75%);
+  background-size: 220% 100%;
+  animation: gk-ld-shimmer 1.3s ease-in-out infinite;
+}
+.gk-ld-skel-bar--title { height: 20px; width: 64%; }
+.gk-ld-skel-bar--short { width: 46%; }
+
+/* 6. Halftone Blob */
+.gk-ld-halftone-blob {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+}
+.gk-ld-halftone-blob span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--gk-ld-ink);
+  animation: gk-ld-dot-breathe 1.1s ease-in-out infinite;
+}
+
+/* 7. Tilted Orbit */
+.gk-ld-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.gk-ld-orbit-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  border: 2px solid var(--gk-ld-accent);
+  transform: rotateX(64deg) rotateZ(0deg);
+  animation: gk-ld-orbit-spin 1.1s linear infinite;
+}
+.gk-ld-orbit-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--gk-ld-ink);
+}
+
+/* 8. Pulse Bars */
+.gk-ld-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+}
+.gk-ld-bars span {
+  width: 4px;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--gk-ld-accent);
+  transform-origin: center;
+  animation: gk-ld-bar-pulse 860ms ease-in-out infinite;
+}
+.gk-ld-bars span:nth-child(2) { animation-delay: 110ms; }
+.gk-ld-bars span:nth-child(3) { animation-delay: 220ms; }
+.gk-ld-bars span:nth-child(4) { animation-delay: 330ms; }
+
+/* 9. Check Morph */
+.gk-ld-check-circle {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 0;
+  transition: stroke 220ms ease-out;
+}
+.gk-ld-check-tick {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  transition: stroke-dashoffset 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-ld-check.is-done .gk-ld-check-tick {
+  stroke-dashoffset: 0;
+}
+
+/* 10. Button Morph */
+.gk-ld-btn-morph {
+  min-height: 44px;
+  min-width: 144px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: var(--gk-ld-ink);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 140ms ease-out, background-color 220ms ease-out;
+}
+.gk-ld-btn-morph:active:not(:disabled) { transform: scale(0.97); }
+.gk-ld-btn-morph:focus-visible { outline: 2px solid var(--gk-ld-accent); outline-offset: 3px; }
+.gk-ld-btn-morph[data-state="done"] { background: #157347; }
+.gk-ld-btn-morph:disabled { opacity: 0.78; cursor: wait; }
+
+/* 11. Hourglass Flip */
+.gk-ld-hourglass svg {
+  animation: gk-ld-flip 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* 12. Infinity Trace */
+.gk-ld-infinity-stroke {
+  stroke-dasharray: 48 112;
+  animation: gk-ld-trace 1.3s linear infinite;
+}
+
+/* 13. Card Shuffle */
+.gk-ld-shuffle {
+  position: relative;
+  width: 44px;
+  height: 36px;
+}
+.gk-ld-shuffle span {
+  position: absolute;
+  inset: 4px 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--gk-ld-ink);
+  background: var(--gk-ld-surface);
+  animation: gk-ld-card-deal 1.2s ease-in-out infinite;
+}
+.gk-ld-shuffle span:nth-child(2) { animation-delay: 240ms; }
+.gk-ld-shuffle span:nth-child(3) { animation-delay: 480ms; }
+
+/* 14. Grid Ripple */
+.gk-ld-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 8px);
+  gap: 4px;
+}
+.gk-ld-grid span {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--gk-ld-accent);
+  animation: gk-ld-grid-wave 1.1s ease-in-out infinite;
+}
+
+/* 15. Thinking Text */
+.gk-ld-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--gk-ld-ink);
+}
+.gk-ld-thinking-text {
+  background: linear-gradient(90deg, var(--gk-ld-muted) 0%, var(--gk-ld-ink) 50%, var(--gk-ld-muted) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gk-ld-shimmer 1.6s linear infinite;
+}
+
+/* 16. Newton's Cradle */
+.gk-ld-cradle {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  height: 36px;
+  padding-top: 2px;
+  border-top: 2px solid var(--gk-ld-ink);
+}
+.gk-ld-cradle-arm {
+  width: 10px;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+.gk-ld-cradle-arm::before {
+  content: "";
+  width: 1.5px;
+  flex: 1;
+  background: var(--gk-ld-muted);
+}
+.gk-ld-cradle-arm::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--gk-ld-ink);
+}
+.gk-ld-cradle-arm:first-child { animation: gk-ld-cradle-l 1s ease-in-out infinite; }
+.gk-ld-cradle-arm:last-child { animation: gk-ld-cradle-r 1s ease-in-out infinite; }
+
+@keyframes gk-ld-spin { to { transform: rotate(360deg); } }
+@keyframes gk-ld-elastic {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-7px) scale(1.16, 0.88); }
+}
+@keyframes gk-ld-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes gk-ld-dot-breathe {
+  0%, 100% { transform: scale(0.45); opacity: 0.35; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+@keyframes gk-ld-orbit-spin {
+  to { transform: rotateX(64deg) rotateZ(360deg); }
+}
+@keyframes gk-ld-bar-pulse {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+@keyframes gk-ld-flip {
+  0%, 40% { transform: rotate(0deg); }
+  50%, 90% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes gk-ld-trace {
+  to { stroke-dashoffset: -160; }
+}
+@keyframes gk-ld-card-deal {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(10px, -4px, 0) rotate(8deg); }
+}
+@keyframes gk-ld-grid-wave {
+  0%, 100% { transform: scale(0.55); opacity: 0.4; }
+  50% { transform: scale(1); opacity: 1; }
+}
+@keyframes gk-ld-cradle-l {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(28deg); }
+}
+@keyframes gk-ld-cradle-r {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  75% { transform: rotate(-28deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-ld-scope *,
+  .gk-ld-scope *::before,
+  .gk-ld-scope *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .gk-ld-thinking-text {
+    background: none;
+    color: var(--gk-ld-ink);
+  }
+  .gk-ld-static-pill {
+    display: inline-block;
+  }
+}

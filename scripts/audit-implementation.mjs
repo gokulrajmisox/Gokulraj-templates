@@ -237,6 +237,48 @@ add(
   nmSignals >= 2 ? "" : "Consider adopting Section 36 tokens: @media (hover: hover) and (pointer: fine), :active scale(0.97), scale(0.95) entrances, and trigger-anchored transform-origin."
 );
 
+// 10. Anti-Slop Tells Audit (FCD Section 38.7 — 3+ tells = redesign section)
+const slopTells = [];
+const copyText = isHtmlTarget ? visibleHtml : allText;
+if (/\bseamless(?:ly)?\b/i.test(copyText)) slopTells.push('buzzword "seamless"');
+if (/\bnow in beta\b/i.test(copyText)) slopTells.push('"Now in beta" pill');
+if (/✨/.test(copyText)) slopTells.push("decorative sparkle emoji");
+if (/\banimate-pulse\b/.test(allText) && /status|live|online|dot/i.test(allText)) slopTells.push("blinking status dot");
+if (/(?:10,000\+|50,000\+|100,000\+)\s*(?:happy\s+)?(?:users|customers)/i.test(copyText)) slopTells.push("generic unverified user-count stat");
+if (/border-left\s*:\s*[3-6]px\s+solid/i.test(allText)) slopTells.push("colored left accent border on cards");
+if (/\b(?:01|02|03)\b/.test(copyText) && isHtmlTarget && /<section/i.test(allText)) {
+  const numHeadings = (visibleHtml.match(/\b0[1-6]\b/g) || []).length;
+  if (numHeadings >= 3) slopTells.push("default 01/02/03 section numbering");
+}
+add(
+  "Anti-Slop Tells (Sec 38.7)",
+  slopTells.length >= 3 ? "FAIL" : slopTells.length > 0 ? "WARN" : "PASS",
+  `${slopTells.length} tell(s) flagged${slopTells.length ? `: ${slopTells.join(", ")}` : ""}`,
+  slopTells.length >= 3
+    ? "3 or more AI-slop tells detected — redesign affected sections or document deliberate brand justification."
+    : slopTells.length > 0
+      ? "Verify flagged tell(s) are deliberate, documented brand decisions."
+      : ""
+);
+
+// 11. Craft-Detail Checklist (FCD Section 38.11)
+const hasTitleTag = !isHtmlTarget || /<title>[^<]+<\/title>/i.test(allText);
+const hasOgPreview = !isHtmlTarget || /property=["']og:title["']/i.test(allText);
+const hasTabularNums = /tabular-nums/.test(allText);
+const hasNowrapBtn = /white-space\s*:\s*nowrap/.test(allText);
+const stripsFocusOutline = /outline\s*:\s*(?:none|0)\s*;/.test(allText) && !/:focus-visible\s*\{[^}]*(?:outline|box-shadow)/s.test(allText);
+const craftIssues = [];
+if (!hasTitleTag) craftIssues.push("missing <title>");
+if (!hasOgPreview) craftIssues.push("missing og:title social preview");
+if (stripsFocusOutline) craftIssues.push("outline: none without :focus-visible ring");
+if (!hasNowrapBtn) craftIssues.push("no white-space: nowrap button wrap guard");
+add(
+  "Craft-Detail Polish (Sec 38.11)",
+  stripsFocusOutline ? "FAIL" : craftIssues.length === 0 ? "PASS" : "WARN",
+  `title=${hasTitleTag}, ogPreview=${hasOgPreview}, tabularNums=${hasTabularNums}, nowrapButtons=${hasNowrapBtn}, focusSafe=${!stripsFocusOutline}`,
+  craftIssues.length > 0 ? `Review: ${craftIssues.join("; ")}.` : ""
+);
+
 const summary = {
   target: targetPath,
   filesScanned: files.length,
