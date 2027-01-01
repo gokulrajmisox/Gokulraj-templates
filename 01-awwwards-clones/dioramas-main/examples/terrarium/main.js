@@ -1,10 +1,12 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
 import { preloader, cursor, magnetic, worldNav } from '../../src/core/ui.js';
 import { FogGlass, bellProfile } from './glass.js';
 import { walnutMaterial, linenTextures, plasterTextures, WindowCookie, walnutBase, substrateLayers } from './set.js';
+
+if (maybeEnterStaticFallback('terrarium', { theme: 'light' })) await new Promise(() => {});
 
 const Q = new URLSearchParams(location.search);
 const MOBILE = matchMedia('(max-width: 760px)').matches;

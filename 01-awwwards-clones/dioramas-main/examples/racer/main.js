@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -15,6 +15,8 @@ import {
 } from './fx.js';
 import { EngineAudio } from './audio.js';
 import { Tacho } from './tacho.js';
+
+if (maybeEnterStaticFallback('racer', { theme: 'dark' })) await new Promise(() => {});
 
 const D = Math.PI / 180;
 const Q = new URLSearchParams(location.search);

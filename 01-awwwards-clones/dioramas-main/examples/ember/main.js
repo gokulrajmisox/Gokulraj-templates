@@ -1,5 +1,5 @@
 import { ToneMappingMode } from 'postprocessing';
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal, ScrollTrigger } from '../../src/core/scroll.js';
@@ -11,6 +11,8 @@ import { analyseSword, heatMaterial } from './heat.js';
 import { Sparks, Embers, Steam, HeatHaze, puffTexture } from './fx.js';
 import { ForgeAudio } from './audio.js';
 import { buildSmithy, ROOM, FIRE, TROUGH, WATER_Y, PRES_Y, PEGS, BLOCK, BLOCK_H } from './smithy.js';
+
+if (maybeEnterStaticFallback('ember', { theme: 'dark' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const coarse = matchMedia('(pointer: coarse)').matches;

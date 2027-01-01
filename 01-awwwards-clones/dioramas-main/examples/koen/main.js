@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, range, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, range, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh, url } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -10,6 +10,8 @@ import { U, patchTreeMaterial, treeDepthMaterial, patchBarkMaterial, barkDepthMa
 import { Fall, Drift } from './particles.js';
 import { treeState, worldState, wrap, seasonIndex } from './seasons.js';
 import { Dial } from './dial.js';
+
+if (maybeEnterStaticFallback('koen', { theme: 'light' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const MOBILE = matchMedia('(max-width: 900px)').matches;
@@ -631,7 +633,7 @@ gsap.set('.eyebrow, .hero-sub, .hero-cta, .hint, .nav, .hero-vert, .dial-wrap', 
 await treeLoad;
 // The page opens in late autumn: some leaves are already down on the moss and the slab.
 if (A) { const ts0 = treeState(2); for (let i = 0; i < 90; i++) spawnLeaf(ts0, { landed: 1 + Math.random() * 30 }); }
-await document.fonts.ready;
+await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2000))]).catch(() => {});
 layout();
 addEventListener('resize', () => { layout(); });
 new ResizeObserver(() => layout()).observe(document.body);

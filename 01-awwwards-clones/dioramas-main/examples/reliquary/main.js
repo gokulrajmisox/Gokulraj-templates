@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal, elementProgress } from '../../src/core/scroll.js';
@@ -7,6 +7,8 @@ import { PlanarReflection } from '../../src/core/reflector.js';
 import { VolumetricSpotEffect } from '../../src/core/volumetric.js';
 import { bakeTexture, fbmNormal } from '../../src/core/textures.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+if (maybeEnterStaticFallback('reliquary', { theme: 'dark' })) await new Promise(() => {});
 
 // ─── The collection ────────────────────────────────────────────────────────────
 const D = Math.PI / 180;

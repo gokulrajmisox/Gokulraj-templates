@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -10,6 +10,8 @@ import { Patisserie, TYPES, FLAVOURS } from './pastry.js';
 import { Coffret } from './coffret.js';
 import { Dust, Marks } from './fx.js';
 import { Foley } from './sound.js';
+
+if (maybeEnterStaticFallback('sucre', { theme: 'light' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const isTouch = matchMedia('(pointer: coarse)').matches;
@@ -502,7 +504,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
   lenis.scrollTo(id === '#top' ? 0 : el, { duration: 2.2, easing: t => 1 - Math.pow(1 - t, 4) });
 }));
 
-const [types] = await Promise.all([Promise.all(typeLoads), physicsReady, cakeLoad, document.fonts.ready]);
+const [types] = await Promise.all([Promise.all(typeLoads), physicsReady, cakeLoad, Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2000))]).catch(() => {})]);
 await Promise.all([document.fonts.load('italic 500 80px "Playfair Display"'), document.fonts.load('600 20px "DM Sans"')]).catch(() => {});
 for (const { def, g, s } of types) pat.addType(def, g, s);
 if (DBG.has('log')) for (const k in pat.types) console.log(k, pat.types[k].dim.toArray().map(v => v.toFixed(3)).join(','), 'hy', pat.types[k].hy.toFixed(3));

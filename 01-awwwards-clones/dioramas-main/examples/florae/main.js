@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, damp, clamp, smooth, lerp } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, damp, clamp, smooth, lerp , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal, SplitText } from '../../src/core/scroll.js';
@@ -7,6 +7,8 @@ import { bakeTexture } from '../../src/core/textures.js';
 import { GPUComputationRenderer } from 'three/examples/jsm/misc/GPUComputationRenderer.js';
 import { sampleMesh, packShape, spiralShape, anchorOf } from './shapes.js';
 import { VELOCITY, POSITION, CORE_VERT, CORE_FRAG, GLOW_VERT, GLOW_FRAG, MOTE_VERT, MOTE_FRAG, PAPER_VERT, PAPER_FRAG } from './shaders.js';
+
+if (maybeEnterStaticFallback('florae', { theme: 'light' })) await new Promise(() => {});
 
 const Q = new URLSearchParams(location.search);
 const MOBILE = matchMedia('(max-width: 760px)').matches;

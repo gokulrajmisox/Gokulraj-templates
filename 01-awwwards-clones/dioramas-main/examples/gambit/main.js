@@ -1,4 +1,4 @@
-import { Engine, THREE, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal, elementProgress } from '../../src/core/scroll.js';
@@ -11,6 +11,8 @@ import { PLIES, PLY_COUNT, EPILOGUE, initialPieces, replay, squareXZ, xzSquare, 
 import { boardTextures, walnutTextures, leatherTextures, coordinateTexture, marbleMaterial, BRASS } from './materials.js';
 import { buildTour, sound } from './extras.js';
 import { buildSalon, TABLES } from './salon.js';
+
+if (maybeEnterStaticFallback('gambit', { theme: 'light' })) await new Promise(() => {});
 
 const D = Math.PI / 180;
 const DBG = new URLSearchParams(location.search);

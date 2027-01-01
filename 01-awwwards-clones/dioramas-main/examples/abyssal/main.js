@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -8,6 +8,8 @@ import { fbmNormal, fbmTexture } from '../../src/core/textures.js';
 import { AbyssEffect, waterSurface, waterDome, patchWater, waterUniforms } from './ocean.js';
 import { marineSnow, spawner, jellyfish, fishSchool, ventPlume, terrain, beacon, floodUniforms } from './life.js';
 import { odometer, tempAt, pressureAt, lightAt, fmtLight, fmtTime, zoneAt, LOG } from './hud.js';
+
+if (maybeEnterStaticFallback('abyssal', { theme: 'dark' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

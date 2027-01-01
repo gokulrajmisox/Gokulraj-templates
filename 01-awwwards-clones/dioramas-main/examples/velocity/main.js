@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, sampleSurface, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -7,6 +7,8 @@ import { PlanarReflection } from '../../src/core/reflector.js';
 import { Lens, MODES } from './lens.js';
 import { buildCyc, matTexture, ContactShadow, MM } from './studio.js';
 import { NOISE, DISSOLVE } from './shaders.js';
+
+if (maybeEnterStaticFallback('velocity', { theme: 'dark' })) await new Promise(() => {});
 
 const Q = new URLSearchParams(location.search);
 // Canvas-drawn labels (floor ruler, CAD dimensions) need the mono face.

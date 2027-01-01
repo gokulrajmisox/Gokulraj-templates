@@ -6,13 +6,51 @@ import {
   SMAAEffect, VignetteEffect, NoiseEffect, ChromaticAberrationEffect, BlendFunction,
 } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
+import { activateStaticPoster, prefersReducedMotion, inferWorldSlug } from './ui.js';
 
 export { THREE };
+
+let _webglSupport = null;
+export function hasWebGL() {
+  if (_webglSupport !== null) return _webglSupport;
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+    _webglSupport = Boolean(gl);
+    gl?.getExtension?.('WEBGL_lose_context')?.loseContext?.();
+  } catch {
+    _webglSupport = false;
+  }
+  return _webglSupport;
+}
+
+/**
+ * Exit loader immediately into a static poster + readable HTML fallback when
+ * WebGL is unavailable or prefers-reduced-motion: reduce is active.
+ */
+export function maybeEnterStaticFallback(slug = inferWorldSlug(), { theme = 'dark' } = {}) {
+  const noGl = !hasWebGL();
+  const reduced = prefersReducedMotion();
+  if (!noGl && !reduced) return false;
+  activateStaticPoster({ slug, reason: noGl ? 'no-webgl' : 'reduced-motion', theme });
+  return true;
+}
 
 const TONE = {
   agx: ToneMappingMode.AGX, aces: ToneMappingMode.ACES_FILMIC, neutral: ToneMappingMode.NEUTRAL,
   reinhard: ToneMappingMode.REINHARD2, linear: ToneMappingMode.LINEAR,
 };
+
+function isSoftwareRenderer(renderer) {
+  try {
+    const gl = renderer.getContext();
+    const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+    const name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : String(gl?.getParameter(gl.RENDERER) || '');
+    return /swiftshader|llvmpipe|software|mesa offscreen|microsoft basic render/i.test(name);
+  } catch {
+    return false;
+  }
+}
 
 export class Engine {
   constructor({
@@ -20,12 +58,20 @@ export class Engine {
     shadows = true, alpha = false, post = {}, fixedSize = null,
   } = {}) {
     this.canvas = canvas;
-    this.maxDpr = dpr;
+    const isMobile = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 768px), (pointer: coarse)').matches;
+    this.maxDpr = isMobile ? Math.min(dpr, 1.25) : dpr;
     this.fixedSize = fixedSize;
-    this.renderer = new THREE.WebGLRenderer({
-      canvas, antialias: false, alpha, stencil: false, depth: true, powerPreference: 'high-performance',
-    });
+    try {
+      this.renderer = new THREE.WebGLRenderer({
+        canvas, antialias: false, alpha, stencil: false, depth: true, powerPreference: 'high-performance',
+      });
+    } catch (err) {
+      activateStaticPoster({ reason: 'no-webgl' });
+      throw err;
+    }
     const r = this.renderer;
+    this.isSoftware = isSoftwareRenderer(r);
+    if (this.isSoftware) this.maxDpr = Math.min(this.maxDpr, 1);
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.NoToneMapping; // tone mapping happens in the post stack (HDR bloom first)
     r.shadowMap.enabled = shadows;
@@ -59,7 +105,7 @@ export class Engine {
     const renderPass = new RenderPass(this.scene, this.camera);
     composer.addPass(renderPass);
     let ao = null;
-    if (p.ao !== false) {
+    if (p.ao !== false && !this.isSoftware) {
       ao = new N8AOPostPass(this.scene, this.camera, 1, 1);
       Object.assign(ao.configuration, {
         aoRadius: 1.2, distanceFalloff: 1.0, intensity: 2.2, denoiseSamples: 8, denoiseRadius: 12,
@@ -69,7 +115,7 @@ export class Engine {
     }
     const effects = [];
     const bloom = p.bloom === false ? null : new BloomEffect({
-      intensity: 0.9, luminanceThreshold: 0.85, luminanceSmoothing: 0.3, mipmapBlur: true, radius: 0.72, levels: 8,
+      intensity: 0.9, luminanceThreshold: 0.85, luminanceSmoothing: 0.3, mipmapBlur: true, radius: 0.72, levels: this.isSoftware ? 4 : 8,
       ...(p.bloom ?? {}),
     });
     if (bloom) effects.push(bloom);
@@ -78,7 +124,7 @@ export class Engine {
     effects.push(tone);
     for (const e of (typeof p.extra === 'function' ? p.extra(this.camera, this.scene) : p.extra ?? [])) effects.push(e); // display-space effects
     let ca = null;
-    if (p.ca) {
+    if (p.ca && !this.isSoftware) {
       // Own pass: CA samples its input buffer directly, so inside the main pass it would read un-tone-mapped HDR.
       ca = new ChromaticAberrationEffect({ offset: new THREE.Vector2(p.ca, p.ca), radialModulation: true, modulationOffset: 0.35 });
     }
@@ -88,7 +134,7 @@ export class Engine {
     if (noise) { noise.blendMode.opacity.value = p.noise ?? 0.06; effects.push(noise); }
     composer.addPass(new EffectPass(this.camera, ...effects));
     if (ca) composer.addPass(new EffectPass(this.camera, ca));
-    if (p.smaa !== false) composer.addPass(new EffectPass(this.camera, new SMAAEffect()));
+    if (p.smaa !== false && !this.isSoftware) composer.addPass(new EffectPass(this.camera, new SMAAEffect()));
     return { composer, renderPass, ao, bloom, tone, vignette, noise, ca };
   }
 
@@ -174,10 +220,13 @@ export function studioEnvironment(renderer, {
 
 /** Fit an object into a box of the given size and rest it on y=0 (or centre it). */
 export function normalize(obj, size = 2, { ground = true, axis = 'max' } = {}) {
+  if (!obj) return obj;
   obj.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(obj);
+  if (box.isEmpty()) return obj;
   const dim = box.getSize(new THREE.Vector3());
   const ref = axis === 'y' ? dim.y : axis === 'x' ? dim.x : Math.max(dim.x, dim.y, dim.z);
+  if (!ref || !Number.isFinite(ref) || ref < 1e-6) return obj;
   const s = size / ref;
   obj.scale.multiplyScalar(s);
   obj.updateMatrixWorld(true);
@@ -190,12 +239,14 @@ export function normalize(obj, size = 2, { ground = true, axis = 'max' } = {}) {
 
 /** Walk a loaded model: shadows, anisotropy, env intensity, optional material tweaks. */
 export function prepModel(obj, renderer, { cast = true, receive = true, env = 1, rough = null, metal = null, onMat = null } = {}) {
-  const aniso = renderer.capabilities.getMaxAnisotropy();
+  if (!obj) return obj;
+  const aniso = renderer?.capabilities?.getMaxAnisotropy?.() ?? 4;
   obj.traverse(o => {
     if (!o.isMesh) return;
     o.castShadow = cast; o.receiveShadow = receive;
     const mats = Array.isArray(o.material) ? o.material : [o.material];
     for (const m of mats) {
+      if (!m) continue;
       for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m[k]) m[k].anisotropy = aniso;
       if ('envMapIntensity' in m) m.envMapIntensity = env;
       if (rough !== null) m.roughness = rough;

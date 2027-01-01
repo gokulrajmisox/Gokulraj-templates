@@ -1,4 +1,4 @@
-import { Engine, THREE, damp, clamp, smooth, lerp } from '../../src/core/engine.js';
+import { Engine, THREE, damp, clamp, smooth, lerp , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, elementProgress } from '../../src/core/scroll.js';
@@ -9,6 +9,8 @@ import { Dust } from './dust.js';
 import { Astronaut } from './astronaut.js';
 import { makeEarth, makeSun, makeStars } from './sky.js';
 import { buildOutpost } from './outpost.js';
+
+if (maybeEnterStaticFallback('artemis', { theme: 'dark' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const D2R = Math.PI / 180;
