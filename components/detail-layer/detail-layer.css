@@ -87,3 +87,228 @@
     transition: none !important;
   }
 }
+
+
+/* === Premium Detail Layer Addendum (Section Transitions, Parallax, Scroll, Media Showcase) === */
+.gk-dl-sticky-stack {
+  position: relative;
+}
+.gk-dl-sticky-panel {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.gk-dl-expanding-panel {
+  transform: scale(var(--gk-ep-scale, 1));
+  border-radius: var(--gk-ep-rad, 0px);
+  opacity: var(--gk-ep-op, 1);
+  overflow: hidden;
+  transform-origin: center top;
+}
+
+.gk-dl-pinned-wrap {
+  position: relative;
+}
+.gk-dl-pinned-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.gk-dl-pinned-slide {
+  position: absolute;
+  max-width: 720px;
+  padding: 24px;
+  transition: opacity 260ms ease-out, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-dl-pinned-slide.is-past { opacity: 0; transform: translate3d(0, -40px, 0); pointer-events: none; }
+.gk-dl-pinned-slide.is-active { opacity: 1; transform: translate3d(0, 0, 0); }
+.gk-dl-pinned-slide.is-future { opacity: 0; transform: translate3d(0, 40px, 0); pointer-events: none; }
+
+.gk-dl-pinned-stack-fallback {
+  display: grid;
+  gap: 16px;
+}
+.gk-dl-pinned-card {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 22, 26, 0.14);
+}
+
+.gk-dl-edge { line-height: 0; width: 100%; overflow: hidden; }
+.gk-dl-edge-svg { width: 100%; height: clamp(32px, 5vw, 68px); display: block; }
+
+.gk-dl-manifesto {
+  font-size: clamp(1.45rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+}
+.gk-dl-manifesto span { transition: opacity 160ms ease-out; }
+
+.gk-dl-inner-px {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.gk-dl-inner-px img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.14);
+}
+
+.gk-dl-col-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  overflow: hidden;
+}
+.gk-dl-col-track { display: grid; gap: 16px; }
+.gk-dl-col-item { margin: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; }
+.gk-dl-col-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.gk-dl-float-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(180px, 280px);
+  gap: 28px;
+  align-items: center;
+}
+.gk-dl-float-media {
+  max-width: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+.gk-dl-float-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.gk-dl-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  pointer-events: none;
+  background: rgba(20, 22, 26, 0.08);
+}
+.gk-dl-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary, #1f5eff);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.gk-dl-pcar {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: center;
+}
+.gk-dl-pcar-viewport { overflow: hidden; border-radius: 18px; }
+.gk-dl-pcar-track {
+  display: flex;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-dl-pcar-slide { min-width: 100%; margin: 0; }
+.gk-dl-pcar-slide img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.gk-dl-pcar-slide figcaption { padding: 10px 4px 0; font-size: 0.9rem; font-weight: 600; }
+
+.gk-dl-nav-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(20, 22, 26, 0.18);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gk-dl-nav-btn:active:not(:disabled) { transform: scale(0.97); }
+.gk-dl-nav-btn:focus-visible { outline: 2px solid var(--color-primary, #1f5eff); outline-offset: 3px; }
+.gk-dl-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.gk-dl-stat { display: grid; gap: 4px; }
+.gk-dl-stat-num { font-size: clamp(2rem, 5vw, 3.6rem); font-variant-numeric: tabular-nums slashed-zero; line-height: 1; }
+.gk-dl-stat-label { font-size: 0.9rem; color: var(--color-muted, #5a616e); }
+
+.gk-dl-ent {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease-out, clip-path 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-dl-ent--blur-in[data-armed="true"]:not(.is-in) { opacity: 0; filter: blur(8px); transform: scale(0.97); }
+.gk-dl-ent--tilt-in[data-armed="true"]:not(.is-in) { opacity: 0; transform: perspective(700px) rotateX(8deg) translateY(18px); }
+.gk-dl-ent--mask-reveal[data-armed="true"]:not(.is-in) { clip-path: inset(0 0 100% 0); }
+.gk-dl-ent--line-reveal[data-armed="true"]:not(.is-in) { opacity: 0; transform: translate3d(0, 18px, 0); }
+
+.gk-dl-svg-mask {
+  overflow: hidden;
+  border-radius: 18px;
+  clip-path: circle(var(--gk-mask-r, 100%) at 50% 50%);
+}
+.gk-dl-svg-mask img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.gk-dl-type-mask-hero {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: clamp(40px, 8vw, 96px) 20px;
+}
+.gk-dl-type-mask-word {
+  margin: 0;
+  font-size: clamp(3.4rem, 15vw, 13rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gk-dl-type-mask-sub { margin: 16px 0 0; max-width: 52ch; color: var(--color-muted, #5a616e); }
+
+.gk-dl-pixel-reveal { position: relative; overflow: hidden; border-radius: 16px; }
+.gk-dl-pixel-reveal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gk-dl-pixel-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+
+.gk-dl-keyhole.is-expanding { animation: gk-dl-keyhole-open 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes gk-dl-keyhole-open {
+  from { clip-path: circle(22% at 50% 50%); }
+  to { clip-path: circle(140% at 50% 50%); }
+}
+
+@media (max-width: 768px) {
+  .gk-dl-col-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gk-dl-float-text,
+  .gk-dl-pcar { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .gk-dl-col-gallery { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gk-dl-expanding-panel,
+  .gk-dl-pinned-slide,
+  .gk-dl-inner-px img,
+  .gk-dl-pcar-track,
+  .gk-dl-ent,
+  .gk-dl-svg-mask,
+  .gk-dl-keyhole {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}

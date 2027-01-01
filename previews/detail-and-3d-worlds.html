@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokulraj Templates — Detail Layer Addendum, Scroll-3D &amp; 3D World Websites</title>
+  <meta name="description" content="Live verification gallery for StickyStack, ExpandingPanel, PixelWaveTransition, InnerImageParallax, ScrollProgressBar, Cursor Whitelist, Micro-Interactions, Scroll-Driven 3D (RefractiveHero &amp; VelocityGrid), and Bounded 3D WorldShell with 4 fallback tiers." />
+  <meta property="og:title" content="Gokulraj Templates — Detail Layer &amp; 3D Worlds Showcase" />
+  <meta property="og:description" content="Interactive verification of Motion Tiers, Section/Page Transitions, Parallax, Scroll-Driven 3D, and HTML-inside-shell 3D World Websites." />
+  <meta property="og:image" content="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" />
+  <link rel="stylesheet" href="../components/detail-layer/detail-layer.css" />
+  <link rel="stylesheet" href="../components/cursors/cursor-addendum.css" />
+  <link rel="stylesheet" href="../components/specimens/specimens.css" />
+  <link rel="stylesheet" href="../components/scroll-3d/scroll-3d.css" />
+  <link rel="stylesheet" href="../templates/3d-experiences/worlds/worlds.css" />
+  <style>
+    :root {
+      --color-surface: #f4f5f7;
+      --color-surface-card: #ffffff;
+      --color-ink: #14161a;
+      --color-muted: #5a616e;
+      --color-primary: #1f5eff;
+      --color-line: rgba(20, 22, 26, 0.14);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--color-surface);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 32px) 64px;
+      display: grid;
+      gap: 36px;
+    }
+    .card-sec {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-line);
+      border-radius: 22px;
+      padding: clamp(20px, 3.5vw, 36px);
+      display: grid;
+      gap: 20px;
+    }
+    .card-sec h2 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.85rem); letter-spacing: -0.025em; }
+    .sub { margin: 4px 0 0; color: var(--color-muted); max-width: 68ch; font-size: 0.94rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .btn {
+      min-height: 44px; padding: 0 18px; border-radius: 9999px;
+      border: 1px solid var(--color-line); background: #ffffff; color: var(--color-ink);
+      font: inherit; font-size: 0.9rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .btn--primary { background: var(--color-ink); color: #ffffff; border-color: var(--color-ink); }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+    .num { font-variant-numeric: tabular-nums slashed-zero; }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { border-color: var(--color-ink); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Inline transition plan: ScrollProgressBar scaleX + SectionEdge + ExpandingPanel + PixelWaveTransition + WorldShell ENTER WORLD gate -->
+  <div class="gk-dl-progress-track" aria-hidden="true"><div id="scroll-prog" class="gk-dl-progress-fill"></div></div>
+
+  <main class="shell">
+    <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+      <div>
+        <h1 style="margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-0.03em;">Detail Layer Addendum &amp; 3D Worlds</h1>
+        <p class="sub">Live verification of Motion Tiers, Section &amp; Page Transitions, Subtle Parallax, Cursor Whitelist, Micro-Interactions, Scroll-Driven 3D, and Bounded 3D World Websites.</p>
+      </div>
+      <nav aria-label="Quick sections" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="#sec-3d-hero" class="btn" style="display:inline-flex;align-items:center;text-decoration:none;">Scroll 3D</a>
+        <a href="#sec-world" class="btn" style="display:inline-flex;align-items:center;text-decoration:none;">3D World</a>
+        <button type="button" id="run-pixel-wave" class="btn btn--primary">Run Pixel Wave</button>
+      </nav>
+    </header>
+
+    <!-- 1. Scroll-Driven 3D: RefractiveHero (HTML paints LCP first, 4 fallback tiers, pauses off-screen/hidden) -->
+    <section id="sec-3d-hero" class="gk-s3d-scope" data-tier="plain-html" aria-label="Refractive Hero">
+      <div class="gk-s3d-stage" style="min-height:460px;">
+        <div class="gk-s3d-poster" aria-hidden="true"></div>
+        <canvas id="refractive-canvas" class="gk-s3d-canvas" aria-hidden="true"></canvas>
+        <div class="gk-s3d-overlay">
+          <h2 class="gk-s3d-title">Optical Glass Instrument</h2>
+          <p style="margin:0;color:var(--s3d-muted);">HTML headline and CTA paint immediately for LCP. WebGL refractive shader lazy-loads behind them, cuts dispersion/transmission first in Reduced tier, and falls back cleanly to plain HTML when WebGL is disabled.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <a href="#sec-world" class="gk-s3d-btn gk-s3d-btn--primary">Inspect World Shell</a>
+            <span id="s3d-tier-badge" class="num" style="font-size:0.84rem;color:var(--s3d-muted);">Active tier: detecting…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bounded 3D World Website: WorldShell (HTML-inside-shell, ENTER WORLD gate, persistent 2D chrome, discrete moods) -->
+    <section id="sec-world" class="gk-wld-shell" data-archetype="island-portfolio" data-tier="plain-html" data-mood="dusk" aria-label="Bounded Island World">
+      <header class="gk-wld-chrome">
+        <strong>North Island Studio</strong>
+        <nav aria-label="World chrome navigation">
+          <ul class="gk-wld-nav" role="list">
+            <li><a href="#poi-lighthouse">Lighthouse</a></li>
+            <li><a href="#poi-archive">Archive</a></li>
+            <li><a href="#poi-atelier">Atelier</a></li>
+          </ul>
+        </nav>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="mood-btn" class="gk-wld-btn">Lighting: dusk</button>
+          <button type="button" id="audio-btn" class="gk-wld-btn" aria-pressed="false">Sound off (140 KB)</button>
+        </div>
+      </header>
+      <div class="gk-wld-viewport" style="min-height:420px;">
+        <div class="gk-wld-backdrop" aria-hidden="true"></div>
+        <canvas id="world-canvas" class="gk-wld-canvas" aria-hidden="true" hidden></canvas>
+        <div class="gk-wld-gate">
+          <h2 style="margin:0;font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.05;">Bounded Portfolio Island</h2>
+          <p style="margin:0;color:var(--wld-muted);">Landing copy paints immediately. Click Enter World to mount the bounded WebGL stage behind this HTML shell — every POI remains keyboard-accessible in DOM even with WebGL off.</p>
+          <button type="button" id="enter-world-btn" class="gk-wld-btn gk-wld-btn--primary" style="width:fit-content;">Enter world</button>
+        </div>
+        <nav class="gk-wld-poi-layer" aria-label="Points of interest">
+          <button type="button" class="gk-wld-poi-pin" data-poi="lighthouse" aria-current="location">Lighthouse</button>
+          <button type="button" class="gk-wld-poi-pin" data-poi="archive">Archive</button>
+          <button type="button" class="gk-wld-poi-pin" data-poi="atelier">Atelier</button>
+        </nav>
+        <article id="poi-panel" class="gk-wld-panel" aria-live="polite">
+          <strong id="poi-title">Lighthouse</strong>
+          <p id="poi-detail" style="margin:0;color:var(--wld-muted);font-size:0.92rem;">Signal tower showcasing real-time lighting studies and discrete mood presets.</p>
+        </article>
+      </div>
+      <div class="gk-wld-dom-directory">
+        <article id="poi-lighthouse" class="gk-wld-dom-card"><strong>Lighthouse</strong><p style="margin:0;font-size:0.86rem;color:var(--wld-muted);">Lighting &amp; shader studies</p></article>
+        <article id="poi-archive" class="gk-wld-dom-card"><strong>Archive</strong><p style="margin:0;font-size:0.86rem;color:var(--wld-muted);">Selected architectural projects</p></article>
+        <article id="poi-atelier" class="gk-wld-dom-card"><strong>Atelier</strong><p style="margin:0;font-size:0.86rem;color:var(--wld-muted);">Contact &amp; studio commissions</p></article>
+      </div>
+    </section>
+
+    <!-- 3. Detail Layer Addendum: Micro-Interactions, Cursor Whitelist & Subtle Parallax -->
+    <section id="sec-detail" class="card-sec">
+      <div>
+        <h2>Detail Layer Addendum — Micro-Interactions, Cursor Whitelist &amp; Parallax</h2>
+        <p class="sub">CopyMorph (&lt;300ms), FloatField (20px→14px, blur validation), PressToFlattenHero (non-drag toggle), and InboxActionSuite.</p>
+      </div>
+      <div class="grid-2">
+        <div class="gk-ca-spotlight" id="spotlight-card">
+          <strong>CardSpotlight + CopyMorph</strong>
+          <p style="margin:6px 0 12px;color:var(--color-muted);font-size:0.9rem;">Tracks --x / --y on hover-capable pointers and reveals on :focus-within.</p>
+          <button type="button" id="copy-morph-btn" class="gk-sp-scope gk-sp-btn gk-sp-btn--primary" aria-live="polite">⧉ Copy</button>
+        </div>
+
+        <div style="padding:20px;border-radius:16px;border:1px solid var(--color-line);display:grid;gap:12px;">
+          <strong>FloatField (20px → 14px, blur error)</strong>
+          <div style="position:relative;padding-top:18px;border-bottom:1.5px solid var(--color-line);">
+            <label for="float-email" id="float-label" style="position:absolute;left:0;top:18px;font-size:20px;color:var(--color-muted);pointer-events:none;transition:top 180ms ease-out,font-size 180ms ease-out;">Work email</label>
+            <input id="float-email" type="email" style="width:100%;min-height:40px;border:0;background:transparent;font:inherit;font-size:1rem;" />
+          </div>
+          <span id="float-msg" role="alert" style="font-size:0.84rem;color:#c9302c;" hidden>Enter a valid email address.</span>
+        </div>
+
+        <div class="gk-ca-flatten" id="flatten-demo">
+          <div class="gk-ca-flatten-stage" style="padding:20px;background:#14161a;color:#ffffff;">
+            <strong>PressToFlattenHero</strong>
+            <p style="margin:6px 0 0;opacity:0.78;font-size:0.9rem;">Press-and-hold or activate the button below for full keyboard/touch parity.</p>
+          </div>
+          <button type="button" id="flatten-btn" class="gk-ca-btn" aria-pressed="false">Flatten perspective</button>
+        </div>
+
+        <div style="padding:20px;border-radius:16px;border:1px solid var(--color-line);display:grid;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Inbox Action Suite</strong>
+            <span id="folder-badge" class="num" style="font-size:0.84rem;color:var(--color-muted);">Archive (4)</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="inbox-archive" class="btn">File to Archive</button>
+            <button type="button" id="inbox-undo" class="btn btn--primary" hidden>Undo</button>
+            <button type="button" id="inbox-star" class="btn" aria-pressed="false">☆ <span class="num">7</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pixel-wave-host" aria-hidden="true"></div>
+
+  <script>
+    // ScrollProgressBar (scaleX, origin left)
+    const prog = document.getElementById("scroll-prog");
+    const updateProg = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      prog.style.transform = `scaleX(${Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4)})`;
+    };
+    window.addEventListener("scroll", updateProg, { passive: true });
+    updateProg();
+
+    // Detect 4-tier quality
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const probeCanvas = document.createElement("canvas");
+    const hasGl = Boolean(probeCanvas.getContext("webgl2") || probeCanvas.getContext("webgl"));
+    const tier = !hasGl ? "plain-html" : reducedMotion ? "guided-static" : (coarse || window.innerWidth < 768 ? "reduced" : "full");
+
+    const heroSec = document.getElementById("sec-3d-hero");
+    heroSec.dataset.tier = tier;
+    document.getElementById("s3d-tier-badge").textContent = `Active tier: ${tier}`;
+    const worldSec = document.getElementById("sec-world");
+    worldSec.dataset.tier = tier;
+
+    // Shared minimal WebGL runner with DPR cap + off-screen & hidden-tab pause + FPS telemetry hook
+    window.__gkFpsFrames = 0;
+    function startWebGL(canvas, host, fragSrc, getUniforms) {
+      if (tier !== "full" && tier !== "reduced") return null;
+      const gl = canvas.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+      if (!gl) return null;
+      const vs = gl.createShader(gl.VERTEX_SHADER);
+      gl.shaderSource(vs, "attribute vec2 a; varying vec2 v; void main(){v=a*0.5+0.5;gl_Position=vec4(a,0.0,1.0);}");
+      gl.compileShader(vs);
+      const fs = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(fs, fragSrc);
+      gl.compileShader(fs);
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(prog, "a");
+      const uRes = gl.getUniformLocation(prog, "u_res");
+      const uTime = gl.getUniformLocation(prog, "u_time");
+      const uRed = gl.getUniformLocation(prog, "u_reduced");
+      const uMood = gl.getUniformLocation(prog, "u_mood");
+      const maxDpr = tier === "full" ? 2 : 1.25;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+        const r = host.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.round(r.width * dpr));
+        canvas.height = Math.max(1, Math.round(r.height * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      };
+      resize();
+      let inView = true, raf = 0;
+      const t0 = performance.now();
+      const loop = (now) => {
+        raf = 0;
+        if (!inView || document.visibilityState === "hidden") return;
+        window.__gkFpsFrames++;
+        const u = getUniforms();
+        gl.useProgram(prog);
+        gl.enableVertexAttribArray(a);
+        gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, (now - t0) * 0.001);
+        if (uRed) gl.uniform1f(uRed, tier === "reduced" ? 1 : 0);
+        if (uMood) gl.uniform1f(uMood, u.mood ?? 1);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        raf = requestAnimationFrame(loop);
+      };
+      const kick = () => { if (!raf && inView && document.visibilityState === "visible") raf = requestAnimationFrame(loop); };
+      new IntersectionObserver((es) => { inView = es.some((e) => e.isIntersecting); if (inView) kick(); }).observe(host);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") kick(); });
+      window.addEventListener("resize", resize);
+      kick();
+      return true;
+    }
+
+    startWebGL(
+      document.getElementById("refractive-canvas"),
+      heroSec,
+      `precision mediump float; varying vec2 v; uniform vec2 u_res; uniform float u_time; uniform float u_reduced;
+       void main(){
+         vec2 p=(v-0.5)*vec2(u_res.x/max(1.0,u_res.y),1.0);
+         float d=length(p-vec2(0.24,0.0));
+         float sp=smoothstep(0.38,0.36,d);
+         float sh=(1.0-u_reduced)*0.04;
+         vec3 prism=vec3(smoothstep(0.38,0.14,length(p-vec2(0.24+sh,0.0))),smoothstep(0.38,0.14,d),smoothstep(0.38,0.14,length(p-vec2(0.24-sh,0.0))))*(0.55+0.45*sin(d*10.0-u_time*0.8));
+         vec3 bg=mix(vec3(0.06,0.07,0.10),vec3(0.11,0.14,0.22),v.y);
+         gl_FragColor=vec4(mix(bg,prism,sp),1.0);
+       }`,
+      () => ({})
+    );
+
+    // WorldShell ENTER WORLD gate + discrete moods + POIs
+    const MOODS = ["noon", "dusk", "midnight"];
+    let moodIdx = 1;
+    const POIS = {
+      lighthouse: { title: "Lighthouse", detail: "Signal tower showcasing real-time lighting studies and discrete mood presets." },
+      archive: { title: "Archive", detail: "Curated architectural studies with bounded instanced meshes and verified asset licenses." },
+      atelier: { title: "Atelier", detail: "Studio enquiries and commissions — reachable in DOM at every quality tier." },
+    };
+    const enterBtn = document.getElementById("enter-world-btn");
+    const worldCanvas = document.getElementById("world-canvas");
+    if (tier !== "full" && tier !== "reduced") enterBtn.hidden = true;
+    enterBtn.addEventListener("click", () => {
+      enterBtn.textContent = "Preparing scene…";
+      enterBtn.disabled = true;
+      setTimeout(() => {
+        enterBtn.hidden = true;
+        worldCanvas.hidden = false;
+        worldSec.dataset.entered = "true";
+        startWebGL(
+          worldCanvas,
+          worldSec,
+          `precision mediump float; varying vec2 v; uniform vec2 u_res; uniform float u_mood;
+           void main(){
+             vec3 s0=vec3(0.11,0.20,0.34), s1=vec3(0.24,0.13,0.24), s2=vec3(0.04,0.06,0.11);
+             vec3 sky=u_mood<0.5?s0:(u_mood<1.5?s1:s2);
+             float hill=smoothstep(0.02,-0.02,(v.y-0.38)-0.05*sin(v.x*8.0));
+             gl_FragColor=vec4(mix(vec3(0.09,0.12,0.17),sky,1.0-hill*0.8),1.0);
+           }`,
+          () => ({ mood: moodIdx })
+        );
+      }, 180);
+    });
+
+    document.getElementById("mood-btn").addEventListener("click", (e) => {
+      moodIdx = (moodIdx + 1) % MOODS.length;
+      const m = MOODS[moodIdx];
+      worldSec.dataset.mood = m;
+      e.currentTarget.textContent = `Lighting: ${m}`;
+    });
+    document.getElementById("audio-btn").addEventListener("click", (e) => {
+      const next = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      e.currentTarget.setAttribute("aria-pressed", String(next));
+      e.currentTarget.textContent = next ? "Sound on (140 KB)" : "Sound off (140 KB)";
+    });
+    document.querySelectorAll("[data-poi]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = POIS[btn.dataset.poi];
+        if (!p) return;
+        document.getElementById("poi-title").textContent = p.title;
+        document.getElementById("poi-detail").textContent = p.detail;
+        document.querySelectorAll("[data-poi]").forEach((b) => {
+          if (b === btn) b.setAttribute("aria-current", "location");
+          else b.removeAttribute("aria-current");
+        });
+      });
+    });
+
+    // PixelWaveTransition demo (12 columns, orientation flip, DOM cleanup)
+    document.getElementById("run-pixel-wave").addEventListener("click", () => {
+      if (reducedMotion) return;
+      const host = document.getElementById("pixel-wave-host");
+      const portrait = window.innerHeight > window.innerWidth;
+      host.style.cssText = `position:fixed;inset:0;z-index:120;pointer-events:none;display:grid;${portrait ? "grid-template-rows:repeat(12,1fr)" : "grid-template-columns:repeat(12,1fr)"}`;
+      host.innerHTML = Array.from({ length: 12 }, (_, i) =>
+        `<span style="background:#14161a;margin:0 -0.5px;opacity:0.9;transition:opacity 240ms steps(4,end) ${i * 12}ms;"></span>`
+      ).join("");
+      setTimeout(() => { host.innerHTML = ""; host.style.cssText = ""; }, 420);
+    });
+
+    // Spotlight, CopyMorph, FloatField, PressToFlatten, Inbox
+    const spot = document.getElementById("spotlight-card");
+    spot.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = spot.getBoundingClientRect();
+      spot.style.setProperty("--x", `${e.clientX - r.left}px`);
+      spot.style.setProperty("--y", `${e.clientY - r.top}px`);
+    });
+    const cm = document.getElementById("copy-morph-btn");
+    cm.addEventListener("click", () => { cm.textContent = "✓ Copied"; setTimeout(() => (cm.textContent = "⧉ Copy"), 1400); });
+    const fInput = document.getElementById("float-email");
+    const fLabel = document.getElementById("float-label");
+    const fMsg = document.getElementById("float-msg");
+    const syncFloat = () => {
+      const up = document.activeElement === fInput || fInput.value.length > 0;
+      fLabel.style.top = up ? "0px" : "18px";
+      fLabel.style.fontSize = up ? "14px" : "20px";
+    };
+    fInput.addEventListener("focus", syncFloat);
+    fInput.addEventListener("input", syncFloat);
+    fInput.addEventListener("blur", () => {
+      syncFloat();
+      fMsg.hidden = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fInput.value.trim());
+    });
+    const flatWrap = document.getElementById("flatten-demo");
+    const flatBtn = document.getElementById("flatten-btn");
+    flatBtn.addEventListener("click", () => {
+      const next = !flatWrap.classList.contains("is-flat");
+      flatWrap.classList.toggle("is-flat", next);
+      flatBtn.setAttribute("aria-pressed", String(next));
+      flatBtn.textContent = next ? "Restore tilt" : "Flatten perspective";
+    });
+    let fCount = 4;
+    const fBadge = document.getElementById("folder-badge");
+    const archBtn = document.getElementById("inbox-archive");
+    const undoBtn = document.getElementById("inbox-undo");
+    archBtn.addEventListener("click", () => { fCount++; fBadge.textContent = `Archive (${fCount})`; archBtn.hidden = true; undoBtn.hidden = false; });
+    undoBtn.addEventListener("click", () => { fCount--; fBadge.textContent = `Archive (${fCount})`; archBtn.hidden = false; undoBtn.hidden = true; });
+    document.getElementById("inbox-star").addEventListener("click", (e) => {
+      const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+      e.currentTarget.innerHTML = `${on ? "★" : "☆"} <span class="num">${on ? 8 : 7}</span>`;
+    });
+  </script>
+</body>
+</html>

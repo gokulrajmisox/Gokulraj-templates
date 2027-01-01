@@ -1,0 +1,115 @@
+/* ============================================================================
+   Gokulraj Templates — Cursor Addendum (Whitelist Only · Hover-Capable Fine
+   Pointers Only · Full Touch & Keyboard Parity · Native Cursor Never Hidden)
+   ============================================================================ */
+
+.gk-ca-spotlight {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 22, 26, 0.14);
+  background: var(--color-surface, #ffffff);
+  overflow: hidden;
+  padding: 20px;
+}
+.gk-ca-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgba(31, 94, 255, 0.14), transparent 72%);
+  transition: opacity 180ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gk-ca-spotlight:hover::before,
+  .gk-ca-spotlight:focus-within::before {
+    opacity: 1;
+  }
+}
+
+.gk-ca-dot-grid {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 22, 26, 0.14);
+  background: var(--color-surface, #ffffff);
+  place-items: center;
+}
+.gk-ca-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(20, 22, 26, 0.28);
+  transition: transform 140ms ease-out, background-color 140ms ease-out;
+}
+
+.gk-ca-magnet {
+  display: inline-block;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gk-ca-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.gk-ca-ripple-ring {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-primary, #1f5eff);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: gk-ca-ring 340ms ease-out forwards;
+}
+@keyframes gk-ca-ring {
+  to { transform: translate(-50%, -50%) scale(4.5); opacity: 0; }
+}
+
+.gk-ca-flatten {
+  display: grid;
+  gap: 16px;
+  perspective: 900px;
+}
+.gk-ca-flatten-stage {
+  border-radius: 20px;
+  overflow: hidden;
+  transform: rotateX(12deg) rotateY(-6deg) scale(0.96);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gk-ca-flatten.is-flat .gk-ca-flatten-stage {
+  transform: rotateX(0deg) rotateY(0deg) scale(1);
+}
+
+.gk-ca-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(20, 22, 26, 0.18);
+  background: var(--color-surface, #ffffff);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  width: fit-content;
+}
+.gk-ca-btn:active { transform: scale(0.97); }
+.gk-ca-btn:focus-visible { outline: 2px solid var(--color-primary, #1f5eff); outline-offset: 3px; }
+.gk-ca-btn:disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .gk-ca-btn:hover:not(:disabled) { border-color: rgba(20, 22, 26, 0.36); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-ca-dot,
+  .gk-ca-magnet,
+  .gk-ca-flatten-stage,
+  .gk-ca-ripple-ring {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

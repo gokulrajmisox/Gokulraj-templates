@@ -1,0 +1,221 @@
+/* ============================================================================
+   Gokulraj Templates — 3D World Websites (`templates/3d-experiences/worlds/`)
+   HTML-inside-shell architecture, persistent 2D nav chrome, ENTER WORLD gate
+   (HTML paints LCP first), discrete noon/dusk/midnight moods, POI DOM parity.
+   ============================================================================ */
+
+.gk-wld-shell {
+  --wld-bg: #131822;
+  --wld-surface: #1b2230;
+  --wld-ink: #f4f6fa;
+  --wld-muted: #a6b0c3;
+  --wld-accent: #5294ff;
+  --wld-line: rgba(244, 246, 250, 0.16);
+  position: relative;
+  border-radius: 22px;
+  overflow: clip;
+  background: var(--wld-bg);
+  color: var(--wld-ink);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.gk-wld-shell [hidden] {
+  display: none !important;
+}
+
+.gk-wld-shell[data-mood="noon"] {
+  --wld-bg: #19293d;
+  --wld-surface: #22354d;
+  --wld-accent: #f2b749;
+}
+.gk-wld-shell[data-mood="dusk"] {
+  --wld-bg: #261b2e;
+  --wld-surface: #33233d;
+  --wld-accent: #f06d4f;
+}
+.gk-wld-shell[data-mood="midnight"] {
+  --wld-bg: #0c1018;
+  --wld-surface: #151c29;
+  --wld-accent: #63a4ff;
+}
+
+/* Persistent 2D navigation chrome — the world NEVER replaces site chrome */
+.gk-wld-chrome {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px clamp(16px, 3vw, 28px);
+  border-bottom: 1px solid var(--wld-line);
+  background: rgba(12, 16, 24, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.gk-wld-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gk-wld-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--wld-ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gk-wld-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--wld-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--wld-ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gk-wld-btn--primary {
+  background: var(--wld-ink);
+  color: var(--wld-bg);
+  border-color: var(--wld-ink);
+}
+.gk-wld-btn[aria-pressed="true"] {
+  border-color: var(--wld-accent);
+  background: rgba(82, 148, 255, 0.2);
+}
+.gk-wld-btn:active { transform: scale(0.97); }
+.gk-wld-btn:focus-visible,
+.gk-wld-nav a:focus-visible,
+.gk-wld-poi-pin:focus-visible {
+  outline: 2px solid var(--wld-accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.gk-wld-viewport {
+  position: relative;
+  min-height: min(74svh, 620px);
+  display: grid;
+  align-content: space-between;
+  padding: clamp(20px, 4vw, 40px);
+  gap: 20px;
+}
+
+.gk-wld-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.gk-wld-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 60% 35%, rgba(255, 255, 255, 0.1), transparent 62%);
+}
+
+.gk-wld-gate {
+  position: relative;
+  z-index: 4;
+  max-width: 600px;
+  display: grid;
+  gap: 14px;
+}
+
+.gk-wld-host {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: rgba(12, 16, 24, 0.72);
+  border: 1px solid var(--wld-line);
+  font-size: 0.86rem;
+  width: fit-content;
+}
+
+.gk-wld-poi-layer {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gk-wld-poi-pin {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--wld-line);
+  background: rgba(12, 16, 24, 0.78);
+  color: var(--wld-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gk-wld-poi-pin[aria-current="location"] {
+  background: var(--wld-accent);
+  color: #0c1018;
+  border-color: var(--wld-accent);
+}
+
+.gk-wld-panel {
+  position: relative;
+  z-index: 5;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(12, 16, 24, 0.86);
+  border: 1px solid var(--wld-line);
+  max-width: 560px;
+  display: grid;
+  gap: 8px;
+}
+
+/* Complete DOM parity list below/inside shell (zero canvas-only content) */
+.gk-wld-dom-directory {
+  padding: 20px clamp(16px, 3vw, 28px) 28px;
+  border-top: 1px solid var(--wld-line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.gk-wld-dom-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--wld-line);
+  background: var(--wld-surface);
+  display: grid;
+  gap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-wld-btn,
+  .gk-wld-poi-pin {
+    transition: none !important;
+  }
+}

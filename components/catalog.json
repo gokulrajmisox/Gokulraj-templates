@@ -2922,6 +2922,636 @@
       ],
       "accessibility": "aria-pressed variant pills, tabular-nums pricing/specs, real variant data mutation (never decorative 3-image switcher)",
       "performance": "Zero extra deps; strictly for products/portfolios with real selectable variants"
+    },
+    {
+      "id": "dl-sticky-stack",
+      "name": "StickyStack",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/SectionTransitions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic sections, DOM order covers cleanly without z-index hacks",
+      "performance": "Pure CSS position:sticky 100svh panels"
+    },
+    {
+      "id": "dl-expanding-panel",
+      "name": "ExpandingPanel",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/SectionTransitions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Full static visibility under prefers-reduced-motion",
+      "performance": "Scrubbed scale/radius/opacity via rAF"
+    },
+    {
+      "id": "dl-pinned-swap",
+      "name": "PinnedSwap",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/SectionTransitions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Unpins cleanly on mobile and reduced-motion; aria-hidden on inactive slides",
+      "performance": "Hard pin budget ~100px per step"
+    },
+    {
+      "id": "dl-section-edge",
+      "name": "SectionEdge",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/SectionTransitions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative aria-hidden SVG divider",
+      "performance": "Zero-JS bubble/pixel/diagonal SVG edges"
+    },
+    {
+      "id": "dl-word-opacity-manifesto",
+      "name": "WordOpacityManifesto",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/SectionTransitions.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Full readable text in DOM; opacity 1 under reduced-motion",
+      "performance": "Capped scrubbed word opacity 0.15->1"
+    },
+    {
+      "id": "dl-inner-image-parallax",
+      "name": "InnerImageParallax",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ParallaxLayers.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Disabled under prefers-reduced-motion",
+      "performance": "Capped gentle overscan counter-translate (60vh banned)"
+    },
+    {
+      "id": "dl-column-wrap-gallery",
+      "name": "ColumnWrapGallery",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ParallaxLayers.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Reduces columns on mobile; disabled under reduced-motion",
+      "performance": "Per-column measured-height wrap"
+    },
+    {
+      "id": "dl-floating-over-text",
+      "name": "FloatingOverText",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ParallaxLayers.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Size-capped floating media preserving copy legibility",
+      "performance": "Uses DataSpeedLayer scroll depth"
+    },
+    {
+      "id": "dl-data-speed-layer",
+      "name": "DataSpeedLayer",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ParallaxLayers.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Mouse variant auto-disabled on touch; disabled under reduced-motion",
+      "performance": "Declarative data-speed (2:3:5) transform-only"
+    },
+    {
+      "id": "dl-scroll-progress-bar",
+      "name": "ScrollProgressBar",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ScrollChoreography.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative aria-hidden top progress rail",
+      "performance": "Scrubbed transform: scaleX origin left (never width)"
+    },
+    {
+      "id": "dl-pinned-carousel",
+      "name": "PinnedCarousel",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ScrollChoreography.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Keyboard prev/next controls + vertical mobile fallback",
+      "performance": "Max 1 pinned sequence per page"
+    },
+    {
+      "id": "dl-count-up-stat",
+      "name": "CountUpStat",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ScrollChoreography.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Final real value rendered in initial HTML; instant under reduced-motion",
+      "performance": "Once-triggered rAF count-up with tabular-nums"
+    },
+    {
+      "id": "dl-entrance-variant",
+      "name": "EntranceVariant",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/ScrollChoreography.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Content visible by default; instant under reduced-motion",
+      "performance": "Once-triggered blur-in/tilt-in/mask-reveal/line-reveal"
+    },
+    {
+      "id": "dl-svg-mask-reveal",
+      "name": "SvgMaskReveal",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/MediaShowcaseEntrances.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Static full frame under reduced-motion",
+      "performance": "Scroll-scrubbed brand-shape clip-path (never 1600ms timed)"
+    },
+    {
+      "id": "dl-type-as-mask-hero",
+      "name": "TypeAsMaskHero",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/MediaShowcaseEntrances.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic H1 with legible background-clip typography",
+      "performance": "Pure CSS type-as-mask hero archetype"
+    },
+    {
+      "id": "dl-pixel-step-reveal",
+      "name": "PixelStepReveal",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/MediaShowcaseEntrances.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Instant sharp image under reduced-motion",
+      "performance": "Stepped 18->15->12->9->clear mosaic canvas reveal"
+    },
+    {
+      "id": "dl-keyhole-intro",
+      "name": "KeyholeIntro",
+      "category": "detail-layer",
+      "codePath": "components/detail-layer/MediaShowcaseEntrances.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Skipped on repeat visit and reduced-motion; never gates LCP",
+      "performance": "Capped 440ms clip-path circle reveal"
+    },
+    {
+      "id": "pt-pixel-wave",
+      "name": "PixelWaveTransition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/PixelWaveTransition.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Instant swap under reduced-motion; never gates navigation",
+      "performance": "Dynamic column count helper (default 12), steps() ease, orientation flip, DOM cleanup"
+    },
+    {
+      "id": "pt-safe-view-transition",
+      "name": "startSafeViewTransition",
+      "category": "page-transitions",
+      "codePath": "components/page-transitions/SafeViewTransition.ts",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Back-direction reversal, scroll restoration, destination focus management",
+      "performance": "Guards t.ready.catch(()=>{}); ~250ms default View Transitions API"
+    },
+    {
+      "id": "cursor-sticky-snap",
+      "name": "StickySnapCursor",
+      "category": "cursors",
+      "codePath": "components/cursors/CursorAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Hover-capable fine pointers only; native cursor preserved; disabled on reduced-motion",
+      "performance": "Snaps cleanly to [data-snap-target] controls"
+    },
+    {
+      "id": "cursor-card-spotlight",
+      "name": "CardSpotlight",
+      "category": "cursors",
+      "codePath": "components/cursors/CursorAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Reveals on hover and :focus-within",
+      "performance": "--x/--y CSS vars + border glow"
+    },
+    {
+      "id": "cursor-dot-grid",
+      "name": "CursorDotGrid",
+      "category": "cursors",
+      "codePath": "components/cursors/CursorAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Decorative aria-hidden reactive grid",
+      "performance": "Hard cell count cap (<= 196)"
+    },
+    {
+      "id": "cursor-comet-trail",
+      "name": "CometTrailCursor",
+      "category": "cursors",
+      "codePath": "components/cursors/CursorAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Fine pointers only; disabled on reduced-motion",
+      "performance": "34-position shrinking SVG trail"
+    },
+    {
+      "id": "cursor-click-ripple",
+      "name": "ClickRippleLayer",
+      "category": "cursors",
+      "codePath": "components/cursors/CursorAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Disabled under reduced-motion",
+      "performance": "Origin-aware subtle click ring"
+    },
+    {
+      "id": "cursor-magnet-field",
+      "name": "MagnetField",
+      "category": "cursors",
+      "codePath": "components/cursors/CursorAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Fine pointers only; touch untouched",
+      "performance": "Restrained transform-only magnetic pull"
+    },
+    {
+      "id": "cursor-press-to-flatten",
+      "name": "PressToFlattenHero",
+      "category": "cursors",
+      "codePath": "components/cursors/CursorAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Includes non-drag button toggle equivalent",
+      "performance": "Perspective flatten on press-and-hold"
+    },
+    {
+      "id": "spec-copy-morph",
+      "name": "CopyMorphButton",
+      "category": "specimens",
+      "codePath": "components/specimens/MicroInteractionAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-live polite confirmation; zero layout jump",
+      "performance": "<300ms icon->check and Copy->Copied morph"
+    },
+    {
+      "id": "spec-float-field",
+      "name": "FloatField",
+      "category": "specimens",
+      "codePath": "components/specimens/MicroInteractionAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Never uses placeholder as label; live positive + blur error beside field",
+      "performance": "20px->14px floating label, center underline, decaying error shake"
+    },
+    {
+      "id": "spec-draw-fill-wake-stepper",
+      "name": "DrawFillWakeStepper",
+      "category": "specimens",
+      "codePath": "components/specimens/MicroInteractionAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-current=step semantic ordered list",
+      "performance": "Sequenced ~400ms check draw -> connector fill -> step wake"
+    },
+    {
+      "id": "spec-map-pin-drop",
+      "name": "MapPinDrop",
+      "category": "specimens",
+      "codePath": "components/specimens/MicroInteractionAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Map contexts only; reduced-motion fade + static ring",
+      "performance": "200ms drop with 2 restrained bounces"
+    },
+    {
+      "id": "spec-fly-into-bin-delete",
+      "name": "FlyIntoBinDelete",
+      "category": "specimens",
+      "codePath": "components/specimens/MicroInteractionAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Undo offered for reversible delete; aria-live polite",
+      "performance": "~400ms fly-to-bin + gap collapse"
+    },
+    {
+      "id": "spec-follow-return-viewer",
+      "name": "FollowReturnPhotoViewer",
+      "category": "specimens",
+      "codePath": "components/specimens/MicroInteractionAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Escape + explicit Close button alongside drag-to-dismiss",
+      "performance": "1:1 drag follow with spring return"
+    },
+    {
+      "id": "spec-inbox-action-suite",
+      "name": "InboxActionSuite",
+      "category": "specimens",
+      "codePath": "components/specimens/MicroInteractionAddendum.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Undo-in-row, aria-pressed toggles, >=44px targets",
+      "performance": "Folder swallow + count, star counter, pin-to-top, label morph, +N recipients, download chain"
+    },
+    {
+      "id": "s3d-scroll-camera-scene",
+      "name": "ScrollCameraScene",
+      "category": "3d-interactions",
+      "codePath": "components/scroll-3d/Scroll3D.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Selectable HTML overlay; aria-hidden canvas; 4 fallback tiers incl. plain HTML",
+      "performance": "HTML paints LCP first; off-screen & hidden-tab rAF pause; ease:none camera scrub"
+    },
+    {
+      "id": "s3d-stations-scene",
+      "name": "StationsScene",
+      "category": "3d-interactions",
+      "codePath": "components/scroll-3d/Scroll3D.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Visible station index, skip link, deep-linkable DOM stations, keyboard/SR jump",
+      "performance": "Campaign/portfolio microsites only; 4 fallback tiers"
+    },
+    {
+      "id": "s3d-velocity-grid",
+      "name": "VelocityGrid",
+      "category": "3d-interactions",
+      "codePath": "components/scroll-3d/Scroll3D.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Flat CSS grid under reduced-motion and no-WebGL",
+      "performance": "WebGL velocity shader over infinite fract() grid"
+    },
+    {
+      "id": "s3d-refractive-hero",
+      "name": "RefractiveHero",
+      "category": "3d-interactions",
+      "codePath": "components/scroll-3d/Scroll3D.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "HTML headline/CTA paint first; aria-hidden canvas; 4 fallback tiers",
+      "performance": "Verified Three.js MeshPhysicalMaterial presets; transmission cut first in Reduced tier"
+    },
+    {
+      "id": "tpl-world-shell",
+      "name": "WorldShell",
+      "category": "templates",
+      "codePath": "templates/3d-experiences/worlds/WorldTemplates.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Persistent 2D nav chrome, HTML-inside-shell DOM parity, keyboard POI list, ENTER WORLD gate",
+      "performance": "10 droppable layers, discrete moods, opt-in budgeted audio, 4 fallback tiers"
+    },
+    {
+      "id": "tpl-world-island-portfolio",
+      "name": "IslandPortfolio",
+      "category": "templates",
+      "codePath": "templates/3d-experiences/worlds/WorldTemplates.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Bounded island-planet portfolio with full DOM POI directory",
+      "performance": "Guided tour default + opt-in free orbit"
+    },
+    {
+      "id": "tpl-world-city-sitemap",
+      "name": "CitySitemap",
+      "category": "templates",
+      "codePath": "templates/3d-experiences/worlds/WorldTemplates.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Bounded city-as-sitemap with persistent 2D chrome",
+      "performance": "Zero canvas-only links; real URLs per building"
+    },
+    {
+      "id": "tpl-world-museum-hall",
+      "name": "MuseumHall",
+      "category": "templates",
+      "codePath": "templates/3d-experiences/worlds/WorldTemplates.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Bounded museum interior with keyboard artwork panels",
+      "performance": "Discrete lighting moods + 4 fallback tiers"
+    },
+    {
+      "id": "tpl-world-landscape-diorama",
+      "name": "LandscapeDiorama",
+      "category": "templates",
+      "codePath": "templates/3d-experiences/worlds/WorldTemplates.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Bounded procedural landscape diorama with guided POI stops",
+      "performance": "Drops god-rays/bloom/fog/water first in Reduced tier"
     }
   ]
 }

@@ -1,0 +1,155 @@
+/* ============================================================================
+   Gokulraj Templates — Scroll-Driven 3D (`components/scroll-3d/`)
+   4 mandatory fallback tiers (full | reduced | guided-static | plain-html).
+   HTML paints LCP first; canvas is aria-hidden behind selectable DOM copy.
+   ============================================================================ */
+
+.gk-s3d-scope {
+  --s3d-bg: #0f1116;
+  --s3d-surface: #171a22;
+  --s3d-ink: #f4f5f8;
+  --s3d-muted: #a1a8b8;
+  --s3d-accent: #4c8dff;
+  --s3d-line: rgba(244, 245, 248, 0.14);
+  position: relative;
+  background: var(--s3d-bg);
+  color: var(--s3d-ink);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  border-radius: 20px;
+  overflow: clip;
+}
+
+.gk-s3d-stage {
+  position: relative;
+  min-height: min(86svh, 760px);
+  display: grid;
+  align-items: center;
+}
+
+.gk-s3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.gk-s3d-poster {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 68% 36%, rgba(76, 141, 255, 0.28), rgba(15, 17, 22, 0.96) 66%);
+  pointer-events: none;
+}
+
+/* Selectable DOM overlay above canvas */
+.gk-s3d-overlay {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  padding: clamp(24px, 5vw, 60px);
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+}
+
+.gk-s3d-overlay > * {
+  pointer-events: auto;
+}
+
+.gk-s3d-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.gk-s3d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid var(--s3d-line);
+  background: var(--s3d-surface);
+  color: var(--s3d-ink);
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  width: fit-content;
+}
+.gk-s3d-btn--primary { background: var(--s3d-ink); color: var(--s3d-bg); border-color: var(--s3d-ink); }
+.gk-s3d-btn:active { transform: scale(0.97); }
+.gk-s3d-btn:focus-visible { outline: 2px solid var(--s3d-accent); outline-offset: 3px; }
+
+/* Stations-as-Pages IA */
+.gk-s3d-stations-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gk-s3d-station-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--s3d-line);
+  background: rgba(23, 26, 34, 0.84);
+  color: var(--s3d-ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums slashed-zero;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gk-s3d-station-pill[aria-current="step"] {
+  background: var(--s3d-accent);
+  border-color: var(--s3d-accent);
+  color: #ffffff;
+}
+.gk-s3d-station-pill:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+.gk-s3d-stations-dom {
+  display: grid;
+  gap: 12px;
+  padding: 20px clamp(20px, 4vw, 48px) 28px;
+  border-top: 1px solid var(--s3d-line);
+}
+
+.gk-s3d-station-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--s3d-line);
+  background: var(--s3d-surface);
+}
+
+/* Velocity Grid fallback (flat grid on reduced-motion / no-WebGL) */
+.gk-s3d-vgrid-flat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 20px;
+}
+.gk-s3d-vgrid-tile {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--s3d-line);
+  aspect-ratio: 4 / 3;
+}
+.gk-s3d-vgrid-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-s3d-btn { transition: none !important; }
+}
