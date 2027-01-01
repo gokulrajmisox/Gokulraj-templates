@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -11,6 +11,8 @@ import { MapleBranch } from './maple.js';
 import { buildTerrain, terrainTextures, rockMaterial, buildRocks, gardenShared, buildEnclosure } from './garden.js';
 import { terrainH, pondSDF, LANTERN } from './shape.js';
 import { PlanarReflection } from '../../src/core/reflector.js';
+
+if (maybeEnterStaticFallback('koi', { theme: 'light' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const D = Math.PI / 180;

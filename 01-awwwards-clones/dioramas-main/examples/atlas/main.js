@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap } from '../../src/core/scroll.js';
@@ -8,6 +8,8 @@ import { Clouds, rng } from './clouds.js';
 import { buildAirship } from './airship.js';
 import { Flock } from './birds.js';
 import { fallStream, petals, lighthouseLamp, pointU, motes } from './water.js';
+
+if (maybeEnterStaticFallback('atlas', { theme: 'dark' })) await new Promise(() => {});
 
 // ─── The archipelago ──────────────────────────────────────────────────────────
 const V3 = THREE.Vector3;

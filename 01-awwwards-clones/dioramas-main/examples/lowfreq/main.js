@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, BASE } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -9,6 +9,8 @@ import { DepthOfFieldEffect, EffectPass } from 'postprocessing';
 import { buildDeck, BANDS, L } from './deck.js';
 import { buildRoom, WALL_Z, FLOOR_Y } from './room.js';
 import { Deck, TRACKS } from './audio.js';
+
+if (maybeEnterStaticFallback('lowfreq', { theme: 'dark' })) await new Promise(() => {});
 
 const Q = new URLSearchParams(location.search);
 const $ = s => document.querySelector(s);

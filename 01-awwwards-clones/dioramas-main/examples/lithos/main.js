@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -9,6 +9,8 @@ import { DepthOfFieldEffect } from 'postprocessing';
 import { velvetMaterial, crystalMaterial, patchPyrite, nacreMaterial } from './materials.js';
 import { Geode } from './geode.js';
 import { Sound } from './sound.js';
+
+if (maybeEnterStaticFallback('lithos', { theme: 'dark' })) await new Promise(() => {});
 
 const Q = new URLSearchParams(location.search);
 const D = Math.PI / 180;

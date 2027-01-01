@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap } from '../../src/core/scroll.js';
@@ -10,6 +10,8 @@ import { HangarVolumetric } from './volumetric.js';
 import { buildHangar, BAYS_Z } from './world.js';
 import { mechUniforms, patchMech, scanSheet, Steam, Sparks, BeamDust } from './fx.js';
 import { Sound } from './audio.js';
+
+if (maybeEnterStaticFallback('hangar', { theme: 'dark' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const D = Math.PI / 180;

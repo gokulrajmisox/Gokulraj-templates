@@ -1,8 +1,8 @@
 // Twenty Worlds — the gallery. A curved wall of twenty lit windows over black glass.
-import { Engine, THREE, damp, clamp } from '../core/engine.js';
+import { Engine, THREE, damp, clamp, hasWebGL } from '../core/engine.js';
 import { Pointer } from '../core/input.js';
 import { smoothScroll, gsap, elementProgress } from '../core/scroll.js';
-import { cursor } from '../core/ui.js';
+import { cursor, prefersReducedMotion, activateStaticPoster } from '../core/ui.js';
 import { PlanarReflection } from '../core/reflector.js';
 import { WORLDS } from '../core/worlds.js';
 
@@ -11,6 +11,42 @@ const N = WORLDS.length;
 const R = 12.2;                 // ring radius
 const STEP = (Math.PI * 2) / N; // angle between windows
 const CARD = { w: 3.36, h: 2.1 };
+
+// Populate the full 20-world directory immediately so DOM parity holds even in static/no-WebGL mode.
+const rowsInit = document.querySelector('.rows');
+if (rowsInit) {
+  rowsInit.innerHTML = WORLDS.map((w, i) => `<li><a href="${BASE}examples/${w.slug}/" data-i="${i}">
+    <span class="num">${String(i + 1).padStart(2, '0')}</span><span class="name">${w.name}</span><span class="line">${w.line}</span><span class="dot" style="color:${w.hue};background:${w.hue}"></span></a></li>`).join('');
+}
+
+if (!hasWebGL() || prefersReducedMotion()) {
+  const reason = !hasWebGL() ? 'no-webgl' : 'reduced-motion';
+  let idx = 0;
+  activateStaticPoster({ slug: WORLDS[0].slug, reason });
+  const posterImg = document.querySelector('.tw-static-poster img');
+  const numEl = document.querySelector('.active-num .n');
+  const nameEl = document.querySelector('.active-name');
+  const lineEl = document.querySelector('.active-line');
+  const enterEl = document.querySelector('.enter');
+  const barEl = document.querySelector('.progress i');
+  const showWorld = i => {
+    idx = ((i % N) + N) % N;
+    const w = WORLDS[idx];
+    document.documentElement.style.setProperty('--hue', w.hue);
+    if (numEl) numEl.textContent = String(idx + 1).padStart(2, '0');
+    if (nameEl) nameEl.textContent = w.name;
+    if (lineEl) lineEl.textContent = w.line;
+    if (enterEl) enterEl.href = `${BASE}examples/${w.slug}/`;
+    if (barEl) barEl.style.width = `${((idx + 1) / N) * 100}%`;
+    if (posterImg) posterImg.src = `${BASE}img/index/${w.slug}.webp`;
+  };
+  showWorld(0);
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') showWorld(idx + 1);
+    if (e.key === 'ArrowLeft') showWorld(idx - 1);
+  });
+  await new Promise(() => {});
+}
 
 const engine = new Engine({
   canvas: document.getElementById('gl'), fov: 36, near: 0.1, far: 60, dpr: 1.75, background: 0x060607, shadows: false,

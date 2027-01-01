@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -6,6 +6,8 @@ import { preloader, cursor, magnetic, worldNav } from '../../src/core/ui.js';
 import { sunAngles, compassDir, palette, makePalette, phaseName, fmtTime, T0, T1, SUNRISE, SUNSET } from './sun.js';
 import { concreteTextures, floorTexture, patchModel, sectionOutline, GoldenGrade } from './materials.js';
 import { buildDiagram } from './diagram.js';
+
+if (maybeEnterStaticFallback('monolith', { theme: 'light' })) await new Promise(() => {});
 
 const D = Math.PI / 180;
 const Q = new URLSearchParams(location.search);

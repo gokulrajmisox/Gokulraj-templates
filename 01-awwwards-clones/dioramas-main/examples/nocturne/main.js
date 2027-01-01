@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets, sampleSurface, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal } from '../../src/core/scroll.js';
@@ -7,6 +7,8 @@ import { PlanarReflection } from '../../src/core/reflector.js';
 import { createBottle, DIM } from './bottle.js';
 import { createFloor } from './floor.js';
 import { createStream, burnKey, BURN_GLSL, BURN_A, BURN_B, DUR } from './stream.js';
+
+if (maybeEnterStaticFallback('nocturne', { theme: 'dark' })) await new Promise(() => {});
 
 const D2R = Math.PI / 180;
 const Q = new URLSearchParams(location.search);

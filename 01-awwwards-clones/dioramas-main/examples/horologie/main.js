@@ -1,4 +1,4 @@
-import { Engine, THREE, prepModel, damp, clamp, smooth, lerp } from '../../src/core/engine.js';
+import { Engine, THREE, prepModel, damp, clamp, smooth, lerp , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { DepthOfFieldEffect } from 'postprocessing';
 import { Assets, firstMesh } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
@@ -8,6 +8,8 @@ import { buildMovement } from './movement.js';
 import { patch, irisUniforms } from './finish.js';
 import { makeStudio, IVORY_HDR } from './studio.js';
 import { ContactShadow } from './shadow.js';
+
+if (maybeEnterStaticFallback('horologie', { theme: 'dark' })) await new Promise(() => {});
 
 const Q = new URLSearchParams(location.search);
 const D2R = Math.PI / 180;

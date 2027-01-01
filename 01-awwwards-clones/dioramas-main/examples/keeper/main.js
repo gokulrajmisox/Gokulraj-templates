@@ -1,4 +1,4 @@
-import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment } from '../../src/core/engine.js';
+import { Engine, THREE, normalize, prepModel, damp, clamp, smooth, lerp, studioEnvironment , maybeEnterStaticFallback } from '../../src/core/engine.js';
 import { Assets } from '../../src/core/assets.js';
 import { Pointer } from '../../src/core/input.js';
 import { smoothScroll, gsap, reveal, ScrollTrigger } from '../../src/core/scroll.js';
@@ -10,6 +10,8 @@ import { createSky } from './sky.js';
 import { BeamEffect } from './beams.js';
 import { createRain, createSpray, createBolt, createFlare, lightUniforms } from './fx.js';
 import { StormAudio } from './audio.js';
+
+if (maybeEnterStaticFallback('keeper', { theme: 'dark' })) await new Promise(() => {});
 
 const DBG = new URLSearchParams(location.search);
 const D2R = Math.PI / 180;
