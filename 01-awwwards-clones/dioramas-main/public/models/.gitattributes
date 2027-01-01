@@ -1,0 +1,3 @@
+# Store dioramas-main GLB binaries directly in Git (not Git LFS pointers)
+# so plain clones, ZIP downloads, and static hosts serve real 3D models out of the box.
+*.glb -filter -diff -merge binary
