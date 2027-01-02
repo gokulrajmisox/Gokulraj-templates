@@ -1,0 +1,759 @@
+/**
+ * Gokulraj Templates — Mobile Navigation Component System (Section 42)
+ *
+ * Implements frontend-craft-director Section 42 rules:
+ * - Bar height 56px + env(safe-area-inset-bottom, 0px) (HIG 49pt / M3 80dp band)
+ * - >=44px touch targets everywhere; >=48px with >=8px spacing under (pointer: coarse)
+ * - Title Case 11.5–12px labels (never ALL CAPS), consistent outline -> filled icon states
+ * - Every transition <300ms (180–260ms enter ease-out, faster 140–190ms exit ease-in)
+ * - Hover gated strictly behind @media (hover: hover) and (pointer: fine)
+ * - Inputs >=16px (prevents iOS Safari auto-zoom without banning pinch-zoom)
+ * - overscroll-behavior: contain on sheets/drawers + prefers-reduced-motion instant fallback
+ *
+ * Original MIT implementation. Zero runtime dependencies beyond React.
+ */
+
+:root {
+  --gk-mn-bg: #f6f7f5;
+  --gk-mn-surface: #ffffff;
+  --gk-mn-surface-muted: #ecefe9;
+  --gk-mn-ink: #121614;
+  --gk-mn-ink-inv: #ffffff;
+  --gk-mn-muted: #55605a;
+  --gk-mn-accent: #1858d6;
+  --gk-mn-accent-soft: rgba(24, 88, 214, 0.12);
+  --gk-mn-danger: #c62828;
+  --gk-mn-border: rgba(18, 22, 20, 0.12);
+  --gk-mn-shadow: 0 2px 8px rgba(18, 22, 20, 0.08), 0 14px 34px rgba(18, 22, 20, 0.12);
+  --gk-mn-header-h: 56px;
+
+  /* Per-part easing (<300ms interactive ceiling) */
+  --gk-mn-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --gk-mn-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --gk-mn-ease-move: cubic-bezier(0.45, 0, 0.2, 1);
+  --gk-mn-dur-enter: 240ms;
+  --gk-mn-dur-exit: 170ms;
+}
+
+.gk-mn-scope {
+  font-family: inherit;
+  color: var(--gk-mn-ink);
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+}
+.gk-mn-scope *,
+.gk-mn-scope *::before,
+.gk-mn-scope *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.gk-mn-scope button,
+.gk-mn-scope a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gk-mn-scope :focus-visible {
+  outline: 2px solid var(--gk-mn-accent);
+  outline-offset: 2px;
+}
+
+.gk-mn-anchor-target {
+  scroll-margin-top: calc(var(--gk-mn-header-h, 56px) + 16px);
+}
+
+/* ============================================================================
+   1. BottomTabBar (3–5 daily destinations, icon + Title Case label, slide <300ms)
+   ============================================================================ */
+.gk-mn-tabbar-shell {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gk-mn-tab-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.gk-mn-tab-track {
+  display: flex;
+  width: 100%;
+  transition: transform 240ms var(--gk-mn-ease-enter);
+  will-change: transform;
+}
+
+.gk-mn-tab-pane {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+}
+
+.gk-mn-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  width: 100%;
+  display: grid;
+  align-items: stretch;
+  min-height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: var(--gk-mn-surface);
+  border-top: 1px solid var(--gk-mn-border);
+}
+
+.gk-mn-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 4px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gk-mn-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color 160ms var(--gk-mn-ease-enter), background-color 180ms var(--gk-mn-ease-enter), transform 140ms var(--gk-mn-ease-enter);
+}
+.gk-mn-tab:active {
+  transform: scale(0.97);
+}
+
+.gk-mn-tab-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 26px;
+  border-radius: 999px;
+  transition: background-color 180ms var(--gk-mn-ease-enter), transform 180ms var(--gk-mn-ease-enter);
+}
+.gk-mn-tab[aria-selected="true"],
+.gk-mn-tab[aria-current="page"] {
+  color: var(--gk-mn-accent);
+}
+.gk-mn-tab[aria-selected="true"] .gk-mn-tab-icon,
+.gk-mn-tab[aria-current="page"] .gk-mn-tab-icon {
+  background: var(--gk-mn-accent-soft);
+}
+
+.gk-mn-tab-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.gk-mn-tab[aria-selected="true"] .gk-mn-tab-label,
+.gk-mn-tab[aria-current="page"] .gk-mn-tab-label {
+  font-weight: 700;
+}
+
+.gk-mn-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1.5px solid transparent;
+}
+.gk-mn-tab[aria-selected="true"] .gk-mn-avatar,
+.gk-mn-tab[aria-current="page"] .gk-mn-avatar {
+  border-color: var(--gk-mn-accent);
+}
+
+.gk-mn-dot {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gk-mn-danger);
+  border: 1.5px solid var(--gk-mn-surface);
+}
+
+.gk-mn-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gk-mn-accent);
+  color: var(--gk-mn-ink-inv);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+}
+
+/* ============================================================================
+   2. FloatingPillNav (Marketing/premium floating pill + shrink-on-scroll)
+   ============================================================================ */
+.gk-mn-pill-wrap {
+  position: sticky;
+  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+  pointer-events: none;
+}
+
+.gk-mn-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--gk-mn-ink);
+  color: var(--gk-mn-ink-inv);
+  box-shadow: var(--gk-mn-shadow);
+  transition: padding 220ms var(--gk-mn-ease-move), gap 220ms var(--gk-mn-ease-move), transform 220ms var(--gk-mn-ease-move);
+}
+.gk-mn-pill[data-compact="true"] {
+  padding: 4px;
+  gap: 2px;
+}
+
+.gk-mn-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms var(--gk-mn-ease-enter), color 180ms var(--gk-mn-ease-enter), padding 220ms var(--gk-mn-ease-move), transform 140ms var(--gk-mn-ease-enter);
+}
+.gk-mn-pill-btn:active {
+  transform: scale(0.97);
+}
+.gk-mn-pill-btn[aria-current="page"],
+.gk-mn-pill-btn[aria-selected="true"] {
+  background: var(--gk-mn-ink-inv);
+  color: var(--gk-mn-ink);
+}
+.gk-mn-pill[data-compact="true"] .gk-mn-pill-btn {
+  padding: 0 10px;
+}
+/* Active label always survives shrink-on-scroll (Section 42.1.5) */
+.gk-mn-pill[data-compact="true"] .gk-mn-pill-btn:not([aria-selected="true"]):not([aria-current="page"]) .gk-mn-pill-text {
+  display: none;
+}
+
+/* ============================================================================
+   3. AdaptiveTabBar (Morph-to-search, Plus-action sheet, Docked player, More)
+   ============================================================================ */
+.gk-mn-adaptive {
+  position: sticky;
+  bottom: 0;
+  z-index: 42;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gk-mn-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 8px 6px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--gk-mn-ink);
+  color: var(--gk-mn-ink-inv);
+  box-shadow: var(--gk-mn-shadow);
+}
+.gk-mn-player-meta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gk-mn-player-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gk-mn-player-sub {
+  font-size: 0.72rem;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gk-mn-player-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.gk-mn-player-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms var(--gk-mn-ease-enter), background-color 160ms var(--gk-mn-ease-enter);
+}
+.gk-mn-player-btn:active {
+  transform: scale(0.97);
+}
+
+.gk-mn-search-morph {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--gk-mn-surface);
+  border-top: 1px solid var(--gk-mn-border);
+  animation: gk-mn-morph-in 220ms var(--gk-mn-ease-enter);
+}
+@keyframes gk-mn-morph-in {
+  from { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.gk-mn-search-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gk-mn-border);
+  background: var(--gk-mn-surface-muted);
+  color: var(--gk-mn-ink);
+  /* >=16px stops iOS Safari auto-zoom (Section 42.2 P0) */
+  font-size: max(16px, 1rem);
+}
+
+.gk-mn-plus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: auto;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gk-mn-accent);
+  color: var(--gk-mn-ink-inv);
+  font-size: 1.35rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(24, 88, 214, 0.28);
+  transition: transform 150ms var(--gk-mn-ease-enter);
+}
+.gk-mn-plus-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================================
+   4. DrawerNav (Secondary items ONLY — overlay & push-over variants <300ms)
+   ============================================================================ */
+.gk-mn-drawer-root {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 360px;
+  background: var(--gk-mn-bg);
+}
+
+.gk-mn-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(12, 16, 14, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--gk-mn-dur-exit) var(--gk-mn-ease-exit);
+}
+.gk-mn-drawer-root[data-open="true"] .gk-mn-drawer-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--gk-mn-dur-enter) var(--gk-mn-ease-enter);
+}
+
+.gk-mn-drawer-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 55;
+  width: min(296px, 82%);
+  padding: 18px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+  background: var(--gk-mn-surface);
+  border-right: 1px solid var(--gk-mn-border);
+  box-shadow: var(--gk-mn-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translate3d(-102%, 0, 0);
+  transition: transform var(--gk-mn-dur-exit) var(--gk-mn-ease-exit);
+}
+.gk-mn-drawer-root[data-open="true"] .gk-mn-drawer-panel {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--gk-mn-dur-enter) var(--gk-mn-ease-enter);
+}
+
+.gk-mn-drawer-screen {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  background: var(--gk-mn-bg);
+  transition: transform var(--gk-mn-dur-enter) var(--gk-mn-ease-enter), border-radius var(--gk-mn-dur-enter) var(--gk-mn-ease-enter);
+}
+.gk-mn-drawer-root[data-variant="push-over"][data-open="true"] .gk-mn-drawer-screen {
+  transform: translate3d(min(272px, 76%), 0, 0) scale(0.95);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--gk-mn-shadow);
+}
+
+.gk-mn-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gk-mn-border);
+  margin-bottom: 4px;
+}
+
+.gk-mn-drawer-item {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gk-mn-ink);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms var(--gk-mn-ease-enter), transform 140ms var(--gk-mn-ease-enter);
+}
+.gk-mn-drawer-item:active { transform: scale(0.98); }
+.gk-mn-drawer-item[data-destructive="true"] { color: var(--gk-mn-danger); }
+
+/* ============================================================================
+   5. BottomSheet (Contextual actions, overscroll-behavior: contain, <300ms)
+   ============================================================================ */
+.gk-mn-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 16, 14, 0.44);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--gk-mn-dur-exit) var(--gk-mn-ease-exit);
+}
+.gk-mn-sheet-backdrop[data-contained="true"] {
+  position: absolute;
+}
+.gk-mn-sheet-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--gk-mn-dur-enter) var(--gk-mn-ease-enter);
+}
+
+.gk-mn-sheet {
+  width: min(520px, 100%);
+  max-height: min(85dvh, 620px);
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-radius: 24px 24px 0 0;
+  background: var(--gk-mn-surface);
+  border-top: 1px solid var(--gk-mn-border);
+  box-shadow: var(--gk-mn-shadow);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translate3d(0, 100%, 0);
+  transition: transform var(--gk-mn-dur-exit) var(--gk-mn-ease-exit);
+}
+.gk-mn-sheet-backdrop[data-open="true"] .gk-mn-sheet {
+  transform: translate3d(0, var(--gk-sheet-drag-y, 0px), 0);
+  transition: transform var(--gk-mn-dur-enter) var(--gk-mn-ease-enter);
+}
+.gk-mn-sheet[data-dragging="true"] {
+  transition: none !important;
+}
+
+.gk-mn-sheet-handle {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: var(--gk-mn-border);
+}
+
+.gk-mn-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.gk-mn-icon-btn {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--gk-mn-border);
+  border-radius: 999px;
+  background: var(--gk-mn-surface-muted);
+  color: var(--gk-mn-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms var(--gk-mn-ease-enter);
+}
+.gk-mn-icon-btn:active { transform: scale(0.97); }
+
+/* ============================================================================
+   6. SegmentedControl (In-section peer view switcher, gliding indicator <220ms)
+   ============================================================================ */
+.gk-mn-seg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.gk-mn-seg {
+  position: relative;
+  display: grid;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--gk-mn-surface-muted);
+  border: 1px solid var(--gk-mn-border);
+}
+
+.gk-mn-seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 10px;
+  background: var(--gk-mn-surface);
+  box-shadow: 0 1px 4px rgba(18, 22, 20, 0.12);
+  transition: transform 200ms var(--gk-mn-ease-enter);
+  pointer-events: none;
+}
+
+.gk-mn-seg-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--gk-mn-muted);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms var(--gk-mn-ease-enter), transform 130ms var(--gk-mn-ease-enter);
+}
+.gk-mn-seg-btn:active { transform: scale(0.97); }
+.gk-mn-seg-btn[aria-selected="true"] { color: var(--gk-mn-ink); }
+
+/* ============================================================================
+   7. StickyShrinkHeader (Single slim sticky bar <=56px compact, <240ms)
+   ============================================================================ */
+.gk-mn-header {
+  position: sticky;
+  top: 0;
+  z-index: 38;
+  width: 100%;
+  padding: 14px 16px 12px;
+  background: var(--gk-mn-surface);
+  border-bottom: 1px solid var(--gk-mn-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: padding 220ms var(--gk-mn-ease-move), transform 220ms var(--gk-mn-ease-enter), box-shadow 220ms var(--gk-mn-ease-move);
+}
+.gk-mn-header[data-compact="true"] {
+  padding: 6px 16px;
+  min-height: 52px;
+  box-shadow: 0 4px 16px rgba(18, 22, 20, 0.08);
+}
+.gk-mn-header[data-hidden="true"] {
+  transform: translate3d(0, -104%, 0);
+}
+.gk-mn-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.gk-mn-header-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 4.4vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform-origin: left center;
+  transition: transform 220ms var(--gk-mn-ease-move);
+}
+.gk-mn-header[data-compact="true"] .gk-mn-header-title {
+  transform: scale(0.82);
+}
+
+/* ============================================================================
+   8. HubSpokeGrid (Fintech/super-app launchpad grid + clean Back return)
+   ============================================================================ */
+.gk-mn-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .gk-mn-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.gk-mn-hub-tile {
+  position: relative;
+  min-height: 96px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--gk-mn-border);
+  background: var(--gk-mn-surface);
+  color: var(--gk-mn-ink);
+  font: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 180ms var(--gk-mn-ease-enter), transform 150ms var(--gk-mn-ease-enter), box-shadow 180ms var(--gk-mn-ease-enter);
+}
+.gk-mn-hub-tile:active { transform: scale(0.97); }
+
+.gk-mn-hub-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--gk-mn-accent-soft);
+  color: var(--gk-mn-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gk-mn-hub-title {
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.gk-mn-hub-sub {
+  font-size: 0.76rem;
+  color: var(--gk-mn-muted);
+}
+
+.gk-mn-spoke-view {
+  border-radius: 18px;
+  border: 1px solid var(--gk-mn-border);
+  background: var(--gk-mn-surface);
+  overflow: hidden;
+  animation: gk-mn-morph-in 220ms var(--gk-mn-ease-enter);
+}
+
+/* Hover strictly gated behind fine pointer (Section 42.2 P0) */
+@media (hover: hover) and (pointer: fine) {
+  .gk-mn-tab:hover { color: var(--gk-mn-ink); }
+  .gk-mn-drawer-item:hover { background: var(--gk-mn-surface-muted); }
+  .gk-mn-hub-tile:hover { border-color: var(--gk-mn-accent); box-shadow: 0 6px 18px rgba(18, 22, 20, 0.08); }
+  .gk-mn-pill-btn:hover:not([aria-selected="true"]):not([aria-current="page"]) { color: #ffffff; }
+}
+
+/* Coarse touch pointers: prefer >=48px targets & breathing room (Section 42.2 P1) */
+@media (pointer: coarse) {
+  .gk-mn-tab,
+  .gk-mn-pill-btn,
+  .gk-mn-seg-btn,
+  .gk-mn-icon-btn,
+  .gk-mn-drawer-item {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .gk-mn-hub-grid { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-mn-scope *,
+  .gk-mn-scope *::before,
+  .gk-mn-scope *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .gk-mn-tab:active,
+  .gk-mn-pill-btn:active,
+  .gk-mn-seg-btn:active,
+  .gk-mn-hub-tile:active {
+    transform: none !important;
+  }
+}
