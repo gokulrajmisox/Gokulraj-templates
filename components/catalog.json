@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "updatedAt": "2027-01-02",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 263,
+  "totalEntries": 268,
   "components": [
     {
       "id": "cursor-magnetic",
@@ -3957,6 +3957,81 @@
       ],
       "accessibility": "ReservedBoldTab zero jitter, Baseline-2026 text-box trim, 0.2em underline offset, all-small-caps acronyms, lang+hyphens, MiddleTruncate",
       "performance": "Zero runtime dependencies, pure CSS progressive enhancements"
+    },
+    {
+      "id": "search-pill",
+      "name": "PillSearch",
+      "category": "search",
+      "codePath": "components/search/PillSearch.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "6 explicit states, bound <label>, >=16px inputmode=search, >=44px focus-preserving clear button, reduced-motion static placeholder",
+      "performance": "Zero auto-return timers, pure CSS focus/loading transitions"
+    },
+    {
+      "id": "search-expanding",
+      "name": "ExpandingSearch",
+      "category": "search",
+      "codePath": "components/search/ExpandingSearch.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Click/tap/focus trigger only (never hover-only), Escape collapses and restores trigger focus, visible focus ring",
+      "performance": "<=260ms width transition, zero sibling layout jump"
+    },
+    {
+      "id": "search-command-palette",
+      "name": "CommandPalette",
+      "category": "search",
+      "codePath": "components/search/CommandPalette.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Native <dialog> showModal + WAI-ARIA 1.2 combobox (aria-activedescendant, listbox/option, polite count), platform ⌘K/Ctrl+K, Escape focus return",
+      "performance": "Real scored fuzzy matcher (fuzzy.tsx), overscroll-behavior: contain"
+    },
+    {
+      "id": "search-autocomplete",
+      "name": "AutocompleteSearch",
+      "category": "search",
+      "codePath": "components/search/AutocompleteSearch.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Empty-query Recents -> real Trending -> Hints order, WAI-ARIA 1.2 combobox arrows/Enter/Esc, <mark> highlighting, >=44px focus-preserving clear",
+      "performance": "Zero fabricated trending items, instant keyboard option navigation"
+    },
+    {
+      "id": "search-name-pill-tab",
+      "name": "NamePillTabSearch",
+      "category": "search",
+      "codePath": "components/search/NamePillTabSearch.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Mobile bottom tab bar with labelled Name Pill active state, >=44px/48px coarse targets, env(safe-area-inset-bottom), >=16px input",
+      "performance": "<220ms thumb-zone search expansion, static reduced-motion"
     }
   ]
 }
