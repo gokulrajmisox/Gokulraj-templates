@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 137,
+  "totalEntries": 244,
   "components": [
     {
       "id": "cursor-magnetic",
@@ -3552,6 +3552,126 @@
       ],
       "accessibility": "Bounded procedural landscape diorama with guided POI stops",
       "performance": "Drops god-rays/bloom/fog/water first in Reduced tier"
+    },
+    {
+      "id": "mnav-bottom-tab-bar",
+      "name": "BottomTabBar",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/BottomTabBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "3-5 tabs, Title Case labels, marked active state, roving Arrow keys, >=44px targets, safe-area padding",
+      "performance": "Directional slide <300ms (240ms GPU translate3d), instant under prefers-reduced-motion"
+    },
+    {
+      "id": "mnav-floating-pill-nav",
+      "name": "FloatingPillNav",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/FloatingPillNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Marketing/premium floating pill with active label surviving scroll-shrink, >=44px targets",
+      "performance": "Passive scroll listener, <220ms compact transition, never disappears mid-task"
+    },
+    {
+      "id": "mnav-adaptive-tab-bar",
+      "name": "AdaptiveTabBar",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/AdaptiveTabBar.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Morph-to-search (>=16px input, zero iOS zoom), plus-action BottomSheet, docked player, overflow More sheet",
+      "performance": "All morphs and sheet open/close settle <300ms with zero runtime dependencies"
+    },
+    {
+      "id": "mnav-drawer-nav",
+      "name": "DrawerNav",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/DrawerNav.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Secondary destinations only, focus trap + Escape + focus return, overscroll-behavior: contain",
+      "performance": "Overlay and push-over variants transform-only under 240ms"
+    },
+    {
+      "id": "mnav-bottom-sheet",
+      "name": "BottomSheet",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/BottomSheet.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Focus trap, Escape, visible Close + swipe-down accelerator, overscroll-behavior: contain, safe-area inset",
+      "performance": "GPU translate3d enter 240ms / exit 170ms, max-height 85dvh"
+    },
+    {
+      "id": "mnav-segmented-control",
+      "name": "SegmentedControl",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/SegmentedControl.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Peer sub-view switcher with Arrow/Home/End keyboard support, Title Case labels, >=44px height",
+      "performance": "Single gliding thumb transform <200ms"
+    },
+    {
+      "id": "mnav-sticky-shrink-header",
+      "name": "StickyShrinkHeader",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/StickyShrinkHeader.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Single slim sticky bar (<=56px compact), >=44px Back action, pairs with scroll-margin-top clearance",
+      "performance": "Passive scroll listener, <220ms shrink and smart scroll-up reveal"
+    },
+    {
+      "id": "mnav-hub-spoke-grid",
+      "name": "HubSpokeGrid",
+      "category": "mobile-nav",
+      "codePath": "components/mobile-nav/HubSpokeGrid.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "2-col mobile / 3-col desktop launchpad with StickyShrinkHeader spoke drill-in and Escape/Back focus return",
+      "performance": "Zero hover-gated actions, >=48px coarse-pointer targets"
     }
   ]
 }

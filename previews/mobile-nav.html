@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Mobile Navigation System — Gokulraj Templates</title>
+  <meta property="og:title" content="Mobile Navigation System — Gokulraj Templates" />
+  <meta property="og:description" content="Live interactive workbench for all 8 Section 42 mobile navigation components: BottomTabBar, FloatingPillNav, AdaptiveTabBar, DrawerNav, BottomSheet, SegmentedControl, StickyShrinkHeader, and HubSpokeGrid." />
+  <link rel="stylesheet" href="../components/mobile-nav/mobile-nav.css" />
+  <style>
+    /* =========================================================================
+       Section-by-Section Motion & Transition Plan (Section 42 Mobile Nav Lab)
+       - Header -> Workbench Grid: Scroll-linked StickyShrinkHeader compacts
+         under 240ms; anchor jumps respect scroll-margin-top.
+       - BottomTabBar: Peer panels translate horizontally (<240ms), reversible
+         on tab tap or arrow keys, instant under prefers-reduced-motion.
+       - FloatingPillNav: Scroll container triggers shrink-on-scroll (<220ms)
+         keeping active pill & label visible; reverses smoothly when scrolling up.
+       - AdaptiveTabBar: Morph-to-search, plus-action BottomSheet, docked player,
+         and overflow More sheet all settle <260ms with Escape/focus return.
+       - DrawerNav & HubSpokeGrid: Push-over/overlay drawer & hub drill-in
+         settle <240ms with full keyboard & 375px thumb-zone ergonomics.
+       ========================================================================= */
+    :root {
+      --page-bg: #eef2ee;
+      --card-bg: #ffffff;
+      --ink: #121614;
+      --muted: #525d57;
+      --accent: #1858d6;
+      --border: rgba(18, 22, 20, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; background: var(--page-bg); color: var(--ink); }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px clamp(12px, 3vw, 32px) 64px;
+    }
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .hero-head h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero-head p {
+      margin: 8px 0 0;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-ui {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 160ms ease, transform 140ms ease;
+    }
+    .btn-ui:active { transform: scale(0.97); }
+    .btn-ui[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-ui:hover:not([aria-pressed="true"]) { background: #f3f5f3; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: 20px;
+    }
+    .demo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .demo-card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+    }
+    .demo-card .desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 375px;
+      margin: 0 auto;
+      height: 360px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--gk-mn-bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phone-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      overscroll-behavior: contain;
+    }
+    .thumb-zone-overlay {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 48%;
+      background: linear-gradient(180deg, rgba(24, 88, 214, 0.04) 0%, rgba(24, 88, 214, 0.16) 100%);
+      border-top: 1.5px dashed rgba(24, 88, 214, 0.55);
+      pointer-events: none;
+      z-index: 95;
+    }
+    body[data-thumb-zone="true"] .thumb-zone-overlay { display: block; }
+
+    .filler-card {
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .tabular { font-variant-numeric: tabular-nums slashed-zero; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gk-mn-scope gk-mn-header" id="pageHeader">
+    <div class="gk-mn-header-left">
+      <h2 class="gk-mn-header-title">Mobile Navigation System</h2>
+    </div>
+    <a class="btn-ui" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none;">← Gallery</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-head gk-mn-anchor-target" id="overview">
+      <div>
+        <h1>8 Section 42 Mobile Navigation Components</h1>
+        <p>
+          Interactive 375px &amp; desktop workbench for <code>BottomTabBar</code>, <code>FloatingPillNav</code>,
+          <code>AdaptiveTabBar</code>, <code>DrawerNav</code>, <code>BottomSheet</code>, <code>SegmentedControl</code>,
+          <code>StickyShrinkHeader</code>, and <code>HubSpokeGrid</code> — every transition &lt;300ms, &ge;44px targets,
+          Title Case labels, safe-area padding, keyboard navigation, and zero hover-gated actions.
+        </p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn-ui" id="thumbToggle" aria-pressed="false">Show Thumb Zone</button>
+        <button type="button" class="btn-ui" id="sheetDemoBtn">Open BottomSheet</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- 1. BottomTabBar -->
+      <section class="demo-card gk-mn-anchor-target" id="demo-bottom-tab-bar" aria-labelledby="h-btb">
+        <div>
+          <h2 id="h-btb">1. BottomTabBar (4 Daily Tabs · Slide &lt;300ms)</h2>
+          <p class="desc">Marked active pill + filled indicator, Title Case labels, ArrowLeft/Right keys, safe-area padding.</p>
+        </div>
+        <div class="phone-frame" id="frame-btb">
+          <div class="gk-mn-scope gk-mn-tabbar-shell" style="height:100%;justify-content:space-between;">
+            <div class="gk-mn-tab-viewport" style="flex:1;">
+              <div class="gk-mn-tab-track" id="btbTrack" style="height:100%;">
+                <div class="gk-mn-tab-pane" style="padding:16px;"><strong>Home</strong><p style="margin:6px 0 0;color:var(--muted);font-size:0.86rem;">Primary overview feed — tap any tab below or use Arrow keys to slide (&lt;240ms).</p></div>
+                <div class="gk-mn-tab-pane" style="padding:16px;"><strong>Browse</strong><p style="margin:6px 0 0;color:var(--muted);font-size:0.86rem;">Curated catalog with instant thumb-zone category access.</p></div>
+                <div class="gk-mn-tab-pane" style="padding:16px;"><strong>Orders</strong><p style="margin:6px 0 0;color:var(--muted);font-size:0.86rem;">Arriving Tuesday before 8 PM — plain human status.</p></div>
+                <div class="gk-mn-tab-pane" style="padding:16px;"><strong>Profile</strong><p style="margin:6px 0 0;color:var(--muted);font-size:0.86rem;">Account preferences &amp; saved addresses.</p></div>
+              </div>
+            </div>
+            <nav class="gk-mn-bar" role="tablist" aria-label="Primary app tabs" id="btbNav" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+              <button type="button" class="gk-mn-tab" role="tab" aria-selected="true" aria-current="page" data-btb="0">
+                <span class="gk-mn-tab-icon" aria-hidden="true">⌂</span>
+                <span class="gk-mn-tab-label">Home</span>
+              </button>
+              <button type="button" class="gk-mn-tab" role="tab" aria-selected="false" data-btb="1">
+                <span class="gk-mn-tab-icon" aria-hidden="true">◫</span>
+                <span class="gk-mn-tab-label">Browse</span>
+              </button>
+              <button type="button" class="gk-mn-tab" role="tab" aria-selected="false" data-btb="2">
+                <span class="gk-mn-tab-icon" aria-hidden="true">▤<span class="gk-mn-badge">2</span></span>
+                <span class="gk-mn-tab-label">Orders</span>
+              </button>
+              <button type="button" class="gk-mn-tab" role="tab" aria-selected="false" data-btb="3">
+                <span class="gk-mn-tab-icon" aria-hidden="true">◉<span class="gk-mn-dot"></span></span>
+                <span class="gk-mn-tab-label">Profile</span>
+              </button>
+            </nav>
+          </div>
+          <div class="thumb-zone-overlay" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 2. FloatingPillNav (Shrink-on-Scroll) -->
+      <section class="demo-card gk-mn-anchor-target" id="demo-floating-pill" aria-labelledby="h-fpn">
+        <div>
+          <h2 id="h-fpn">2. FloatingPillNav (Shrink on Scroll)</h2>
+          <p class="desc">Scroll inside the frame: pill compacts smoothly (&lt;220ms) while active label stays visible.</p>
+        </div>
+        <div class="phone-frame" id="frame-fpn">
+          <div class="phone-scroll" id="fpnScroller">
+            <div class="filler-card"><strong>Scroll down</strong> to see the floating pill compact while preserving the active destination.</div>
+            <div class="filler-card">Editorial Showcase — Full-bleed daylight art direction</div>
+            <div class="filler-card">Motion Discipline — Every tab morph under 300ms</div>
+            <div class="filler-card">Orientation Trio — Active label survives compact shrink</div>
+            <div class="filler-card">Safe-Area Insets — Clear of iOS home indicator</div>
+            <div class="filler-card">Reversible Scroll — Scroll back up to restore pill width</div>
+          </div>
+          <div class="gk-mn-scope gk-mn-pill-wrap" style="position:absolute;left:0;right:0;bottom:10px;">
+            <nav class="gk-mn-pill" id="fpnPill" data-compact="false" role="tablist" aria-label="Floating marketing navigation">
+              <button type="button" class="gk-mn-pill-btn" role="tab" aria-selected="true" aria-current="page" data-fpn="work">
+                <span aria-hidden="true">◆</span><span class="gk-mn-pill-text">Work</span>
+              </button>
+              <button type="button" class="gk-mn-pill-btn" role="tab" aria-selected="false" data-fpn="studio">
+                <span aria-hidden="true">◎</span><span class="gk-mn-pill-text">Studio</span>
+              </button>
+              <button type="button" class="gk-mn-pill-btn" role="tab" aria-selected="false" data-fpn="journal">
+                <span aria-hidden="true">▤</span><span class="gk-mn-pill-text">Journal</span>
+              </button>
+              <button type="button" class="gk-mn-pill-btn" role="tab" aria-selected="false" data-fpn="contact">
+                <span aria-hidden="true">✉</span><span class="gk-mn-pill-text">Contact</span>
+              </button>
+            </nav>
+          </div>
+          <div class="thumb-zone-overlay" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 3. AdaptiveTabBar -->
+      <section class="demo-card gk-mn-anchor-target" id="demo-adaptive" aria-labelledby="h-atb">
+        <div>
+          <h2 id="h-atb">3. AdaptiveTabBar (Search Morph · + Sheet · Player · More)</h2>
+          <p class="desc">Docked now-playing bar, &lt;220ms morph-to-search (&ge;16px input), center + action sheet, and overflow More.</p>
+        </div>
+        <div class="phone-frame" id="frame-atb">
+          <div class="phone-scroll">
+            <div class="filler-card" id="atbStatus">Active destination: <strong>Library</strong></div>
+            <p style="font-size:0.84rem;color:var(--muted);margin:8px 0 0;">Try tapping <strong>+</strong>, <strong>Search</strong>, <strong>More</strong>, or toggling the docked player below.</p>
+          </div>
+
+          <div class="gk-mn-scope gk-mn-adaptive">
+            <div class="gk-mn-player" id="atbPlayer">
+              <div class="gk-mn-player-meta">
+                <span class="gk-mn-player-title">Design Systems Radio</span>
+                <span class="gk-mn-player-sub" id="atbPlayState">Paused · 14:20</span>
+              </div>
+              <div class="gk-mn-player-actions">
+                <button type="button" class="gk-mn-player-btn" id="atbPlayBtn" aria-label="Play">▶</button>
+              </div>
+            </div>
+
+            <form class="gk-mn-search-morph" id="atbSearchForm" style="display:none;" role="search">
+              <input type="search" inputmode="search" id="atbSearchInput" class="gk-mn-search-input" placeholder="Search library…" aria-label="Search library" />
+              <button type="button" class="gk-mn-icon-btn" id="atbSearchCancel">Cancel</button>
+            </form>
+
+            <nav class="gk-mn-bar" id="atbBar" role="tablist" aria-label="Adaptive tabs" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+              <button type="button" class="gk-mn-tab" role="tab" aria-selected="true" aria-current="page" data-atb="Library">
+                <span class="gk-mn-tab-icon" aria-hidden="true">▤</span><span class="gk-mn-tab-label">Library</span>
+              </button>
+              <button type="button" class="gk-mn-tab" role="tab" aria-selected="false" data-atb="Discover">
+                <span class="gk-mn-tab-icon" aria-hidden="true">✦</span><span class="gk-mn-tab-label">Discover</span>
+              </button>
+              <button type="button" class="gk-mn-plus-btn" id="atbPlusBtn" aria-label="Quick Actions" aria-expanded="false">+</button>
+              <button type="button" class="gk-mn-tab" id="atbSearchTrigger" aria-label="Search">
+                <span class="gk-mn-tab-icon" aria-hidden="true">⌕</span><span class="gk-mn-tab-label">Search</span>
+              </button>
+              <button type="button" class="gk-mn-tab" id="atbMoreBtn" aria-label="More destinations" aria-expanded="false">
+                <span class="gk-mn-tab-icon" aria-hidden="true">•••</span><span class="gk-mn-tab-label">More</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Contained Quick Actions / More BottomSheet -->
+          <div class="gk-mn-scope gk-mn-sheet-backdrop" id="atbSheetBackdrop" data-open="false" data-contained="true" aria-hidden="true">
+            <div class="gk-mn-sheet" role="dialog" aria-modal="true" aria-labelledby="atbSheetTitle">
+              <div class="gk-mn-sheet-handle" aria-hidden="true"></div>
+              <div class="gk-mn-sheet-head">
+                <strong id="atbSheetTitle">Quick Actions</strong>
+                <button type="button" class="gk-mn-icon-btn" id="atbSheetClose">Close</button>
+              </div>
+              <div id="atbSheetActions"></div>
+            </div>
+          </div>
+          <div class="thumb-zone-overlay" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 4. DrawerNav (Secondary Items Only + Push-Over Variant) -->
+      <section class="demo-card gk-mn-anchor-target" id="demo-drawer" aria-labelledby="h-dn">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h2 id="h-dn">4. DrawerNav (Secondary Only)</h2>
+            <p class="desc">Settings, Help, Account, Sign Out — supports push-over &amp; overlay variants (&lt;240ms).</p>
+          </div>
+          <button type="button" class="btn-ui" id="drawerVariantToggle" style="min-height:44px;">Mode: Push-Over</button>
+        </div>
+        <div class="phone-frame" id="frame-drawer">
+          <div class="gk-mn-scope gk-mn-drawer-root" id="drawerRoot" data-open="false" data-variant="push-over" style="height:100%;min-height:100%;">
+            <div class="gk-mn-drawer-backdrop" id="drawerBackdrop"></div>
+            <nav class="gk-mn-drawer-panel" id="drawerPanel" aria-label="Account and Settings" aria-hidden="true">
+              <div class="gk-mn-drawer-head">
+                <strong style="font-size:0.92rem;">Settings</strong>
+                <button type="button" class="gk-mn-icon-btn" id="drawerCloseBtn">Close</button>
+              </div>
+              <button type="button" class="gk-mn-drawer-item" data-ditem="Account">Account &amp; Security</button>
+              <button type="button" class="gk-mn-drawer-item" data-ditem="Billing">Billing &amp; Invoices</button>
+              <button type="button" class="gk-mn-drawer-item" data-ditem="Help">Help Center</button>
+              <button type="button" class="gk-mn-drawer-item" data-ditem="Sign Out" data-destructive="true">Sign Out</button>
+            </nav>
+            <div class="gk-mn-drawer-screen" style="height:100%;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--border);background:#fff;">
+                <button type="button" class="gk-mn-icon-btn" id="drawerOpenBtn" aria-expanded="false" aria-controls="drawerPanel">Menu</button>
+                <span style="font-size:0.82rem;color:var(--muted);">Secondary Drawer</span>
+              </div>
+              <div style="padding:16px;" id="drawerStatus">
+                Primary destinations stay in BottomTabBar; infrequent account items live here.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SegmentedControl + StickyShrinkHeader -->
+      <section class="demo-card gk-mn-anchor-target" id="demo-seg-header" aria-labelledby="h-sh">
+        <div>
+          <h2 id="h-sh">5. StickyShrinkHeader &amp; 6. SegmentedControl</h2>
+          <p class="desc">Single slim sticky bar (&le;56px compact on scroll) + gliding peer view switcher (&lt;200ms).</p>
+        </div>
+        <div class="phone-frame" id="frame-seg">
+          <div class="phone-scroll" id="sshScroller" style="padding:0;">
+            <header class="gk-mn-scope gk-mn-header" id="sshHeader" data-compact="false">
+              <div class="gk-mn-header-left">
+                <h2 class="gk-mn-header-title">Activity</h2>
+              </div>
+              <span class="tabular" style="font-size:0.78rem;color:var(--muted);">32 items</span>
+            </header>
+            <div style="padding:14px;">
+              <div class="gk-mn-scope gk-mn-seg-wrap">
+                <div class="gk-mn-seg" role="tablist" aria-label="Activity filter" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+                  <span class="gk-mn-seg-thumb" id="segThumb" style="width:calc((100% - 8px)/3);transform:translate3d(0%,0,0);"></span>
+                  <button type="button" class="gk-mn-seg-btn" role="tab" aria-selected="true" data-seg="0">All</button>
+                  <button type="button" class="gk-mn-seg-btn" role="tab" aria-selected="false" data-seg="1">Unread</button>
+                  <button type="button" class="gk-mn-seg-btn" role="tab" aria-selected="false" data-seg="2">Mentions</button>
+                </div>
+                <div id="segPanel" class="filler-card">Showing <strong>All</strong> updates — scroll down to test StickyShrinkHeader.</div>
+              </div>
+              <div class="filler-card">Order #4102 packed for dispatch</div>
+              <div class="filler-card">Security sign-in verified on iPhone</div>
+              <div class="filler-card">Monthly statement ready to view</div>
+              <div class="filler-card">Design system token review approved</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. HubSpokeGrid -->
+      <section class="demo-card gk-mn-anchor-target" id="demo-hub-spoke" aria-labelledby="h-hs">
+        <div>
+          <h2 id="h-hs">7. HubSpokeGrid &amp; 8. BottomSheet</h2>
+          <p class="desc">Fintech-style 2-col mobile launchpad with instant spoke drill-in and clear Back/Escape return.</p>
+        </div>
+        <div class="phone-frame" id="frame-hub">
+          <div class="phone-scroll" id="hubRoot"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Global BottomSheet Demo -->
+  <div class="gk-mn-scope gk-mn-sheet-backdrop" id="globalSheetBackdrop" data-open="false" aria-hidden="true">
+    <div class="gk-mn-sheet" id="globalSheet" role="dialog" aria-modal="true" aria-labelledby="globalSheetTitle">
+      <div class="gk-mn-sheet-handle" aria-hidden="true"></div>
+      <div class="gk-mn-sheet-head">
+        <div>
+          <h3 id="globalSheetTitle" style="margin:0;font-size:1.05rem;">Share &amp; Export</h3>
+          <p style="margin:2px 0 0;font-size:0.82rem;color:var(--muted);">Contextual same-screen actions (overscroll-behavior: contain)</p>
+        </div>
+        <button type="button" class="gk-mn-icon-btn" id="globalSheetClose">Close</button>
+      </div>
+      <button type="button" class="gk-mn-drawer-item" data-gsact>Copy Link</button>
+      <button type="button" class="gk-mn-drawer-item" data-gsact>Save to Collection</button>
+      <button type="button" class="gk-mn-drawer-item" data-gsact>Download Specification</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Thumb zone toggle
+      const thumbBtn = document.getElementById("thumbToggle");
+      thumbBtn.addEventListener("click", () => {
+        const next = thumbBtn.getAttribute("aria-pressed") !== "true";
+        thumbBtn.setAttribute("aria-pressed", String(next));
+        document.body.dataset.thumbZone = String(next);
+      });
+
+      // 1. BottomTabBar
+      const btbTabs = Array.from(document.querySelectorAll("#btbNav [data-btb]"));
+      const btbTrack = document.getElementById("btbTrack");
+      function setBtb(idx) {
+        btbTabs.forEach((t, i) => {
+          const active = i === idx;
+          t.setAttribute("aria-selected", String(active));
+          if (active) t.setAttribute("aria-current", "page");
+          else t.removeAttribute("aria-current");
+        });
+        btbTrack.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+      }
+      btbTabs.forEach((t, idx) => {
+        t.addEventListener("click", () => setBtb(idx));
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); const n = (idx + 1) % btbTabs.length; setBtb(n); btbTabs[n].focus(); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); const n = (idx - 1 + btbTabs.length) % btbTabs.length; setBtb(n); btbTabs[n].focus(); }
+        });
+      });
+
+      // 2. FloatingPillNav (shrink on scroll)
+      const fpnScroller = document.getElementById("fpnScroller");
+      const fpnPill = document.getElementById("fpnPill");
+      fpnScroller.addEventListener("scroll", () => {
+        fpnPill.dataset.compact = fpnScroller.scrollTop > 36 ? "true" : "false";
+      }, { passive: true });
+      document.querySelectorAll("[data-fpn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-fpn]").forEach((b) => {
+            const on = b === btn;
+            b.setAttribute("aria-selected", String(on));
+            if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+          });
+        });
+      });
+
+      // 3. AdaptiveTabBar
+      const atbStatus = document.getElementById("atbStatus");
+      const atbBar = document.getElementById("atbBar");
+      const atbSearchForm = document.getElementById("atbSearchForm");
+      const atbSearchInput = document.getElementById("atbSearchInput");
+      const atbPlayBtn = document.getElementById("atbPlayBtn");
+      const atbPlayState = document.getElementById("atbPlayState");
+      let playing = false;
+      atbPlayBtn.addEventListener("click", () => {
+        playing = !playing;
+        atbPlayBtn.textContent = playing ? "❚❚" : "▶";
+        atbPlayBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+        atbPlayState.textContent = playing ? "Playing · 14:21" : "Paused · 14:21";
+      });
+      document.querySelectorAll("[data-atb]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-atb]").forEach((b) => {
+            const on = b === btn;
+            b.setAttribute("aria-selected", String(on));
+            if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+          });
+          atbStatus.innerHTML = `Active destination: <strong>${btn.dataset.atb}</strong>`;
+        });
+      });
+      function openAtbSearch() {
+        atbBar.style.display = "none";
+        atbSearchForm.style.display = "flex";
+        atbSearchInput.focus();
+      }
+      function closeAtbSearch() {
+        atbSearchForm.style.display = "none";
+        atbBar.style.display = "grid";
+      }
+      document.getElementById("atbSearchTrigger").addEventListener("click", openAtbSearch);
+      document.getElementById("atbSearchCancel").addEventListener("click", closeAtbSearch);
+      atbSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        atbStatus.innerHTML = `Search query: <strong>${atbSearchInput.value || "All items"}</strong>`;
+        closeAtbSearch();
+      });
+
+      const atbSheetBackdrop = document.getElementById("atbSheetBackdrop");
+      const atbSheetTitle = document.getElementById("atbSheetTitle");
+      const atbSheetActions = document.getElementById("atbSheetActions");
+      function openAtbSheet(title, items) {
+        atbSheetTitle.textContent = title;
+        atbSheetActions.innerHTML = items.map((l) => `<button type="button" class="gk-mn-drawer-item" data-asitem="${l}">${l}</button>`).join("");
+        atbSheetActions.querySelectorAll("[data-asitem]").forEach((b) => {
+          b.addEventListener("click", () => {
+            atbStatus.innerHTML = `Selected: <strong>${b.dataset.asitem}</strong>`;
+            closeAtbSheet();
+          });
+        });
+        atbSheetBackdrop.dataset.open = "true";
+        atbSheetBackdrop.setAttribute("aria-hidden", "false");
+      }
+      function closeAtbSheet() {
+        atbSheetBackdrop.dataset.open = "false";
+        atbSheetBackdrop.setAttribute("aria-hidden", "true");
+      }
+      document.getElementById("atbPlusBtn").addEventListener("click", () => openAtbSheet("Quick Actions", ["New Playlist", "Upload Track", "Create Note"]));
+      document.getElementById("atbMoreBtn").addEventListener("click", () => openAtbSheet("More Destinations", ["Downloads", "Saved", "History", "Settings"]));
+      document.getElementById("atbSheetClose").addEventListener("click", closeAtbSheet);
+      atbSheetBackdrop.addEventListener("click", (e) => { if (e.target === atbSheetBackdrop) closeAtbSheet(); });
+
+      // 4. DrawerNav
+      const drawerRoot = document.getElementById("drawerRoot");
+      const drawerPanel = document.getElementById("drawerPanel");
+      const drawerOpenBtn = document.getElementById("drawerOpenBtn");
+      const drawerStatus = document.getElementById("drawerStatus");
+      function setDrawer(open) {
+        drawerRoot.dataset.open = String(open);
+        drawerPanel.setAttribute("aria-hidden", String(!open));
+        drawerOpenBtn.setAttribute("aria-expanded", String(open));
+      }
+      drawerOpenBtn.addEventListener("click", () => setDrawer(drawerRoot.dataset.open !== "true"));
+      document.getElementById("drawerCloseBtn").addEventListener("click", () => setDrawer(false));
+      document.getElementById("drawerBackdrop").addEventListener("click", () => setDrawer(false));
+      document.querySelectorAll("[data-ditem]").forEach((b) => {
+        b.addEventListener("click", () => {
+          drawerStatus.innerHTML = `Opened secondary item: <strong>${b.dataset.ditem}</strong>`;
+          setDrawer(false);
+        });
+      });
+      const dvToggle = document.getElementById("drawerVariantToggle");
+      dvToggle.addEventListener("click", () => {
+        const next = drawerRoot.dataset.variant === "push-over" ? "overlay" : "push-over";
+        drawerRoot.dataset.variant = next;
+        dvToggle.textContent = next === "push-over" ? "Mode: Push-Over" : "Mode: Overlay";
+      });
+
+      // 5 & 6. StickyShrinkHeader + SegmentedControl
+      const sshScroller = document.getElementById("sshScroller");
+      const sshHeader = document.getElementById("sshHeader");
+      sshScroller.addEventListener("scroll", () => {
+        sshHeader.dataset.compact = sshScroller.scrollTop > 28 ? "true" : "false";
+      }, { passive: true });
+      const segThumb = document.getElementById("segThumb");
+      const segPanel = document.getElementById("segPanel");
+      const segLabels = ["All", "Unread", "Mentions"];
+      document.querySelectorAll("[data-seg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.seg);
+          document.querySelectorAll("[data-seg]").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          segThumb.style.transform = `translate3d(${i * 100}%, 0, 0)`;
+          segPanel.innerHTML = `Showing <strong>${segLabels[i]}</strong> updates — scroll down to test StickyShrinkHeader.`;
+        });
+      });
+
+      // 7. HubSpokeGrid
+      const hubRoot = document.getElementById("hubRoot");
+      const TILES = [
+        { id: "pay", label: "Send Money", sub: "Instant UPI", icon: "↗", badge: "New" },
+        { id: "cards", label: "Cards", sub: "2 active", icon: "▭" },
+        { id: "bills", label: "Bills", sub: "1 due soon", icon: "⚡", badge: "1" },
+        { id: "vault", label: "Savings", sub: "Goal tracker", icon: "◈" },
+      ];
+      function renderHub(activeId) {
+        if (activeId) {
+          const t = TILES.find((x) => x.id === activeId);
+          hubRoot.innerHTML = `
+            <div class="gk-mn-scope gk-mn-spoke-view">
+              <header class="gk-mn-header">
+                <div class="gk-mn-header-left">
+                  <button type="button" class="gk-mn-icon-btn" id="hubBackBtn">← Hub</button>
+                  <h2 class="gk-mn-header-title">${t.label}</h2>
+                </div>
+              </header>
+              <div style="padding:16px;">
+                <p style="margin:0;color:var(--muted);font-size:0.88rem;">Focused spoke screen for <strong>${t.label}</strong> (${t.sub}). Tap Hub or press Escape to return cleanly.</p>
+              </div>
+            </div>`;
+          document.getElementById("hubBackBtn").addEventListener("click", () => renderHub(null));
+        } else {
+          hubRoot.innerHTML = `<nav class="gk-mn-scope gk-mn-hub-grid" aria-label="Home launchpad">${TILES.map((t) => `
+            <button type="button" class="gk-mn-hub-tile" data-hub="${t.id}">
+              <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+                <span class="gk-mn-hub-icon" aria-hidden="true">${t.icon}</span>
+                ${t.badge ? `<span style="font-size:0.7rem;font-weight:700;color:var(--accent);background:rgba(24,88,214,0.12);padding:2px 7px;border-radius:999px;">${t.badge}</span>` : ""}
+              </div>
+              <div>
+                <span class="gk-mn-hub-title" style="display:block;">${t.label}</span>
+                <span class="gk-mn-hub-sub" style="display:block;">${t.sub}</span>
+              </div>
+            </button>`).join("")}</nav>`;
+          hubRoot.querySelectorAll("[data-hub]").forEach((b) => b.addEventListener("click", () => renderHub(b.dataset.hub)));
+        }
+      }
+      renderHub(null);
+
+      // 8. Global BottomSheet
+      const gsBack = document.getElementById("globalSheetBackdrop");
+      const gsOpenBtn = document.getElementById("sheetDemoBtn");
+      function setGlobalSheet(open) {
+        gsBack.dataset.open = String(open);
+        gsBack.setAttribute("aria-hidden", String(!open));
+        if (!open) gsOpenBtn.focus();
+      }
+      gsOpenBtn.addEventListener("click", () => setGlobalSheet(true));
+      document.getElementById("globalSheetClose").addEventListener("click", () => setGlobalSheet(false));
+      gsBack.addEventListener("click", (e) => { if (e.target === gsBack) setGlobalSheet(false); });
+      document.querySelectorAll("[data-gsact]").forEach((b) => b.addEventListener("click", () => setGlobalSheet(false)));
+
+      // Reversible page StickyShrinkHeader + IntersectionObserver card reveals
+      const pageHeader = document.getElementById("pageHeader");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const syncPageHeader = () => {
+        pageHeader.dataset.compact = window.scrollY > 36 ? "true" : "false";
+      };
+      window.addEventListener("scroll", syncPageHeader, { passive: true });
+      syncPageHeader();
+
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute("data-reveal", "in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".demo-card").forEach((el) => io.observe(el));
+      }
+
+      // Escape closes active overlays
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (gsBack.dataset.open === "true") setGlobalSheet(false);
+          if (atbSheetBackdrop.dataset.open === "true") closeAtbSheet();
+          if (drawerRoot.dataset.open === "true") setDrawer(false);
+          if (document.getElementById("hubBackBtn")) renderHub(null);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
