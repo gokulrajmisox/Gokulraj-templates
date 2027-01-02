@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "updatedAt": "2027-01-02",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 257,
+  "totalEntries": 263,
   "components": [
     {
       "id": "cursor-magnetic",
@@ -3867,6 +3867,96 @@
       ],
       "accessibility": "aria-pressed variant pills >=44px, tabular-nums price, live cart status region",
       "performance": "Single eager 4:5 LCP product photograph, immediate add feedback"
+    },
+    {
+      "id": "type-single-typeface-system",
+      "name": "SingleTypefaceSystem",
+      "category": "typography",
+      "codePath": "components/typography/SingleTypefaceSystem.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Body >=16px, 60-70ch measure, 3-level WCAG AA text contrast, zero squeezed tracking",
+      "performance": "1 variable Inter WOFF2 (SIL OFL-1.1) with font-optical-sizing: auto"
+    },
+    {
+      "id": "type-contrast-pairing-preset",
+      "name": "ContrastPairingPreset",
+      "category": "typography",
+      "codePath": "components/typography/ContrastPairingPreset.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Multi-axis SIL OFL-1.1 pairings only; clean sans preserved for small text & UI",
+      "performance": "Variable or subsetted static WOFF2 strategy declared per preset"
+    },
+    {
+      "id": "type-oversized-display",
+      "name": "OversizedDisplay",
+      "category": "typography",
+      "codePath": "components/typography/OversizedDisplay.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Single edge-to-edge fluid clamp() lockup per viewport, overflow-x: clip, optional cap trim",
+      "performance": "Pure CSS clamp() with rem zoom safety, zero JS overhead"
+    },
+    {
+      "id": "type-kinetic-moment",
+      "name": "KineticTypeMoment",
+      "category": "typography",
+      "codePath": "components/typography/KineticTypeMoment.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Single semantic aria-label with aria-hidden split spans; visible at rest; instant reduced-motion",
+      "performance": "Transform + opacity GPU reveal, max 1 moment per page"
+    },
+    {
+      "id": "type-scroll-reactive-marquee",
+      "name": "ScrollReactiveMarquee",
+      "category": "typography",
+      "codePath": "components/typography/ScrollReactiveMarquee.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Pauses on hover & focus-within; duplicate track aria-hidden; static wrapped band under reduced-motion",
+      "performance": "Single passive scroll listener + rAF translate3d"
+    },
+    {
+      "id": "type-micro-typography",
+      "name": "MicroTypography",
+      "category": "typography",
+      "codePath": "components/typography/MicroTypography.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "ReservedBoldTab zero jitter, Baseline-2026 text-box trim, 0.2em underline offset, all-small-caps acronyms, lang+hyphens, MiddleTruncate",
+      "performance": "Zero runtime dependencies, pure CSS progressive enhancements"
     }
   ]
 }
