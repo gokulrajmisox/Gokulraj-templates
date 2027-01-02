@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Typography System &amp; Micro-Typography (Section 44) — Gokulraj Templates</title>
+  <meta name="description" content="Interactive typography workbench for Section 44: single-typeface default, OFL-verified contrast pairings, oversized display, kinetic type, scroll-reactive marquee, and micro-typography utilities." />
+  <meta property="og:title" content="Typography System (Section 44) — Gokulraj Templates" />
+  <meta property="og:description" content="OFL-verified typography presets, fluid clamp() scale, scroll-reactive marquee, and micro-typography utilities." />
+  <meta property="og:image" content="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../components/typography/typography.css" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #141311;
+      --muted: #4f4b43;
+      --accent: #b84228;
+      --gk-header-h: 64px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+    }
+    .scroll-meter {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .wb-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(20, 19, 17, 0.12);
+      padding: 0.75rem 1rem;
+    }
+    .wb-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .wb-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(20, 19, 17, 0.16);
+      color: inherit;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .wb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(20, 19, 17, 0.18);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 560;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+    }
+    .wb-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .wb-btn:active,
+    .wb-back:active { transform: scale(0.97); }
+    .wb-btn:focus-visible,
+    .wb-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) {
+      .wb-btn:hover:not([aria-pressed="true"]) { border-color: var(--ink); }
+      .wb-back:hover { background: rgba(20, 19, 17, 0.05); }
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+      display: grid;
+      gap: 2.25rem;
+    }
+    .wb-section {
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+      scroll-margin-top: calc(var(--gk-header-h) + 16px);
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (max-width: 640px) {
+      main { padding: 1.1rem 0.9rem 3rem; }
+      .micro-grid { grid-template-columns: 1fr; }
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .micro-box {
+      background: var(--surface);
+      border: 1px solid rgba(20, 19, 17, 0.12);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .tab-demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      align-items: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wb-btn, .wb-back, .wb-section { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>
+
+  <header class="wb-header">
+    <div class="wb-header-inner">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <a class="wb-back" href="index.html">← Arsenal</a>
+        <strong>Typography System &amp; Micro-Typography (Section 44)</strong>
+      </div>
+      <span id="preset-status" role="status" aria-live="polite" style="font-size:0.82rem;color:#4f4b43;">
+        Preset: Inter Single-Family (SIL OFL-1.1)
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Oversized Edge-to-Edge Display (1 moment per viewport) -->
+    <section class="wb-section gk-type-scope" aria-label="Oversized Display">
+      <p class="gk-type-eyebrow">Oversized Edge-to-Edge Display · Max 1 per viewport · clamp() + leading 1.02</p>
+      <div class="gk-oversized-wrap">
+        <h1 class="gk-oversized-display gk-trimmed-heading" id="oversized-word">TYPE AS STRUCTURE</h1>
+      </div>
+    </section>
+
+    <!-- 2. Single-Typeface Default & Contrast Pairing Switcher (OFL-verified only) -->
+    <section class="wb-section gk-type-scope" id="pairing-section" aria-label="Font Pairing Presets">
+      <p class="gk-type-eyebrow">Single-Typeface Default &amp; SIL OFL-1.1 Contrast Pairings</p>
+      <div class="preset-row" role="group" aria-label="Choose verified font preset">
+        <button type="button" class="wb-btn" aria-pressed="true" data-preset="inter-single">Inter Single-Family</button>
+        <button type="button" class="wb-btn" aria-pressed="false" data-preset="anton-instrument-serif">Anton + Instrument Serif</button>
+        <button type="button" class="wb-btn" aria-pressed="false" data-preset="jakarta-ibm-mono">Plus Jakarta + IBM Plex Mono</button>
+        <button type="button" class="wb-btn" aria-pressed="false" data-preset="newsreader-inter">Newsreader + Inter</button>
+      </div>
+      <article class="gk-pairing-card" id="pairing-stage">
+        <p class="gk-type-eyebrow" id="pairing-license">Single-Typeface System (Inter) · SIL OFL-1.1</p>
+        <h2 class="gk-pairing-headline" id="pairing-headline">
+          Disciplined hierarchy built from <span class="gk-pairing-serif-accent" id="pairing-accent">scale, weight, and rhythm.</span>
+        </h2>
+        <p class="gk-type-muted" style="margin:0;">
+          Body prose holds at 16–18px with 1.58 line-height, 64ch maximum measure, and zero squeezed tracking. Small UI labels remain crisp sans-serif while monospace serves strictly for numeric metadata and indices.
+        </p>
+        <div class="gk-pairing-meta">
+          <span id="pairing-axes">Single-family optical size + weight (400/600/700) + tracking + 3-level contrast</span>
+          <span id="pairing-load">1 variable WOFF2 · font-display: swap</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Kinetic Type Moment -->
+    <section class="wb-section gk-type-scope" aria-label="Kinetic Type Moment">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+        <p class="gk-type-eyebrow">Kinetic Type Moment · Expressive Tier · Max 1 per page · Legible at rest</p>
+        <button type="button" class="wb-btn" id="replay-kinetic">Replay brand reveal</button>
+      </div>
+      <h2 class="gk-kinetic-heading" id="kinetic-heading" aria-label="Craft every baseline before adding motion." data-state="visible">
+        <span class="gk-kinetic-word-mask" aria-hidden="true"><span class="gk-kinetic-word" style="--gk-word-delay:0ms">Craft</span></span>
+        <span class="gk-kinetic-word-mask" aria-hidden="true"><span class="gk-kinetic-word" style="--gk-word-delay:55ms">every</span></span>
+        <span class="gk-kinetic-word-mask" aria-hidden="true"><span class="gk-kinetic-word" style="--gk-word-delay:110ms">baseline</span></span>
+        <span class="gk-kinetic-word-mask" aria-hidden="true"><span class="gk-kinetic-word" style="--gk-word-delay:165ms">before</span></span>
+        <span class="gk-kinetic-word-mask" aria-hidden="true"><span class="gk-kinetic-word" style="--gk-word-delay:220ms">adding</span></span>
+        <span class="gk-kinetic-word-mask" aria-hidden="true"><span class="gk-kinetic-word" style="--gk-word-delay:275ms">motion.</span></span>
+      </h2>
+    </section>
+
+    <!-- 4. Scroll-Reactive Marquee -->
+    <section class="wb-section gk-type-scope" aria-label="Scroll-Reactive Marquee">
+      <p class="gk-type-eyebrow">Scroll-Reactive Marquee · Pauses on hover &amp; focus · aria-hidden duplicates · Static in reduced-motion</p>
+      <div class="gk-marquee" id="marquee-box" tabindex="0" role="region" aria-label="Editorial studio disciplines" data-paused="false">
+        <div class="gk-marquee-track" id="marquee-track">
+          <div class="gk-marquee-group" id="marquee-group">
+            <span class="gk-marquee-item"><span>Fluid Clamp Scale</span><span class="gk-marquee-sep" aria-hidden="true">/</span></span>
+            <span class="gk-marquee-item"><span>Optical Cap Trim</span><span class="gk-marquee-sep" aria-hidden="true">/</span></span>
+            <span class="gk-marquee-item"><span>Reserved Bold Width</span><span class="gk-marquee-sep" aria-hidden="true">/</span></span>
+            <span class="gk-marquee-item"><span>SIL OFL-1.1 Verified</span><span class="gk-marquee-sep" aria-hidden="true">/</span></span>
+          </div>
+          <div class="gk-marquee-group" aria-hidden="true">
+            <span class="gk-marquee-item"><span>Fluid Clamp Scale</span><span class="gk-marquee-sep">/</span></span>
+            <span class="gk-marquee-item"><span>Optical Cap Trim</span><span class="gk-marquee-sep">/</span></span>
+            <span class="gk-marquee-item"><span>Reserved Bold Width</span><span class="gk-marquee-sep">/</span></span>
+            <span class="gk-marquee-item"><span>SIL OFL-1.1 Verified</span><span class="gk-marquee-sep">/</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 11-Point Micro-Typography Utilities -->
+    <section class="wb-section gk-type-scope" aria-label="Micro-Typography Utilities">
+      <p class="gk-type-eyebrow">Micro-Typography Utilities (Doc-Verified Checklist)</p>
+      <div class="micro-grid">
+        <div class="micro-box">
+          <span class="gk-type-eyebrow">1. Reserved Bold Width</span>
+          <div class="tab-demo-row" role="tablist" aria-label="Reserved bold width tabs" id="bold-tabs">
+            <button type="button" role="tab" class="gk-reserved-tab" aria-selected="true" data-text="Overview">Overview</button>
+            <button type="button" role="tab" class="gk-reserved-tab" aria-selected="false" data-text="Specifications">Specifications</button>
+            <button type="button" role="tab" class="gk-reserved-tab" aria-selected="false" data-text="Shipping">Shipping</button>
+          </div>
+          <p class="gk-type-muted" style="margin:0;font-size:0.88rem;">Switch tabs — neighboring tabs move <code>0 px</code> when weight shifts 400 → 700.</p>
+        </div>
+
+        <div class="micro-box">
+          <span class="gk-type-eyebrow">2 &amp; 3. Cap Trim + Underline Offset</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+            <span class="gk-trimmed-label">Optical Pill</span>
+            <a class="gk-offset-link" href="#pairing-section">Inspect pairing guide</a>
+          </div>
+          <p class="gk-type-muted" style="margin:0;font-size:0.88rem;"><code>@supports (text-box: trim-both cap alphabetic)</code> + <code>text-underline-offset: 0.2em</code> clears descenders.</p>
+        </div>
+
+        <div class="micro-box">
+          <span class="gk-type-eyebrow">4 &amp; 6. Superscripts + Small-Caps Acronyms</span>
+          <p style="margin:0;">
+            Verified against <abbr class="gk-acronym" title="Web Accessibility Initiative Accessible Rich Internet Applications">WAI-ARIA</abbr> and <abbr class="gk-acronym" title="Mozilla Developer Network">MDN</abbr><sup>1</sup> without pushing line spacing uneven across rows<sup>2</sup>.
+          </p>
+        </div>
+
+        <div class="micro-box">
+          <span class="gk-type-eyebrow">8. Middle Truncation (Filenames)</span>
+          <div style="max-width:220px;padding:0.5rem 0.7rem;border:1px solid rgba(20,19,17,0.12);border-radius:8px;">
+            <span class="gk-mid-truncate" title="atelier-spring-lookbook-2027-final.pdf" aria-label="atelier-spring-lookbook-2027-final.pdf">
+              <span class="gk-mid-truncate-start" aria-hidden="true">atelier-spring-lookbook-2027-</span>
+              <span class="gk-mid-truncate-end" aria-hidden="true">final.pdf</span>
+            </span>
+          </div>
+          <p class="gk-type-muted" style="margin:0;font-size:0.88rem;">Keeps prefix and <code>final.pdf</code> extension readable inside narrow drawers.</p>
+        </div>
+
+        <div class="micro-box">
+          <span class="gk-type-eyebrow">9 &amp; 10. Hyphens + Line-Clamp</span>
+          <h3 class="gk-clamped-title" style="--gk-clamp-lines:2;font-size:1.08rem;">Hand-Loomed Indigo Dyed Cotton Jacket with Unlined Raglan Sleeves and Horn Buttons</h3>
+          <div lang="en" class="gk-hyphen-prose">
+            <p class="gk-type-muted" style="margin:0;font-size:0.9rem;">“Curly punctuation and controlled hyphenation preserve crisp rag edges across compact 375px cards.”</p>
+          </div>
+        </div>
+
+        <div class="micro-box">
+          <span class="gk-type-eyebrow">11. Modular Fluid Scale</span>
+          <p style="margin:0;font-size:var(--gk-fs-h2);line-height:1.12;letter-spacing:-0.018em;font-weight:600;">32px Heading</p>
+          <p style="margin:0;font-size:var(--gk-fs-lead);">20px Lead · 3 contrast levels</p>
+          <p class="gk-type-subtle" style="margin:0;font-size:0.86rem;">16px body floor · zero off-scale sizes</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = {
+      'inter-single': {
+        name: 'Single-Typeface System (Inter)',
+        license: 'SIL OFL-1.1',
+        display: '"Inter", system-ui, sans-serif',
+        body: '"Inter", system-ui, sans-serif',
+        accentFont: '"Inter", system-ui, sans-serif',
+        accentStyle: 'normal',
+        axes: 'Single-family optical size + weight (400/600/700) + tracking + 3-level contrast',
+        load: '1 variable WOFF2 (wght + opsz) · font-display: swap',
+      },
+      'anton-instrument-serif': {
+        name: 'Editorial Contrast (Anton + Instrument Serif + Inter)',
+        license: 'SIL OFL-1.1',
+        display: '"Anton", Impact, sans-serif',
+        body: '"Inter", system-ui, sans-serif',
+        accentFont: '"Instrument Serif", Georgia, serif',
+        accentStyle: 'italic',
+        axes: 'Condensed ultra-bold grotesque vs. narrow editorial serif + clean sans body',
+        load: 'Static subsetted WOFF2 (Anton + Instrument Serif) + variable Inter',
+      },
+      'jakarta-ibm-mono': {
+        name: 'Precision Technical (Plus Jakarta Sans + IBM Plex Mono)',
+        license: 'SIL OFL-1.1',
+        display: '"Plus Jakarta Sans", system-ui, sans-serif',
+        body: '"Plus Jakarta Sans", system-ui, sans-serif',
+        accentFont: '"IBM Plex Mono", ui-monospace, monospace',
+        accentStyle: 'normal',
+        axes: 'Humanist geometric sans vs. fixed-width monospace for stats & labels',
+        load: 'Variable Plus Jakarta Sans + 2 static weights IBM Plex Mono',
+      },
+      'newsreader-inter': {
+        name: 'Monograph Warmth (Newsreader + Inter)',
+        license: 'SIL OFL-1.1',
+        display: '"Newsreader", Georgia, serif',
+        body: '"Inter", system-ui, sans-serif',
+        accentFont: '"Newsreader", Georgia, serif',
+        accentStyle: 'italic',
+        axes: 'Optical-size literary serif display vs. restrained neutral UI sans',
+        load: 'Variable opsz Newsreader + variable Inter',
+      }
+    };
+
+    const presetBtns = Array.from(document.querySelectorAll('[data-preset]'));
+    const stage = document.getElementById('pairing-stage');
+    const oversized = document.getElementById('oversized-word');
+    const accentEl = document.getElementById('pairing-accent');
+    const statusEl = document.getElementById('preset-status');
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const spec = PRESETS[btn.dataset.preset];
+        if (!spec) return;
+        presetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        stage.style.setProperty('--gk-type-display', spec.display);
+        stage.style.setProperty('--gk-type-body', spec.body);
+        oversized.style.fontFamily = spec.display;
+        accentEl.style.fontFamily = spec.accentFont;
+        accentEl.style.fontStyle = spec.accentStyle;
+        document.getElementById('pairing-license').textContent = `${spec.name} · ${spec.license}`;
+        document.getElementById('pairing-axes').textContent = spec.axes;
+        document.getElementById('pairing-load').textContent = spec.load;
+        statusEl.textContent = `Preset: ${spec.name} (${spec.license})`;
+      });
+    });
+
+    // Kinetic reveal replay
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const kineticHeading = document.getElementById('kinetic-heading');
+    document.getElementById('replay-kinetic').addEventListener('click', () => {
+      if (reducedMotion) return;
+      kineticHeading.dataset.state = 'entering';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        kineticHeading.dataset.state = 'visible';
+      }));
+    });
+
+    // Reserved bold width tabs
+    const boldTabs = Array.from(document.querySelectorAll('#bold-tabs [role="tab"]'));
+    boldTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        boldTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      });
+    });
+
+    // Scroll meter + scroll-reactive marquee
+    const meter = document.getElementById('scroll-meter');
+    const marqueeBox = document.getElementById('marquee-box');
+    const marqueeTrack = document.getElementById('marquee-track');
+    const marqueeGroup = document.getElementById('marquee-group');
+    let marqueePaused = reducedMotion;
+    let offset = 0;
+    let velocityBoost = 0;
+    let lastScrollY = window.scrollY;
+    let lastTime = performance.now();
+
+    const setPaused = (v) => {
+      marqueePaused = reducedMotion || v;
+      marqueeBox.dataset.paused = String(marqueePaused);
+    };
+    marqueeBox.addEventListener('mouseenter', () => setPaused(true));
+    marqueeBox.addEventListener('mouseleave', () => setPaused(false));
+    marqueeBox.addEventListener('focus', () => setPaused(true));
+    marqueeBox.addEventListener('blur', () => setPaused(false));
+
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      meter.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max))})`;
+      const delta = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      velocityBoost = Math.max(-220, Math.min(220, velocityBoost + delta * 0.45));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // IntersectionObserver for section visibility state
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { e.target.dataset.inView = String(e.isIntersecting); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.wb-section').forEach((s) => sectionObserver.observe(s));
+
+    if (!reducedMotion) {
+      const tick = (now) => {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const w = marqueeGroup.offsetWidth || 0;
+        if (!marqueePaused && w > 0) {
+          offset = ((offset + (28 + velocityBoost) * dt) % w + w) % w;
+          velocityBoost *= 0.92;
+          marqueeTrack.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
