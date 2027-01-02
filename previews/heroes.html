@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hero Archetypes (Section 43) — Gokulraj Templates</title>
+  <meta name="description" content="Interactive workbench showcasing all 13 Section 43 Hero archetypes with desktop and 375px mobile recomposition, single LCP budgeting, and reduced-motion fallbacks." />
+  <meta property="og:title" content="Hero Archetypes — Gokulraj Templates" />
+  <meta property="og:description" content="13 job-driven Hero archetypes built to frontend-craft-director Section 43." />
+  <meta property="og:image" content="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../components/heroes/heroes.css" />
+  <style>
+    :root {
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --gk-header-h: 64px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f4f1ea;
+      color: #141311;
+      font-family: var(--font-sans);
+      overflow-x: clip;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .scroll-meter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #b84228;
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .wb-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(20, 19, 17, 0.12);
+      padding: 0.75rem 1rem;
+    }
+    .wb-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .wb-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .wb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .wb-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(20, 19, 17, 0.16);
+      color: inherit;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .wb-back:active,
+    .wb-tab:active { transform: scale(0.97); }
+    .wb-back:focus-visible,
+    .wb-tab:focus-visible { outline: 2px solid #b84228; outline-offset: 2px; }
+    .wb-tabs {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+      scrollbar-width: thin;
+    }
+    .wb-tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(20, 19, 17, 0.14);
+      background: #ffffff;
+      color: #141311;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+    }
+    .wb-tab[aria-selected="true"] {
+      background: #141311;
+      color: #f7f5f0;
+      border-color: #141311;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .wb-tab:hover:not([aria-selected="true"]) { border-color: #141311; }
+      .wb-back:hover { background: rgba(20, 19, 17, 0.05); }
+    }
+    .wb-meta-strip {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      font-size: 0.84rem;
+      color: #57534a;
+      border-bottom: 1px solid rgba(20, 19, 17, 0.1);
+      scroll-margin-top: calc(var(--gk-header-h) + 16px);
+    }
+    .wb-meta-strip strong { color: #141311; }
+    .hero-panel[hidden] { display: none; }
+    .hero-panel {
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-panel .gk-hero {
+      min-height: calc(100svh - 172px);
+    }
+    .hero-panel.is-entering {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    .wb-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+      border-top: 1px solid rgba(20, 19, 17, 0.12);
+      font-size: 0.86rem;
+      color: #57534a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      scroll-margin-top: calc(var(--gk-header-h) + 16px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wb-tab, .wb-back { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>
+
+  <header class="wb-bar">
+    <div class="wb-bar-inner">
+      <div class="wb-top">
+        <div class="wb-brand">
+          <a class="wb-back" href="index.html">← Arsenal</a>
+          <span>Hero Archetypes (13 Patterns · Section 43)</span>
+        </div>
+        <span id="active-status" role="status" aria-live="polite" style="font-size:0.82rem;color:#57534a;">
+          Viewing: CenteredMinimal
+        </span>
+      </div>
+      <div class="wb-tabs" role="tablist" aria-label="Select Hero archetype" id="hero-tablist">
+        <button class="wb-tab" role="tab" aria-selected="true" data-hero="centered">CenteredMinimal</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="split-interleaved">SplitInterleaved</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="full-bleed">FullBleedCover</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="cinematic">CinematicProduct</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="gallery">GalleryRow</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="orbit">OrbitHero</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="bento">BentoHero</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="interface">InterfaceProduct</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="masthead">Masthead</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="wordmark">Wordmark</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="inline-media">InlineMediaHeadline</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="form-lead">FormLedLead</button>
+        <button class="wb-tab" role="tab" aria-selected="false" data-hero="commerce">CommerceProductHero</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wb-meta-strip" id="above-fold-check">
+    <span><strong>What:</strong> <em id="af-what">Release-grade textile supply tracking</em></span>
+    <span><strong>Who:</strong> <em id="af-who">Independent apparel studios</em></span>
+    <span><strong>Why:</strong> <em id="af-why">Cut sampling lead times in half with live mill schedules</em></span>
+  </div>
+
+  <main id="hero-stage">
+    <!-- 1. CenteredMinimal -->
+    <div class="hero-panel" data-panel="centered" data-what="Release-grade textile supply tracking" data-who="Independent apparel studios" data-why="Cut sampling lead times in half with live mill schedules">
+      <section class="gk-hero gk-hero--centered" aria-label="CenteredMinimal preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-copy gk-hero-copy--center">
+            <h1 class="gk-hero-title gk-hero-title--display">Track every yard from loom to studio shelf.</h1>
+            <p class="gk-hero-sub">Built for independent apparel teams coordinating small-batch mills across Jaipur, Surat, and Tiruppur without spreadsheet drift.</p>
+            <div class="gk-hero-actions">
+              <a class="gk-hero-cta-link" href="#above-fold-check"><span>Book a 15-minute walkthrough</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+              <a class="gk-hero-secondary" href="#footer-note">Inspect sample ledger</a>
+            </div>
+            <p class="gk-hero-reassurance">No setup fee · Import your existing BOM sheet in 5 minutes</p>
+          </div>
+          <div class="gk-hero-centered-media">
+            <img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="Tailored autumn coat photographed in studio daylight" width="2400" height="1600" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. SplitInterleaved -->
+    <div class="hero-panel" data-panel="split-interleaved" hidden data-what="Small-batch tailored outerwear" data-who="Designers and architects" data-why="Unlined merino drape cut for humid city commutes">
+      <section class="gk-hero gk-hero--split-interleaved" aria-label="SplitInterleaved preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-interleaved-grid">
+            <div class="gk-hero-interleaved-band">
+              <p class="gk-hero-interleaved-line" aria-hidden="true">Sculpted wool</p>
+              <div class="gk-hero-interleaved-cutout">
+                <img class="gk-hero-img" src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="Contemporary tailored coat in warm light" width="2400" height="1600" loading="lazy" />
+              </div>
+              <p class="gk-hero-interleaved-line" aria-hidden="true">built to breathe.</p>
+            </div>
+            <div class="gk-hero-copy">
+              <h1 class="gk-hero-title gk-hero-title--compact">Sculpted wool built to breathe.</h1>
+              <p class="gk-hero-sub">Unlined 210gsm merino outerwear woven in Biella and finished in Bengaluru for coastal evenings and studio travel.</p>
+              <div class="gk-hero-actions">
+                <a class="gk-hero-cta-link" href="#above-fold-check"><span>Shop Autumn Coats</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. FullBleedCover -->
+    <div class="hero-panel" data-panel="full-bleed" hidden data-what="Editorial fashion house" data-who="Collectors of slow-made clothing" data-why="Numbered 60-piece seasonal editions with lifetime repair">
+      <section class="gk-hero gk-hero--full-bleed" aria-label="FullBleedCover preview">
+        <div class="gk-hero-bleed-bg">
+          <img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="Full-bleed seasonal campaign portrait" width="2400" height="1600" loading="lazy" style="object-position:50% 10%;" />
+        </div>
+        <div class="gk-hero-bleed-scrim" aria-hidden="true"></div>
+        <div class="gk-hero-inner">
+          <div class="gk-hero-copy">
+            <h1 class="gk-hero-title gk-hero-title--editorial">Quiet tailoring for loud cities.</h1>
+            <p class="gk-hero-sub">Sixty numbered coats per season, backed by complimentary seam and hardware repair at our Mumbai studio.</p>
+            <div class="gk-hero-actions">
+              <a class="gk-hero-cta-link" href="#above-fold-check"><span>Reserve Edition IV</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <p class="gk-hero-bleed-caption">Photographed in natural daylight · Edition IV</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. CinematicProduct -->
+    <div class="hero-panel" data-panel="cinematic" hidden data-what="Resoleable technical runner" data-who="Daily city walkers and runners" data-why="Vibram outsole paired with replaceable cork footbed">
+      <section class="gk-hero gk-hero--cinematic" aria-label="CinematicProduct preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-cinematic-grid">
+            <div class="gk-hero-copy">
+              <h1 class="gk-hero-title gk-hero-title--display">Stride 04. Resole it, never bin it.</h1>
+              <p class="gk-hero-sub">Stitched outsole architecture engineered for daily city mileage with factory resoling in 7 working days.</p>
+              <ul class="gk-hero-spec-strip" aria-label="Product specifications">
+                <li><strong>268 g</strong><span>Men's UK 9 weight</span></li>
+                <li><strong>6 mm</strong><span>Heel-to-toe drop</span></li>
+                <li><strong>100%</strong><span>Recycled knit upper</span></li>
+              </ul>
+              <div class="gk-hero-actions">
+                <a class="gk-hero-cta-link" href="#above-fold-check"><span>Configure your pair</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div class="gk-hero-cinematic-stage">
+              <img class="gk-hero-img" src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="Sculpted technical runner photographed in studio light" width="2400" height="1600" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. GalleryRow -->
+    <div class="hero-panel" data-panel="gallery" hidden data-what="Independent art direction studio" data-who="Consumer product founders" data-why="Campaign photography, packaging, and web launches under one roof">
+      <section class="gk-hero gk-hero--gallery" aria-label="GalleryRow preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-gallery-header">
+            <div class="gk-hero-copy">
+              <h1 class="gk-hero-title gk-hero-title--compact">Physical craft translated for the screen.</h1>
+            </div>
+            <div class="gk-hero-copy">
+              <p class="gk-hero-sub">We shoot campaigns, print monographs, and ship flagship storefronts for independent makers.</p>
+              <div class="gk-hero-actions">
+                <a class="gk-hero-cta-link" href="#above-fold-check"><span>Commission a project</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+          <div class="gk-hero-gallery-row" role="list">
+            <article class="gk-hero-gallery-card" role="listitem">
+              <div class="gk-hero-gallery-thumb"><img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Autumn coat campaign" width="900" height="1125" loading="lazy" /></div>
+              <strong>Kora Outerwear</strong><span>Campaign &amp; Web</span>
+            </article>
+            <article class="gk-hero-gallery-card" role="listitem">
+              <div class="gk-hero-gallery-thumb"><img class="gk-hero-img" src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Linen collection portrait" width="900" height="1125" loading="lazy" /></div>
+              <strong>Atelier 09</strong><span>Lookbook &amp; Store</span>
+            </article>
+            <article class="gk-hero-gallery-card" role="listitem">
+              <div class="gk-hero-gallery-thumb"><img class="gk-hero-img" src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Footwear macro study" width="900" height="1125" loading="lazy" /></div>
+              <strong>Stride Footwear</strong><span>Product Launch</span>
+            </article>
+            <article class="gk-hero-gallery-card" role="listitem">
+              <div class="gk-hero-gallery-thumb"><img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Monograph study" width="900" height="1125" loading="lazy" /></div>
+              <strong>Noor Ceramics</strong><span>Editorial Archive</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. OrbitHero -->
+    <div class="hero-panel" data-panel="orbit" hidden data-what="Multi-disciplinary product clinic" data-who="Series A hardware & retail teams" data-why="Four specialist practices collaborating inside one 6-week sprint">
+      <section class="gk-hero gk-hero--orbit" aria-label="OrbitHero preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-orbit-stage">
+            <div class="gk-hero-orbit-ring" aria-hidden="true"></div>
+            <div class="gk-hero-orbit-core">
+              <div class="gk-hero-copy gk-hero-copy--center">
+                <h1 class="gk-hero-title gk-hero-title--compact">Four disciplines around one product launch.</h1>
+                <p class="gk-hero-sub">Identity, photography, industrial packaging, and production code delivered by senior leads.</p>
+                <div class="gk-hero-actions">
+                  <a class="gk-hero-cta-link" href="#above-fold-check"><span>Check Q2 sprint slots</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ul class="gk-hero-orbit-nodes" aria-label="Studio practices">
+            <li class="gk-hero-orbit-node"><div class="gk-hero-orbit-avatar"><img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" width="400" height="400" loading="lazy" /></div><div><strong>Brand Strategy</strong><span>Positioning &amp; voice</span></div></li>
+            <li class="gk-hero-orbit-node"><div class="gk-hero-orbit-avatar"><img class="gk-hero-img" src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" width="400" height="400" loading="lazy" /></div><div><strong>Campaign Photo</strong><span>Studio &amp; location</span></div></li>
+            <li class="gk-hero-orbit-node"><div class="gk-hero-orbit-avatar"><img class="gk-hero-img" src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" width="400" height="400" loading="lazy" /></div><div><strong>Packaging</strong><span>Structural dielines</span></div></li>
+            <li class="gk-hero-orbit-node"><div class="gk-hero-orbit-avatar"><img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" width="400" height="400" loading="lazy" /></div><div><strong>Frontend Craft</strong><span>React &amp; performance</span></div></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- 7. BentoHero -->
+    <div class="hero-panel" data-panel="bento" hidden data-what="Omnichannel stock & exchange engine" data-who="D2C retail operations teams" data-why="Unify warehouse dispatch, mill certificates, and instant exchanges">
+      <section class="gk-hero gk-hero--bento" aria-label="BentoHero preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-bento-grid">
+            <div class="gk-hero-bento-lead">
+              <div class="gk-hero-copy">
+                <h1 class="gk-hero-title gk-hero-title--compact">Operations built for high-repeat apparel brands.</h1>
+                <p class="gk-hero-sub">Replace disconnected shipping spreadsheets with one ledger covering mills, hubs, and exchanges.</p>
+                <div class="gk-hero-actions">
+                  <a class="gk-hero-cta-link" href="#above-fold-check"><span>Schedule ops review</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="gk-hero-bento-feature">
+              <img class="gk-hero-img" src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Curated garment collection" width="1600" height="1067" loading="lazy" />
+            </div>
+            <article class="gk-hero-bento-tile"><span class="gk-hero-bento-tile-label">Fulfilment</span><h2>Same-day hub routing</h2><p>Automatically splits regional orders to the nearest stocked warehouse.</p></article>
+            <article class="gk-hero-bento-tile"><span class="gk-hero-bento-tile-label">Traceability</span><h2>Batch mill certificates</h2><p>Attach fiber origin and dye-lot PDFs straight to SKU records.</p></article>
+            <article class="gk-hero-bento-tile"><span class="gk-hero-bento-tile-label">Exchanges</span><h2>Two-tap size swaps</h2><p>Trigger courier pickup and hold replacement stock before return arrival.</p></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 8. InterfaceProduct -->
+    <div class="hero-panel" data-panel="interface" hidden data-what="Visual release & QA cockpit" data-who="Frontend engineering teams" data-why="Catch layout regressions across 375px and desktop before merge">
+      <section class="gk-hero gk-hero--interface" aria-label="InterfaceProduct preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-copy gk-hero-copy--center">
+            <h1 class="gk-hero-title gk-hero-title--display">Catch broken mobile layouts before production.</h1>
+            <p class="gk-hero-sub">Automated 375px overflow, tap-target, and LCP checks inside every pull request.</p>
+            <div class="gk-hero-actions">
+              <a class="gk-hero-cta-link" href="#above-fold-check"><span>Connect a GitHub repo</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="gk-hero-window">
+            <div class="gk-hero-window-bar">
+              <span class="gk-hero-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>checks.craft / pr-418 / mobile-375</span>
+              <span>⌘K</span>
+            </div>
+            <div style="padding:1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.85rem;background:#fbfaf7;">
+              <div style="padding:1rem;border:1px solid rgba(20,19,17,0.1);border-radius:10px;background:#fff;"><strong>0 px Overflow</strong><p style="margin:0.3rem 0 0;font-size:0.84rem;color:#57534a;">Verified at 375×812 &amp; 1440×900</p></div>
+              <div style="padding:1rem;border:1px solid rgba(20,19,17,0.1);border-radius:10px;background:#fff;"><strong>48 px Targets</strong><p style="margin:0.3rem 0 0;font-size:0.84rem;color:#57534a;">All interactive controls checked</p></div>
+              <div style="padding:1rem;border:1px solid rgba(20,19,17,0.1);border-radius:10px;background:#fff;"><strong>1.1 s LCP</strong><p style="margin:0.3rem 0 0;font-size:0.84rem;color:#57534a;">Single eager hero image budget</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 9. Masthead -->
+    <div class="hero-panel" data-panel="masthead" hidden data-what="Quarterly craft & architecture journal" data-who="Designers, weavers, and builders" data-why="Long-form essays photographed on location with zero ad clutter">
+      <section class="gk-hero gk-hero--masthead" aria-label="Masthead preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-masthead-bar"><span>Issue 09 · Monsoon</span><span>Kochi · Kyoto</span></div>
+          <h1 class="gk-hero-wordmark-display">VERANDA</h1>
+          <div class="gk-hero-masthead-grid">
+            <div class="gk-hero-copy">
+              <p class="gk-hero-meta">Quarterly print &amp; digital monograph</p>
+              <p class="gk-hero-sub">Field notes on vernacular timber joinery, handloom indigo vats, and independent studios across South Asia.</p>
+              <div class="gk-hero-actions">
+                <a class="gk-hero-cta-link" href="#above-fold-check"><span>Order Issue 09 — ₹850</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div class="gk-hero-masthead-photo">
+              <img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Editorial lead photograph" width="1600" height="1067" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 10. Wordmark -->
+    <div class="hero-panel" data-panel="wordmark" hidden data-what="Architectural lighting workshop" data-who="Hospitality and residential architects" data-why="Cast brass fixtures machined to order in 3 weeks">
+      <section class="gk-hero gk-hero--wordmark" aria-label="Wordmark preview">
+        <div class="gk-hero-inner">
+          <p class="gk-hero-meta">Architectural brass lighting · Est. 2019</p>
+          <h1 class="gk-hero-wordmark-display">SOLSTICE</h1>
+          <div class="gk-hero-copy">
+            <p class="gk-hero-sub">Hand-patinated cast brass sconces and linear pendants machined to architectural drawings in Bengaluru.</p>
+            <div class="gk-hero-actions">
+              <a class="gk-hero-cta-link" href="#above-fold-check"><span>Request finish samples</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 11. InlineMediaHeadline -->
+    <div class="hero-panel" data-panel="inline-media" hidden data-what="Small-run contemporary clothing" data-who="Daily dressers who value drape" data-why="Natural-fiber separates cut in Bengaluru without seasonal markups">
+      <section class="gk-hero gk-hero--inline-media" aria-label="InlineMediaHeadline preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-copy">
+            <h1 class="gk-hero-inline-heading" aria-label="Tailored garments cut in small runs for daily wear.">
+              <span aria-hidden="true">Tailored garments </span>
+              <span class="gk-hero-inline-chip" aria-hidden="true"><img class="gk-hero-img" src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" width="400" height="240" loading="lazy" /></span>
+              <span aria-hidden="true"> cut in small runs </span>
+              <span class="gk-hero-inline-chip" aria-hidden="true"><img class="gk-hero-img" src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" width="400" height="240" loading="lazy" /></span>
+              <span aria-hidden="true"> for daily wear.</span>
+            </h1>
+            <p class="gk-hero-sub">Unbleached cotton poplin, hand-loomed linen, and structured wool trousers restocked monthly.</p>
+            <div class="gk-hero-actions">
+              <a class="gk-hero-cta-link" href="#above-fold-check"><span>Browse New Arrivals</span><span class="gk-hero-cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 12. FormLedLead (Exact 3 objection bullets + live validation) -->
+    <div class="hero-panel" data-panel="form-lead" hidden data-what="Conversion & speed storefront audit" data-who="Shopify & custom React retail founders" data-why="Pinpoint checkout drop-offs and mobile CLS leaks in 48 hours">
+      <section class="gk-hero gk-hero--form-lead" aria-label="FormLedLead preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-form-grid">
+            <div class="gk-hero-copy">
+              <h1 class="gk-hero-title gk-hero-title--compact">Find what slows your mobile checkout in 48 hours.</h1>
+              <p class="gk-hero-sub">A senior frontend engineer records a page-by-page teardown of your live storefront with prioritized fixes.</p>
+              <ul class="gk-hero-objections" aria-label="Key assurances">
+                <li>Zero codebase access required — we test your public production URL.</li>
+                <li>Fixed one-time review with no recurring agency retainer attached.</li>
+                <li>Delivered with exact CSS, image, and checkout patches your team can ship.</li>
+              </ul>
+            </div>
+            <form class="gk-hero-form-card" id="lead-hero-form" novalidate>
+              <div class="gk-hero-field">
+                <label for="lead-email">Work email</label>
+                <input id="lead-email" type="email" inputmode="email" autocomplete="email" class="gk-hero-input" placeholder="founder@store.in" required />
+                <p id="lead-email-err" class="gk-hero-field-error" role="alert" hidden></p>
+              </div>
+              <button type="submit" class="gk-hero-primary-btn" id="lead-submit-btn">Book a 15-minute teardown</button>
+              <p class="gk-hero-reassurance">Calendar link sent within 2 minutes · Zero automated drip spam</p>
+              <p id="lead-status" class="gk-hero-form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 13. CommerceProductHero -->
+    <div class="hero-panel" data-panel="commerce" hidden data-what="The Everyday Blazer" data-who="Contemporary wardrobe buyers" data-why="Breathable structured suiting ready for immediate dispatch">
+      <section class="gk-hero gk-hero--commerce" aria-label="CommerceProductHero preview">
+        <div class="gk-hero-inner">
+          <div class="gk-hero-commerce-grid">
+            <div class="gk-hero-commerce-photo">
+              <img class="gk-hero-img" src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="The Everyday Blazer photographed in studio daylight" width="1600" height="2000" loading="lazy" />
+            </div>
+            <div class="gk-hero-copy">
+              <p class="gk-hero-meta">Atelier 09 · Core Tailoring</p>
+              <h1 class="gk-hero-title gk-hero-title--compact">The Everyday Blazer</h1>
+              <div class="gk-hero-price-row">
+                <span class="gk-hero-price" id="commerce-price">₹2,499</span>
+                <span class="gk-hero-compare-price">₹2,999</span>
+              </div>
+              <p class="gk-hero-sub">Relaxed single-breasted cut in crease-resistant cotton-linen blend with horn buttons and breathable half-lining.</p>
+              <div class="gk-hero-variants" role="group" aria-label="Select size and colorway">
+                <button type="button" class="gk-hero-variant-btn" aria-pressed="true" data-variant="S · Chalk" data-price="₹2,499"><span class="gk-hero-swatch" style="background:#ece7dc" aria-hidden="true"></span><span>S · Chalk</span></button>
+                <button type="button" class="gk-hero-variant-btn" aria-pressed="false" data-variant="M · Espresso" data-price="₹2,499"><span class="gk-hero-swatch" style="background:#3d2c24" aria-hidden="true"></span><span>M · Espresso</span></button>
+                <button type="button" class="gk-hero-variant-btn" aria-pressed="false" data-variant="L · Slate" data-price="₹2,699"><span class="gk-hero-swatch" style="background:#475467" aria-hidden="true"></span><span>L · Slate</span></button>
+              </div>
+              <div class="gk-hero-actions">
+                <button type="button" class="gk-hero-primary-btn" id="commerce-add-btn">Add to Cart — ₹2,499</button>
+              </div>
+              <p class="gk-hero-reassurance">Dispatches within 24 hours · 14-day complimentary size exchange</p>
+              <p id="commerce-live" class="gk-hero-form-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wb-footer" id="footer-note">
+    <span>Gokulraj Templates · <code>components/heroes/</code> (Section 43)</span>
+    <span>Photography credit: Pexels (#1926769, #1536619, #2529148)</span>
+  </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('#hero-tablist [role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('.hero-panel'));
+    const statusEl = document.getElementById('active-status');
+    const afWhat = document.getElementById('af-what');
+    const afWho = document.getElementById('af-who');
+    const afWhy = document.getElementById('af-why');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.dataset.inView = String(entry.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+    panels.forEach((p) => sectionObserver.observe(p));
+
+    function activateHero(id, focusTab) {
+      tabs.forEach((t) => {
+        const active = t.dataset.hero === id;
+        t.setAttribute('aria-selected', String(active));
+        if (active) {
+          statusEl.textContent = 'Viewing: ' + t.textContent;
+          if (focusTab) t.focus();
+        }
+      });
+      panels.forEach((p) => {
+        const match = p.dataset.panel === id;
+        p.hidden = !match;
+        if (match) {
+          afWhat.textContent = p.dataset.what || '';
+          afWho.textContent = p.dataset.who || '';
+          afWhy.textContent = p.dataset.why || '';
+          if (!reducedMotion) {
+            p.classList.add('is-entering');
+            requestAnimationFrame(() => requestAnimationFrame(() => p.classList.remove('is-entering')));
+          }
+        }
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateHero(tab.dataset.hero, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activateHero(tabs[(index + 1) % tabs.length].dataset.hero, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activateHero(tabs[(index - 1 + tabs.length) % tabs.length].dataset.hero, true);
+        }
+      });
+    });
+
+    // Reversible scroll meter
+    const meter = document.getElementById('scroll-meter');
+    const updateMeter = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / max));
+      meter.style.transform = `scaleX(${progress})`;
+    };
+    window.addEventListener('scroll', updateMeter, { passive: true });
+    updateMeter();
+
+    // FormLedLead live validation
+    const form = document.getElementById('lead-hero-form');
+    const emailInput = document.getElementById('lead-email');
+    const emailErr = document.getElementById('lead-email-err');
+    const submitBtn = document.getElementById('lead-submit-btn');
+    const leadStatus = document.getElementById('lead-status');
+
+    function checkEmail() {
+      const v = emailInput.value.trim();
+      if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+        emailErr.textContent = 'Enter a valid work email (e.g. founder@store.in).';
+        emailErr.hidden = false;
+        emailInput.setAttribute('aria-invalid', 'true');
+        return false;
+      }
+      emailErr.hidden = true;
+      emailInput.removeAttribute('aria-invalid');
+      return true;
+    }
+    emailInput.addEventListener('blur', checkEmail);
+    emailInput.addEventListener('input', () => { if (!emailErr.hidden) checkEmail(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!checkEmail()) { emailInput.focus(); return; }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Booking slot…';
+      window.setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Book a 15-minute teardown';
+        leadStatus.textContent = `Teardown request queued for ${emailInput.value.trim()}.`;
+        leadStatus.hidden = false;
+        emailInput.value = '';
+      }, 280);
+    });
+
+    // CommerceProductHero live variants + Add to Cart
+    const variantBtns = Array.from(document.querySelectorAll('.gk-hero-variant-btn'));
+    const priceEl = document.getElementById('commerce-price');
+    const addBtn = document.getElementById('commerce-add-btn');
+    const commerceLive = document.getElementById('commerce-live');
+    let selectedVariant = 'S · Chalk';
+    let selectedPrice = '₹2,499';
+
+    variantBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        variantBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        selectedVariant = btn.dataset.variant;
+        selectedPrice = btn.dataset.price;
+        priceEl.textContent = selectedPrice;
+        addBtn.textContent = `Add to Cart — ${selectedPrice}`;
+      });
+    });
+
+    addBtn.addEventListener('click', () => {
+      addBtn.textContent = `Added to bag · ${selectedPrice}`;
+      commerceLive.textContent = `The Everyday Blazer (${selectedVariant}) added to bag at ${selectedPrice}.`;
+      commerceLive.hidden = false;
+      window.setTimeout(() => { addBtn.textContent = `Add to Cart — ${selectedPrice}`; }, 1500);
+    });
+  </script>
+</body>
+</html>

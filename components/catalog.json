@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "updatedAt": "2027-01-02",
   "governingStandard": "https://github.com/gokulrajmisox/frontend-craft-director",
-  "totalEntries": 244,
+  "totalEntries": 257,
   "components": [
     {
       "id": "cursor-magnetic",
@@ -3672,6 +3672,201 @@
       ],
       "accessibility": "2-col mobile / 3-col desktop launchpad with StickyShrinkHeader spoke drill-in and Escape/Back focus return",
       "performance": "Zero hover-gated actions, >=48px coarse-pointer targets"
+    },
+    {
+      "id": "hero-centered-minimal",
+      "name": "CenteredMinimal",
+      "category": "heroes",
+      "codePath": "components/heroes/CenteredMinimal.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Single H1 copy stack, >=44px CTAs, above-fold what/who/why contract, static reduced-motion",
+      "performance": "1 eager fetchPriority=high LCP image, zero CLS explicit dimensions"
+    },
+    {
+      "id": "hero-split-interleaved",
+      "name": "SplitInterleaved",
+      "category": "heroes",
+      "codePath": "components/heroes/SplitInterleaved.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic H1 preserved beside interleaved visual lines, >=44px targets, 375px stack",
+      "performance": "1 eager LCP cutout, 100svh layout stability"
+    },
+    {
+      "id": "hero-full-bleed-cover",
+      "name": "FullBleedCover",
+      "category": "heroes",
+      "codePath": "components/heroes/FullBleedCover.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Contrast-verified gradient scrim over full-bleed HDR photography, >=44px CTAs",
+      "performance": "1 eager 2400px HDR LCP asset, overflow-x: clip"
+    },
+    {
+      "id": "hero-cinematic-product",
+      "name": "CinematicProduct",
+      "category": "heroes",
+      "codePath": "components/heroes/CinematicProduct.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "High-contrast studio stage, tabular-nums specs, keyboard-accessible CTAs",
+      "performance": "Single eager LCP product stage, zero WebGL overhead"
+    },
+    {
+      "id": "hero-gallery-row",
+      "name": "GalleryRow",
+      "category": "heroes",
+      "codePath": "components/heroes/GalleryRow.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Semantic list of portfolio proof frames, 2-col 375px recomposition, focus-visible cards",
+      "performance": "First frame LCP eager, remaining 3 frames lazy-loaded"
+    },
+    {
+      "id": "hero-orbit",
+      "name": "OrbitHero",
+      "category": "heroes",
+      "codePath": "components/heroes/OrbitHero.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Accessible capability list, collapses to clean grid on 375px and static reduced-motion",
+      "performance": "Single eager first node, lazy secondary avatars, CSS-only ring"
+    },
+    {
+      "id": "hero-bento",
+      "name": "BentoHero",
+      "category": "heroes",
+      "codePath": "components/heroes/BentoHero.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Every bento tile carries concrete product evidence, 12-col mobile stack, >=44px CTA",
+      "performance": "1 eager LCP feature photo, zero decorative bloat"
+    },
+    {
+      "id": "hero-interface-product",
+      "name": "InterfaceProduct",
+      "category": "heroes",
+      "codePath": "components/heroes/InterfaceProduct.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Real UI preview window frame, centered above-fold copy stack, >=44px CTA",
+      "performance": "Supports live React node or eager 16:9 screenshot with zero CLS"
+    },
+    {
+      "id": "hero-masthead",
+      "name": "Masthead",
+      "category": "heroes",
+      "codePath": "components/heroes/Masthead.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Ruled publication masthead bar + qualifying subhead + single H1",
+      "performance": "Fluid clamp() display lockup, single eager lead frame"
+    },
+    {
+      "id": "hero-wordmark",
+      "name": "Wordmark",
+      "category": "heroes",
+      "codePath": "components/heroes/Wordmark.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Enforces required descriptive subhead alongside monumental brand wordmark",
+      "performance": "Zero image weight, fluid clamp() with overflow-x: clip"
+    },
+    {
+      "id": "hero-inline-media-headline",
+      "name": "InlineMediaHeadline",
+      "category": "heroes",
+      "codePath": "components/heroes/InlineMediaHeadline.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Single aria-label H1 prevents fragmented screen-reader reads; aria-hidden inline chips",
+      "performance": "First inline chip eager, remaining chips lazy-loaded"
+    },
+    {
+      "id": "hero-form-led-lead",
+      "name": "FormLedLead",
+      "category": "heroes",
+      "codePath": "components/heroes/FormLedLead.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "Exact 3-tuple objection bullets, <form onSubmit>, >=16px inputs, blur validation, polite status",
+      "performance": "Disable-on-submit double-post guard, zero CLS"
+    },
+    {
+      "id": "hero-commerce-product",
+      "name": "CommerceProductHero",
+      "category": "heroes",
+      "codePath": "components/heroes/CommerceProductHero.tsx",
+      "sourceLibrary": "Gokulraj Original",
+      "sourceUrl": "https://github.com/gokulrajmisox/Gokulraj-templates",
+      "license": "MIT",
+      "origin": "original",
+      "dependencies": [
+        "react"
+      ],
+      "accessibility": "aria-pressed variant pills >=44px, tabular-nums price, live cart status region",
+      "performance": "Single eager 4:5 LCP product photograph, immediate add feedback"
     }
   ]
 }
