@@ -1,0 +1,486 @@
+/* ==========================================================================
+ * Gokulraj Templates — Search Bars & Command Palette CSS (Section 45)
+ *
+ * Enforces:
+ * - font-size: max(16px, 1rem) on every <input> (zero iOS Safari auto-zoom)
+ * - >= 44x44px hit targets (>= 48px under @media (pointer: coarse))
+ * - <= 300ms enter/expand transitions, instant keyboard active-option jumps
+ * - @media (hover: hover) and (pointer: fine) hover guards
+ * - :active scale(0.97) tactile feedback + visible :focus-visible rings
+ * - overscroll-behavior: contain on dialog/dropdown lists
+ * - env(safe-area-inset-bottom) on NamePillTabSearch
+ * - prefers-reduced-motion: reduce static path
+ * ========================================================================== */
+
+.gk-search-scope {
+  --gk-s-bg: var(--surface, #ffffff);
+  --gk-s-canvas: var(--bg, #f6f4ef);
+  --gk-s-ink: var(--ink, #141311);
+  --gk-s-muted: var(--muted, #57534a);
+  --gk-s-accent: var(--accent, #b84228);
+  --gk-s-line: rgba(20, 19, 17, 0.14);
+  --gk-s-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --gk-s-font-sans: var(--font-sans, system-ui, -apple-system, sans-serif);
+  --gk-s-font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  font-family: var(--gk-s-font-sans);
+  color: var(--gk-s-ink);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.gk-search-scope *,
+.gk-search-scope *::before,
+.gk-search-scope *::after {
+  box-sizing: border-box;
+}
+
+.gk-search-scope [hidden] {
+  display: none !important;
+}
+
+.gk-search-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 1. PillSearch (6 states: default / hover / focus / typing / filled+clear / loading) */
+.gk-pill-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.35rem 0 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--gk-s-line);
+  background: var(--gk-s-bg);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gk-pill-search:focus-within {
+  border-color: var(--gk-s-ink);
+  box-shadow: 0 0 0 3px rgba(184, 66, 40, 0.16);
+}
+
+.gk-pill-search--filled {
+  border-color: rgba(20, 19, 17, 0.32);
+}
+
+.gk-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gk-s-muted);
+  flex-shrink: 0;
+}
+
+.gk-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--gk-s-ink);
+  font-family: inherit;
+  font-size: max(16px, 1rem);
+  line-height: 1.4;
+  padding: 0.5rem 0.25rem;
+  outline: none;
+}
+
+.gk-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gk-search-clear,
+.gk-search-icon-btn,
+.gk-search-remove-recent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--gk-s-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 160ms var(--gk-s-ease-enter), background-color 160ms ease, color 160ms ease;
+}
+
+.gk-search-clear:active,
+.gk-search-icon-btn:active,
+.gk-search-remove-recent:active,
+.gk-cmd-trigger:active,
+.gk-namepill-tab:active {
+  transform: scale(0.97);
+}
+
+.gk-search-clear:focus-visible,
+.gk-search-icon-btn:focus-visible,
+.gk-search-remove-recent:focus-visible,
+.gk-cmd-trigger:focus-visible,
+.gk-namepill-tab:focus-visible,
+.gk-expanding-input:focus-visible {
+  outline: 2px solid var(--gk-s-accent);
+  outline-offset: 2px;
+}
+
+.gk-search-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(20, 19, 17, 0.16);
+  border-top-color: var(--gk-s-accent);
+  animation: gk-search-spin 700ms linear infinite;
+  margin-inline: 0.4rem;
+  flex-shrink: 0;
+}
+
+@keyframes gk-search-spin {
+  to { transform: rotate(360deg); }
+}
+
+.gk-search-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.48rem;
+  border-radius: 6px;
+  border: 1px solid var(--gk-s-line);
+  background: var(--gk-s-canvas);
+  color: var(--gk-s-muted);
+  font-family: var(--gk-s-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 2. ExpandingSearch (click/tap/focus <= 300ms, zero layout jump) */
+.gk-expanding-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 48px;
+  min-width: 48px;
+}
+
+.gk-expanding-shell {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  width: 48px;
+  border-radius: 9999px;
+  border: 1px solid var(--gk-s-line);
+  background: var(--gk-s-bg);
+  overflow: hidden;
+  transition: width 260ms var(--gk-s-ease-enter), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gk-expanding-shell[data-expanded="true"] {
+  width: min(320px, calc(100vw - 2.5rem));
+  border-color: var(--gk-s-ink);
+  box-shadow: 0 0 0 3px rgba(184, 66, 40, 0.14);
+}
+
+.gk-expanding-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--gk-s-ink);
+  font-family: inherit;
+  font-size: max(16px, 1rem);
+  padding: 0 0.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.gk-expanding-shell[data-expanded="true"] .gk-expanding-input {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 3. CommandPalette (native <dialog> + WAI-ARIA 1.2 combobox) */
+.gk-cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--gk-s-line);
+  background: var(--gk-s-bg);
+  color: var(--gk-s-ink);
+  font: inherit;
+  font-size: 0.94rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 160ms var(--gk-s-ease-enter), border-color 160ms ease;
+}
+
+.gk-cmd-dialog {
+  width: min(620px, calc(100vw - 1.5rem));
+  max-height: min(76dvh, 580px);
+  padding: 0;
+  border: 1px solid var(--gk-s-line);
+  border-radius: 18px;
+  background: var(--gk-s-bg);
+  color: var(--gk-s-ink);
+  box-shadow: 0 10px 36px rgba(14, 13, 11, 0.22);
+  overflow: hidden;
+}
+
+.gk-cmd-dialog::backdrop {
+  background: rgba(14, 13, 11, 0.52);
+  backdrop-filter: blur(4px);
+}
+
+.gk-cmd-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: min(76dvh, 580px);
+}
+
+.gk-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--gk-s-line);
+  flex-shrink: 0;
+}
+
+.gk-cmd-list,
+.gk-auto-list {
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gk-search-group-label {
+  padding: 0.5rem 0.65rem 0.25rem;
+  font-family: var(--gk-s-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gk-s-muted);
+}
+
+.gk-search-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 46px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.gk-search-option[aria-selected="true"] {
+  background: rgba(184, 66, 40, 0.11);
+}
+
+.gk-search-option-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.gk-search-option-title {
+  font-size: 0.94rem;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gk-search-option-sub {
+  font-size: 0.8rem;
+  color: var(--gk-s-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gk-search-mark {
+  background: rgba(184, 66, 40, 0.2);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+  font-weight: 700;
+}
+
+.gk-cmd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.95rem;
+  border-top: 1px solid var(--gk-s-line);
+  background: var(--gk-s-canvas);
+  font-size: 0.76rem;
+  color: var(--gk-s-muted);
+}
+
+/* 4. AutocompleteSearch */
+.gk-auto-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.gk-auto-popup {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  right: 0;
+  z-index: 35;
+  border-radius: 16px;
+  border: 1px solid var(--gk-s-line);
+  background: var(--gk-s-bg);
+  box-shadow: 0 8px 28px rgba(14, 13, 11, 0.12);
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gk-auto-status-line {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--gk-s-muted);
+  border-bottom: 1px solid var(--gk-s-line);
+}
+
+/* 5. NamePillTabSearch (Mobile bottom tab bar with labelled Name Pill active state) */
+.gk-namepill-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.gk-namepill-drawer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--gk-s-line);
+  background: var(--gk-s-bg);
+  padding: 0.5rem;
+  transition: opacity 220ms var(--gk-s-ease-enter), transform 220ms var(--gk-s-ease-enter);
+}
+
+.gk-namepill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--gk-s-line);
+  background: var(--gk-s-bg);
+  box-shadow: 0 4px 18px rgba(14, 13, 11, 0.08);
+}
+
+.gk-namepill-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  padding: 0.4rem 0.35rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--gk-s-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 1 1 0;
+  min-width: 0;
+  transition: background-color 200ms var(--gk-s-ease-enter), color 180ms ease, padding 220ms var(--gk-s-ease-enter), transform 160ms ease;
+}
+
+.gk-namepill-tab[aria-selected="true"],
+.gk-namepill-tab[aria-expanded="true"] {
+  background: var(--gk-s-ink);
+  color: #f7f5f0;
+  padding: 0.4rem 0.65rem;
+  flex: 1.2 1 0;
+}
+
+.gk-namepill-label {
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+/* Fine-pointer hover guards */
+@media (hover: hover) and (pointer: fine) {
+  .gk-pill-search:hover { border-color: rgba(20, 19, 17, 0.34); }
+  .gk-search-clear:hover,
+  .gk-search-icon-btn:hover,
+  .gk-search-remove-recent:hover {
+    background: rgba(20, 19, 17, 0.07);
+    color: var(--gk-s-ink);
+  }
+  .gk-cmd-trigger:hover { border-color: var(--gk-s-ink); }
+  .gk-search-option:hover:not([aria-selected="true"]) {
+    background: rgba(20, 19, 17, 0.04);
+  }
+}
+
+@media (pointer: coarse) {
+  .gk-search-clear,
+  .gk-search-icon-btn,
+  .gk-search-remove-recent,
+  .gk-namepill-tab {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gk-cmd-dialog {
+    width: calc(100vw - 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-search-scope *,
+  .gk-search-scope *::before,
+  .gk-search-scope *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
